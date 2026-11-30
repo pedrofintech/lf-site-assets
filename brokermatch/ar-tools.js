@@ -447,8 +447,19 @@
       todo.push([n, out === '' ? ' ' : lead + out + trail]);
     }
     for (var i = 0; i < todo.length; i++) { if (todo[i][0].nodeValue !== todo[i][1]) todo[i][0].nodeValue = todo[i][1]; }
+    links();
     if (mo && mo.takeRecords) mo.takeRecords();
     if (todo.length) guard();
+  }
+
+  /* os links do widget do EIBOR apontam para as paginas em ingles: passam para /ar/ */
+  function links() {
+    if (PAGE !== 'eibor-rate-today') return;
+    var a = doc.querySelectorAll('#bmc-eibor a[href^="/"]');
+    for (var i = 0; i < a.length; i++) {
+      var h = a[i].getAttribute('href');
+      if (h && h.charAt(1) !== '/' && !/^\/ar(\/|$)/.test(h)) a[i].setAttribute('href', '/ar' + h);
+    }
   }
 
   /* trava de seguranca: se outra coisa na pagina reescrever sempre o mesmo texto, faz uma pausa */
