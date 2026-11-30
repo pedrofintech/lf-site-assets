@@ -321,9 +321,12 @@ $(document).ready(function () {
     //logs();
     function calcImpostoSelo() {
       //1 - Imposto de Selo
+      // Prestação sem arredondamentos intermédios. Antes havia aqui um
+      // Math.round(L * i), que arredondava os juros do 1.º mês ao euro e
+      // dava totais errados sempre que L * i não era um número inteiro
+      // (ex.: 200.000 €, 30 anos, 3,5% mostrava 123.127,45 € de juros em vez de 123.312,18 €).
       const PrestacaoBase1 =
-        Math.round(L_montanteEmprestimo * roundToX(i, 13)) /
-        roundToX(1 - Math.pow(1 + roundToX(i, 13), -n_prazoMeses), 6); //1328.71; //673.57
+        (L_montanteEmprestimo * i) / (1 - Math.pow(1 + i, -n_prazoMeses));
       //-------------------------------------------------------------
       //Math.round(L_montanteEmprestimo * roundToX(i, 13)) /roundToX(1 - Math.pow(1 + roundToX(i, 13), -n_prazoMeses), 6);
       //-------------------------------------------------------------
