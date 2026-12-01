@@ -1,0 +1,26 @@
+{
+ "nota": "Impressão digital de cada fonte de dados/fontes.json na última verificação. PDF: texto completo. Página: valores em euros e percentagens e frases sobre comissões, isenções, cartões e campanhas. \"desde\": primeira verificação com esta impressão. \"visto\": última verificação. Gerado por ferramentas/guardar-impressoes.py.",
+ "atualizado": "2026-12-01",
+ "fontes": {
+  "https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/PP5928.pdf": {
+   "fp": "pfe225db2",
+   "desde": "2026-12-01",
+   "visto": "2026-12-01"
+  },
+  "https://www.bancomontepio.pt/content/dam/montepio/pdf/geral/precario/folheto-comissoes-despesas/outros-clientes/9-comissoes-contas-deposito-outros-clientes.pdf": {
+   "fp": "p6fb75e0e",
+   "desde": "2026-12-01",
+   "visto": "2026-12-01"
+  },
+  "https://www.bancomontepio.pt/content/dam/montepio/pdf/geral/precario/folheto-taxas-juro/outros-clientes/19-taxas-contas-deposito-outros-clientes.pdf": {
+   "fp": "p1138ee99",
+   "desde": "2026-12-01",
+   "visto": "2026-12-01"
+  },
+  "https://www.bancomontepio.pt/empresas/gestao-corrente/contas-e-solucoes": {
+   "fp": "hf846c83899a17f41",
+   "desde": "2026-12-01",
+   "visto": "2026-12-01"
+  }
+ }
+}

@@ -11,7 +11,7 @@ Desde 12 de novembro de 2026 a página já não está presa a um commit: um merg
 
 - `dados/contas.json`: tudo o que aparece no comparador. É o único ficheiro a editar quando muda um preço, um link ou a ordem.
 - `dados/fontes.json`: a fonte oficial de cada valor, por conta e por campo. Não é carregado pela página.
-- `verificacao/`: notas de cada verificação. A de 14 de outubro de 2026 (`2026-10-14.md`) é a mais recente: foi feita de raiz e passou o custo para valores por mês.
+- `verificacao/`: notas de cada verificação (a de 14 de outubro de 2026, `2026-10-14.md`, foi feita de raiz e passou o custo para valores por mês), `impressoes.json` com a impressão digital de cada fonte na última verificação e `ferramentas/` com os scripts da verificação (ver o README dessa pasta).
 - `logos/`: logótipos dos bancos, todos em SVG (os que só havia em PNG estão embutidos num SVG). Se um logótipo não carregar, aparecem as iniciais (campo `ini`).
 - `comparador-contas.js` e `comparador-contas.css`: lógica e estilos (namespace `#lf-cb`, tokens iguais aos do comparador de corretoras).
 - `webflow-custom-code.html`: código a colar na página do Webflow.
@@ -55,6 +55,8 @@ Em cada conta:
 ## Verificação quinzenal
 
 Uma tarefa agendada do Claude verifica todas as contas nos dias 1 e 15 de cada mês, nas fontes oficiais de `dados/fontes.json`, e abre um PR com as correções para o Franklin fazer merge. Não altera os dados sem merge, não acrescenta nem remove bancos e deixa a nota da verificação em `verificacao/`.
+
+Desde dezembro de 2026, cada verificação guarda em `verificacao/impressoes.json` a impressão digital de cada fonte (o texto completo dos PDFs e os valores e condições das páginas). Na verificação seguinte, as fontes com a mesma impressão estão iguais às já confirmadas e as que mudaram são lidas à mão, incluindo os campos só com texto. As ferramentas estão em `verificacao/ferramentas/`.
 
 O seletor "Para quem" também funciona por link: `?perfil=jovem`, `?perfil=menor`, `?perfil=conjunta`, ou `?conta=empresa&perfil=eni` e `?conta=empresa&perfil=sociedade`. Serve para ligar de artigos (por exemplo, um artigo sobre contas para jovens).
 
