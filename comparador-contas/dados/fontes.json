@@ -1,17 +1,17 @@
 {
  "nota": "Fonte oficial de cada valor, por conta e por campo. Não é carregado pela página.",
- "verificado": "2026-11-15",
+ "verificado": "2026-12-01",
  "fontes": {
   "revolut": {
    "manut": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.3.0_1791202077_pt.pdf",
-   "cartao": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.3_1787647528_pt.pdf",
-   "cartaoFisico": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.3_1787647528_pt.pdf",
-   "cartaoGratis": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.3_1787647528_pt.pdf",
+   "cartao": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
+   "cartaoFisico": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
+   "cartaoGratis": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
    "credito": "https://cdn.revolut.com/terms_and_conditions/pdf/documento_de_informa_o_sobre_comiss_es_6b477ca2_2.0.2_1778142627_pt.pdf",
-   "levant": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.3_1787647528_pt.pdf",
-   "levantFora": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.3_1787647528_pt.pdf",
-   "transf": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.3_1787647528_pt.pdf",
-   "cambio": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.3_1787647528_pt.pdf",
+   "levant": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
+   "levantFora": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
+   "transf": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
+   "cambio": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
    "iban": "https://cdn.revolut.com/terms_and_conditions/pdf/termos_e_condi_es_para_clientes_particulares_dac36970_2.3.3_1790931433_pt.pdf",
    "mbway": "https://cdn.revolut.com/terms_and_conditions/pdf/termos_e_condi_es_mb_way_d84021e9_1.0.2_1772717297_pt.pdf",
    "pagamentos": "https://help.revolut.com/pt-PT/help/cards/multibanco/can-i-pay-bills-taxes-and-online-purchases-using-multibanco/",
@@ -28,7 +28,7 @@
    "balcoes": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.3.0_1791202077_pt.pdf",
    "apoio": "https://revolut.com/pt-PT/contact-us",
    "suportePt": "https://cdn.revolut.com/terms_and_conditions/pdf/termos_e_condi_es_para_clientes_particulares_dac36970_2.3.3_1790931433_pt.pdf",
-   "custoMes": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.3_1787647528_pt.pdf",
+   "custoMes": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
    "ab": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.3.0_1791202077_pt.pdf",
    "perfis.menor": "https://www.revolut.com/pt-PT/kids-and-teens/kids-bank-account/",
    "perfis.conjunta": "https://www.revolut.com/pt-PT/open-joint-bank-account/"
@@ -266,9 +266,10 @@
    "apoio": "https://www.bancobest.pt/ptg/best_contactos",
    "custoMes": "https://www.bancobest.pt/ptg/best__cartoes?active=visadebit",
    "ab": "https://www.bancobest.pt/ptg/best_contas?active=digital",
-   "promo": "https://www.bancobest.pt/ptg/best_contas?active=digital",
+   "promo": "https://clientebancario.bportugal.pt/sites/default/files/precario/0065_/0065_PRE.pdf",
    "perfis.menor": "https://www.bancobest.pt/ptg/best_contas?active=startplus",
-   "perfis.conjunta": "https://www.bancobest.pt/ptg/AberturaContaOnline"
+   "perfis.conjunta": "https://www.bancobest.pt/ptg/AberturaContaOnline",
+   "tags": "https://clientebancario.bportugal.pt/sites/default/files/precario/0065_/0065_PRE.pdf"
   },
   "big": {
    "custoAnoOrdenado": "https://www.big.pt/pdf/BIG018b_precario.pdf",
@@ -387,11 +388,11 @@
    "custoMes": "https://investimentos.millenniumbcp.pt/pt/Documents/10901033-PT.pdf",
    "campanha": "https://investimentos.millenniumbcp.pt/pt/Documents/SC0729-PT.pdf",
    "ab": "https://investimentos.millenniumbcp.pt/pt/Documents/10901033-PT.pdf",
-   "promo": "https://clientebancario.bportugal.pt/sites/default/files/precario/0033_/0033_PRE_1.pdf",
    "perfis.jovem": "https://investimentos.millenniumbcp.pt/pt/Documents/SC0729-PT.pdf",
    "perfis.menor": "https://www.millenniumbcp.pt/contas/abrir-conta-para-menor/lets-go",
    "perfis.conjunta": "https://www.millenniumbcp.pt/abrir-conta-online",
-   "premio": "https://www.millenniumbcp.pt/media/hovb5c5p/reg-campanha-pingo-doce-novos.pdf"
+   "premio": "https://www.millenniumbcp.pt/media/hovb5c5p/reg-campanha-pingo-doce-novos.pdf",
+   "tags": "https://www.millenniumbcp.pt/contas/conta-a-ordem/conta-millennium-cliente-frequente"
   },
   "santander": {
    "custoAnoOrdenado": "https://www.santander.pt/pdfs/particulares/contas/contas-mundo-123/BST-IE-50008240.pdf",

@@ -1,5 +1,5 @@
 {
- "verificado": "15 de novembro de 2026",
+ "verificado": "1 de dezembro de 2026",
  "comparar": {
   "particular": [
    "revolut",
@@ -789,7 +789,7 @@
     },
     "poupanca": {
      "v": "Não tem",
-     "s": "O Rende+ aplica o saldo num fundo monetário: 2,25% líquido a 23/09/2026. Capital em risco, sem garantia de depósitos"
+     "s": "O Rende+ aplica o saldo num fundo monetário: 2,32% líquido a 10/11/2026. Capital em risco, sem garantia de depósitos"
     },
     "investir": {
      "v": "Rende+ e Ações",
@@ -1116,11 +1116,13 @@
      "t": "Cartão grátis no 1.º ano",
      "w": 0,
      "i": "card",
-     "s": "Best Visa Debit grátis no 1.º ano. Depois, 21,84€ por ano"
+     "s": "Best Visa Debit grátis no 1.º ano para cartões pedidos até 31/12/2026. Depois, 21,84€ por ano",
+     "ate": "2026-12-31"
     }
    ],
    "promo": {
     "m": 12,
+    "ate": "2026-12-31",
     "t": "0€ no 1.º ano"
    },
    "ab": {
@@ -1171,7 +1173,7 @@
     },
     "cartao": {
      "v": "Grátis no 1.º ano",
-     "s": "Best Visa Debit: depois 21€/ano + IS (21,84€). Grátis com a Conta Digital Ordenado"
+     "s": "Best Visa Debit: grátis no 1.º ano para pedidos até 31/12/2026, depois 21€/ano + IS (21,84€). Grátis com a Conta Digital Ordenado"
     },
     "credito": {
      "v": "Sim, 22€/ano + IS",
@@ -1869,18 +1871,13 @@
    },
    "tags": [
     {
-     "t": "Oferta para novos clientes",
+     "t": "Oferta na adesão online",
      "w": 0,
      "i": "cal",
-     "s": "0€ nos primeiros 12 meses para novos clientes que adiram até 31/12/2026. Depois, 8,32€ por mês",
+     "s": "5€ + IS (5,20€) por mês nos primeiros 3 meses para quem aderir no site até 31/12/2026. Depois, 8,32€ por mês",
      "ate": "2026-12-31"
     }
    ],
-   "promo": {
-    "m": 12,
-    "ate": "2026-12-31",
-    "t": "0€ nos primeiros 12 meses"
-   },
    "premio": {
     "t": "Até 650€ em saldo Pingo Doce",
     "s": "50€ com o 1.º ordenado e 15% das compras no Pingo Doce com cartões Millennium, até 50€ por mês durante 12 meses, em saldo na app O Meu Pingo Doce (valores líquidos de IRS). Ordenado desde 1.000€, só novos clientes, fidelização de 24 meses. Contas abertas até 15/01/2027.",
@@ -1944,7 +1941,7 @@
    "t": {
     "manut": {
      "v": "8,32€/mês",
-     "s": "Com IS. Desce até 5,20€ com ordenado ou pensão de pelo menos 750€, extrato digital e 100€ por mês em compras a crédito. 0€ nos primeiros 12 meses para novos clientes que adiram até 31/12/2026. Conta Base: 6,24€"
+     "s": "Com IS. Desce até 5,20€ com ordenado ou pensão de pelo menos 750€, extrato digital e 100€ por mês em compras a crédito. 5,20€ nos primeiros 3 meses para quem aderir no site até 31/12/2026. Conta Base: 6,24€"
     },
     "cartao": {
      "v": "Incluído (2 cartões)",
