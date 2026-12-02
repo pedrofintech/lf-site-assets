@@ -2375,7 +2375,8 @@
       "s": "Online ou balcão"
      },
      "nota": "Sem comissão de manutenção dos 18 aos 25 anos. Inclui 2 cartões de débito e 2 cartões de crédito BPI Classic sem comissão. Aos 26 anos passa a 5,19€ por mês com IS (ordenado ou pensão desde 500€ ou 30.000€ em aplicações) ou 8,31€ sem essas condições. Permanência mínima de 3 meses.",
-     "src": "https://www.bancobpi.pt/contentservice/getContent?documentName=NTAXZDI0OTM4NDA4NGIX"
+     "src": "https://www.bancobpi.pt/contentservice/getContent?documentName=NTAXZDI0OTM4NDA4NGIX",
+     "premio": true
     },
     "menor": {
      "produto": "Plano Jovem",
