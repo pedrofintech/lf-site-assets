@@ -2632,6 +2632,11 @@
    "bonus": "Bónus de 200€",
    "tags": [
     {
+     "t": "Investir em ações e ETFs",
+     "w": 0,
+     "s": "Desde 1 de dezembro de 2026, a conta compra ações, ETFs e obrigações. Comissão de 0,05% por ordem em ações e ETFs e de 0,25% em obrigações"
+    },
+    {
      "t": "Só sociedades",
      "w": 1,
      "i": "bld",
