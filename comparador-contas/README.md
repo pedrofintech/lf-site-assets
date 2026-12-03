@@ -52,6 +52,8 @@ Em cada conta:
    - `https://purge.jsdelivr.net/gh/pedrofintech/lf-site-assets@comparador-contas-bancarias/comparador-contas/comparador-contas.css`
 3. Não é preciso publicar o Webflow.
 
+O jsDelivr diz aos browsers para guardar os ficheiros do branch durante 7 dias (`max-age=604800`). Para quem já visitou a página não ficar com dados antigos, o `contas.json` é pedido com `cache: 'no-cache'` (o browser confirma no jsDelivr se há versão nova) e o custom code do Webflow junta a data do dia ao endereço do JS (`?d=AAAAMMDD`). O CSS fica com a cache normal. Prender a página a um commit só para uma correção urgente, e voltar ao branch quando o jsDelivr a servir.
+
 ## Verificação quinzenal
 
 Uma tarefa agendada do Claude verifica todas as contas nos dias 1 e 15 de cada mês, nas fontes oficiais de `dados/fontes.json`, e abre um PR com as correções para o Franklin fazer merge. Não altera os dados sem merge, não acrescenta nem remove bancos e deixa a nota da verificação em `verificacao/`.

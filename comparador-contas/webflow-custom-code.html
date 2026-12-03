@@ -3,7 +3,10 @@
      Os ficheiros vêm do jsDelivr, do branch comparador-contas-bancarias deste repositório. Um merge nesse
      branch chega à página sem republicar o Webflow (cache do jsDelivr até 12 horas, ver README.md).
      O script é criado com createElement e não com document.write: o Chrome pode bloquear scripts de
-     outro domínio escritos com document.write em ligações lentas, e o comparador ficava em branco. -->
+     outro domínio escritos com document.write em ligações lentas, e o comparador ficava em branco.
+     O jsDelivr diz ao browser para guardar os ficheiros 7 dias. Por isso o JS leva a data do dia no
+     endereço (?d=AAAAMMDD) e pede os dados com cache: 'no-cache': um merge chega a quem já visitou a
+     página no máximo um dia depois da cache do jsDelivr. -->
 
 <!-- 1. Inside <head> tag -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pedrofintech/lf-site-assets@comparador-contas-bancarias/comparador-contas/comparador-contas.css">
@@ -16,7 +19,9 @@
   if (alvo && !alvo.innerHTML.replace(/\s/g, '')) alvo.innerHTML = '<p class="cb-loading">A carregar o comparador...</p>';
   function carregar(tentativas) {
     var s = document.createElement('script');
-    s.src = base + 'comparador-contas.js';
+    var h = new Date();
+    var dia = '' + h.getFullYear() + ('0' + (h.getMonth() + 1)).slice(-2) + ('0' + h.getDate()).slice(-2);
+    s.src = base + 'comparador-contas.js?d=' + dia;
     s.onerror = function () {
       if (tentativas > 0) setTimeout(function () { carregar(tentativas - 1); }, 1000);
       else if (alvo) alvo.innerHTML = '<p class="cb-loading">Não foi possível carregar o comparador. Tenta recarregar a página.</p>';
