@@ -10,7 +10,7 @@
    "18": 335.0,
    "14": 261.5
   },
-  "stale": false
+  "stale": true
  },
  "djgDays": [
   {
@@ -393,16 +393,12 @@
   }
  },
  "spot": {
-  "usdOz": 3652.67,
-  "aedG": 431.28,
-  "at": "2026-12-03T05:07:36Z",
+  "usdOz": 3649.92,
+  "aedG": 430.96,
+  "at": "2026-12-04T06:00:01Z",
   "stale": false
  },
  "history": [
-  {
-   "d": "2025-12-02",
-   "g": 500.23
-  },
   {
    "d": "2025-12-03",
    "g": 498.2
@@ -1410,10 +1406,14 @@
   {
    "d": "2026-12-02",
    "g": 430.85
+  },
+  {
+   "d": "2026-12-03",
+   "g": 426.4
   }
  ],
  "peg": 3.6725,
- "updatedAt": "2026-12-03T05:07:36Z",
+ "updatedAt": "2026-12-04T06:00:01Z",
  "sources": {
   "retail": "Dubai Jewellery Group (dubaicityofgold.com)",
   "spot": "api.gold-api.com",
