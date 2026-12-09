@@ -38,6 +38,14 @@
     "nota": "Aplicam-se as condições da campanha."
    },
    "bonus": "Bónus de 10€",
+   "tags": [
+    {
+     "t": "4,5% para novos clientes",
+     "w": 0,
+     "i": "pct",
+     "s": "Poupança de Acesso Imediato: 4,5% TANB durante 6 meses depois da abertura da conta, em qualquer conta pacote e até 100.000€. Taxa incondicional nos primeiros 30 dias. Depois, exige pelo menos 3 transações com cartão de 5€ ou mais em cada período de 30 dias, ou aplica-se a taxa da conta pacote"
+    }
+   ],
    "ab": {
     "v": "Sem mínimo",
     "s": "Online"
@@ -71,7 +79,7 @@
     "mbway": true,
     "cartaoFisico": true,
     "cartaoGratis": true,
-    "jurosMax": 1.5,
+    "jurosMax": 4.5,
     "numerario": false,
     "garantia": "LT",
     "aberturaOnline": true,
@@ -132,8 +140,8 @@
      "s": "A conta principal não é remunerada. Os juros estão na Poupança de Acesso Imediato"
     },
     "poupanca": {
-     "v": "1,50% TANB",
-     "s": "Poupança de Acesso Imediato no Standard, até 100.000€, juros pagos todos os dias. Planos pagos até 2,75% TANB"
+     "v": "4,50% TANB para novos clientes",
+     "s": "Poupança de Acesso Imediato: 4,50% durante 6 meses para novos clientes, até 100.000€ (a partir do 31.º dia, exige 3 transações com cartão de 5€ ou mais a cada 30 dias); depois, 1,50% a 2,75% consoante a conta pacote. Juros pagos todos os dias"
     },
     "investir": {
      "v": "Ações, ETFs e cripto",
