@@ -1,13 +1,13 @@
 {
  "nota": "Fonte oficial de cada valor, por conta e por campo. Não é carregado pela página.",
- "verificado": "2026-12-01",
+ "verificado": "2026-12-15",
  "fontes": {
   "revolut": {
-   "manut": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.3.0_1791202077_pt.pdf",
+   "manut": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.5.0_1796811658_pt.pdf",
    "cartao": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
    "cartaoFisico": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
    "cartaoGratis": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
-   "credito": "https://cdn.revolut.com/terms_and_conditions/pdf/documento_de_informa_o_sobre_comiss_es_6b477ca2_2.0.2_1778142627_pt.pdf",
+   "credito": "https://cdn.revolut.com/terms_and_conditions/pdf/documento_de_informa_o_sobre_comiss_es_6b477ca2_2.0.3_1792679958_pt.pdf",
    "levant": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
    "levantFora": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
    "transf": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
@@ -15,23 +15,30 @@
    "iban": "https://cdn.revolut.com/terms_and_conditions/pdf/termos_e_condi_es_para_clientes_particulares_dac36970_2.3.3_1790931433_pt.pdf",
    "mbway": "https://cdn.revolut.com/terms_and_conditions/pdf/termos_e_condi_es_mb_way_d84021e9_1.0.2_1772717297_pt.pdf",
    "pagamentos": "https://help.revolut.com/pt-PT/help/cards/multibanco/can-i-pay-bills-taxes-and-online-purchases-using-multibanco/",
-   "numerario": "https://cdn.revolut.com/terms_and_conditions/pdf/pre_rio_18f7b306_1.5.5_1792685459_pt.pdf",
+   "numerario": "https://cdn.revolut.com/terms_and_conditions/pdf/pre_rio_18f7b306_1.5.6_1793878682_pt.pdf",
    "carteiras": "https://cdn.revolut.com/terms_and_conditions/pdf/termos_e_condi_es_para_clientes_particulares_dac36970_2.3.3_1790931433_pt.pdf",
-   "jurosConta": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.3.0_1791202077_pt.pdf",
+   "jurosConta": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.5.0_1796811658_pt.pdf",
    "poupanca": "https://revolut.com/pt-PT/instant-access-savings",
    "jurosMax": "https://revolut.com/pt-PT/instant-access-savings",
    "investir": "https://revolut.com/pt-PT/our-pricing-plans",
-   "garantia": "https://cdn.revolut.com/terms_and_conditions/pdf/pre_rio_18f7b306_1.5.5_1792685459_pt.pdf",
+   "garantia": "https://cdn.revolut.com/terms_and_conditions/pdf/pre_rio_18f7b306_1.5.6_1793878682_pt.pdf",
    "regulador": "https://cdn.revolut.com/terms_and_conditions/pdf/legal_disclaimer_9ad813f4_1.0.1_1772789574_pt.pdf",
-   "abertura": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.3.0_1791202077_pt.pdf",
-   "aberturaOnline": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.3.0_1791202077_pt.pdf",
-   "balcoes": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.3.0_1791202077_pt.pdf",
+   "abertura": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.5.0_1796811658_pt.pdf",
+   "aberturaOnline": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.5.0_1796811658_pt.pdf",
+   "balcoes": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.5.0_1796811658_pt.pdf",
    "apoio": "https://revolut.com/pt-PT/contact-us",
    "suportePt": "https://cdn.revolut.com/terms_and_conditions/pdf/termos_e_condi_es_para_clientes_particulares_dac36970_2.3.3_1790931433_pt.pdf",
    "custoMes": "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf",
-   "ab": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.3.0_1791202077_pt.pdf",
-   "perfis.menor": "https://www.revolut.com/pt-PT/kids-and-teens/kids-bank-account/",
-   "perfis.conjunta": "https://www.revolut.com/pt-PT/open-joint-bank-account/"
+   "ab": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.5.0_1796811658_pt.pdf",
+   "perfis.menor": [
+    "https://www.revolut.com/pt-PT/revolut-kids-and-teens-parent-and-guardians/",
+    "https://cdn.revolut.com/terms_and_conditions/pdf/pre_rio_18f7b306_1.5.6_1793878682_pt.pdf"
+   ],
+   "perfis.conjunta": "https://www.revolut.com/pt-PT/open-joint-bank-account/",
+   "tags": [
+    "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.5.0_1796811658_pt.pdf",
+    "https://www.revolut.com/en-PT/legal/IAS-Promotion-2026-iii/"
+   ]
   },
   "activobank": {
    "manut": "https://www.activobank.pt/conta-simples",
@@ -88,7 +95,8 @@
    "ab": "https://www.bankinter.pt/dia-a-dia/contas-oferta/abrir-conta-bankinter-online",
    "perfis.menor": "https://www.bankinter.pt/dia-a-dia/contas-oferta/conta-jovem-bk-mini",
    "perfis.conjunta": "https://www.bankinter.pt/dia-a-dia/contas-oferta/abrir-conta-bankinter-online",
-   "premio": "https://www.bankinter.pt/dia-a-dia/contas-oferta/conta-mais-ordenado"
+   "premio": "https://www.bankinter.pt/dia-a-dia/contas-oferta/conta-mais-ordenado",
+   "tags": "https://www.bankinter.pt/familia/conjuges"
   },
   "moey": {
    "manut": "https://moey.pt/hubfs/DIC_MOEY-3.pdf",
@@ -229,7 +237,7 @@
    "jurosMax": "https://n26.com/en-eu/savings-account-lifecycle",
    "investir": "https://n26.com/en-eu/free-bank-account",
    "garantia": "https://n26.com/en-eu/savings-account-lifecycle",
-   "regulador": "https://n26.com/en-eu/1-perf-stn26-en-open-english-account-internation",
+   "regulador": "https://n26.com/en-eu/imprint",
    "abertura": "https://n26.com/en-eu/free-bank-account",
    "aberturaOnline": "https://n26.com/en-eu/free-bank-account",
    "balcoes": "https://n26.com/en-eu/free-bank-account",
@@ -278,7 +286,7 @@
    "cartaoGratis": "https://clientebancario.bportugal.pt/sites/default/files/precario/0061_/0061_PRE.pdf",
    "credito": "https://www.big.pt/Cartoes/Cartoes",
    "levant": "https://clientebancario.bportugal.pt/sites/default/files/precario/0061_/0061_PRE.pdf",
-   "levantFora": "https://big.pt/pdf/MB/Condicoes_Mastercard.pdf?4F",
+   "levantFora": "https://www.big.pt/pdf/BIG018b_precario.pdf",
    "transf": "https://clientebancario.bportugal.pt/sites/default/files/precario/0061_/0061_PRE.pdf",
    "cambio": "https://www.big.pt/pdf/BIG018b_precario.pdf",
    "iban": "https://www.big.pt/Apoio/ApoioAoCliente",
@@ -302,34 +310,38 @@
    "perfis.conjunta": "https://www.big.pt/pdf/abrirconta/CondicoesGerais_AC.pdf"
   },
   "traderepublic": {
-   "manut": "https://assets.traderepublic.com/assets/files/FeeInformation_PaymentAccount_en.pdf",
-   "cartao": "https://assets.traderepublic.com/assets/files/FeeInformation_PaymentAccount_en.pdf",
-   "cartaoFisico": "https://assets.traderepublic.com/assets/files/FeeInformation_PaymentAccount_en.pdf",
-   "cartaoGratis": "https://assets.traderepublic.com/assets/files/FeeInformation_PaymentAccount_en.pdf",
-   "credito": "https://assets.traderepublic.com/assets/files/FeeInformation_PaymentAccount_en.pdf",
-   "levant": "https://support.traderepublic.com/en-be/1666-What-are-the-withdrawal-fees",
-   "levantFora": "https://assets.traderepublic.com/assets/files/FeeInformation_PaymentAccount_en.pdf",
-   "transf": "https://assets.traderepublic.com/assets/files/Press_Release_Portugal_PT_EN.pdf",
-   "cambio": "https://assets.traderepublic.com/assets/files/Press_Release_Portugal_PT_EN.pdf",
+   "manut": "https://assets.traderepublic.com/assets/files/Fee_Information_pt_final.pdf",
+   "cartao": "https://assets.traderepublic.com/assets/files/Fee_Information_pt_final.pdf",
+   "cartaoFisico": "https://assets.traderepublic.com/assets/files/Fee_Information_pt_final.pdf",
+   "cartaoGratis": "https://assets.traderepublic.com/assets/files/Fee_Information_pt_final.pdf",
+   "credito": "https://assets.traderepublic.com/assets/files/Fee_Information_pt_final.pdf",
+   "levant": "https://assets.traderepublic.com/assets/files/PR_FC_20261208.pdf",
+   "levantFora": "https://assets.traderepublic.com/assets/files/PR_FC_20261208.pdf",
+   "transf": "https://assets.traderepublic.com/assets/files/PR_FC_20261208.pdf",
+   "cambio": "https://assets.traderepublic.com/assets/files/Fee_Information_pt_final.pdf",
    "iban": "https://assets.traderepublic.com/assets/files/Press_Release_Portugal_PT_EN.pdf",
    "mbway": "https://www.mbway.pt/bancos-aderentes/",
    "pagamentos": "https://assets.traderepublic.com/assets/files/Press_Release_Portugal_PT_EN.pdf",
-   "numerario": "https://assets.traderepublic.com/assets/files/FeeInformation_PaymentAccount_en.pdf",
+   "numerario": "https://assets.traderepublic.com/assets/files/PR_FC_20261208.pdf",
    "carteiras": "https://support.apple.com/pt-pt/109516",
-   "jurosConta": "https://traderepublic.com/pt-pt/juros",
-   "jurosMax": "https://traderepublic.com/pt-pt/juros",
+   "jurosConta": [
+    "https://traderepublic.com/pt-pt/juros",
+    "https://assets.traderepublic.com/assets/files/PR_FC_20261208.pdf"
+   ],
+   "jurosMax": "https://assets.traderepublic.com/assets/files/PR_FC_20261208.pdf",
    "poupanca": "https://traderepublic.com/pt-pt/juros",
    "investir": "https://traderepublic.com/pt-pt/precos",
-   "garantia": "https://support.traderepublic.com/en-pt/3938",
+   "garantia": "https://assets.traderepublic.com/assets/files/PR_FC_20261208.pdf",
    "regulador": "https://assets.traderepublic.com/assets/files/CA_PT-en.pdf",
-   "abertura": "https://support.traderepublic.com/en-pt/687-Warum-muss-ich-Geld-einzahlen",
-   "aberturaOnline": "https://support.traderepublic.com/en-pt/687-Warum-muss-ich-Geld-einzahlen",
+   "abertura": "https://assets.traderepublic.com/assets/files/PT_Ficha_2.pdf",
+   "aberturaOnline": "https://assets.traderepublic.com/assets/files/PT_Ficha_2.pdf",
    "balcoes": "https://assets.traderepublic.com/assets/files/CA_PT-en.pdf",
-   "apoio": "https://assets.traderepublic.com/assets/files/Press_Release_Portugal_PT_EN.pdf",
-   "suportePt": "https://support.traderepublic.com/en-pt/722-Which-languages-are-supported",
-   "custoMes": "https://assets.traderepublic.com/assets/files/FeeInformation_PaymentAccount_en.pdf",
+   "apoio": "https://traderepublic.com/pt-pt/support",
+   "suportePt": "https://traderepublic.com/pt-pt/support",
+   "custoMes": "https://assets.traderepublic.com/assets/files/Fee_Information_pt_final.pdf",
    "estado": "https://info.portaldasfinancas.gov.pt/pt/apoio_ao_contribuinte/pagamentos_e_reembolsos/pagamentos/Como_pagar_no_Estrangeiro",
-   "ab": "https://support.traderepublic.com/en-pt/687-Warum-muss-ich-Geld-einzahlen"
+   "ab": "https://assets.traderepublic.com/assets/files/PT_Ficha_2.pdf",
+   "perfis.conjunta": "https://assets.traderepublic.com/assets/files/Final_PT_Ficha.pdf"
   },
   "cgd": {
    "custoAnoOrdenado": "https://www.cgd.pt/Particulares/Contas/Contas-a-Ordem/Pages/Conta-Caixa-S.aspx",
@@ -359,7 +371,11 @@
    "ab": "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Pages/Abertura-conta.aspx",
    "perfis.jovem": "https://www.cgd.pt/_layouts/15/CaixatecCGDLayoutsV2/fin.aspx?pff=400&pfc=014&moe=EUR",
    "perfis.menor": "https://www.cgd.pt/Particulares/Contas/Contas-a-Ordem/Pages/Caixajovem-Extracto.aspx",
-   "perfis.conjunta": "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Pages/Abertura-conta.aspx"
+   "perfis.conjunta": "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Pages/Abertura-conta.aspx",
+   "tags": [
+    "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Pages/Abertura-conta.aspx",
+    "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Documents/TC-aberturaConta-camp2026.pdf"
+   ]
   },
   "millennium": {
    "custoAnoOrdenado": "https://investimentos.millenniumbcp.pt/pt/Documents/SC0708-PT.pdf",
@@ -416,7 +432,7 @@
    "garantia": "https://www.santander.pt/pdfs/particulares/contas/contas-mundo-123/BST-IE-50008239.pdf",
    "regulador": "https://www.santander.pt/pdfs/particulares/contas/contas-mundo-123/BST-IE-50008239.pdf",
    "abertura": "https://www.santander.pt/contas/conta-santander-mais",
-   "balcoes": "https://www.santander.pt/pdfs/investor-relations/santander-totta-sa/comunicados-resultados/2026/PR_Jun26_VF.pdf",
+   "balcoes": "https://www.santander.pt/pdfs/investor-relations/santander-totta-sa/comunicados-resultados/2026/PR_Set26_VF.pdf",
    "apoio": "https://www.santander.pt/contactos",
    "custoMes": "https://www.santander.pt/pdfs/particulares/contas/contas-mundo-123/BST-IE-50008240.pdf",
    "ab": "https://www.santander.pt/contas/conta-santander-mais",
@@ -424,12 +440,19 @@
    "perfis.jovem": "https://www.santander.pt/pdfs/particulares/contas/conta-jovem/BST-IE-50008945.pdf",
    "perfis.menor": "https://www.santander.pt/contas/conta-bancaria-para-menores",
    "perfis.conjunta": "https://www.santander.pt/contas/conta-santander-mais",
-   "premio": "https://www.santander.pt/pdfs/particulares/campanhas/BST-IE-50009285.pdf"
+   "premio": "https://www.santander.pt/pdfs/particulares/campanhas/BST-IE-50009285.pdf",
+   "tags": [
+    "https://www.santander.pt/pdfs/particulares/campanhas/BST-IE-50009296.pdf",
+    "https://www.santander.pt/pdfs/particulares/campanhas/BST-IE-50009295.pdf"
+   ]
   },
   "novobanco": {
    "custoAnoOrdenado": "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/GBES0741.pdf.coredownload.inline.pdf",
    "manut": "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/GBES0741.pdf.coredownload.inline.pdf",
-   "cartao": "https://www.novobanco.pt/particulares/contas/contas-pacote/conta-100",
+   "cartao": [
+    "https://www.novobanco.pt/particulares/contas/contas-pacote/conta-100",
+    "https://novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/precario/particulares/P_FCD_cartoes_credito_debito.pdf"
+   ],
    "cartaoGratis": "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/GBES0741.pdf.coredownload.inline.pdf",
    "credito": "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/GBES0741.pdf.coredownload.inline.pdf",
    "levant": "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/GBES2960.pdf.coredownload.inline.pdf",
@@ -448,7 +471,7 @@
    "garantia": "https://clientebancario.bportugal.pt/sites/default/files/precario/0007_/0007_PRE.pdf",
    "regulador": "https://clientebancario.bportugal.pt/sites/default/files/precario/0007_/0007_PRE.pdf",
    "abertura": "https://www.novobanco.pt/en/personal/current-accounts/open-online-bank-account",
-   "balcoes": "https://www.novobanco.com/content/dam/novobanco-com/investors/financial-disclosures/2026/1%C2%BAtrimestre/1Q2026%20Resultados.pdf",
+   "balcoes": "https://www.novobanco.com/content/dam/novobanco-com/investors/financial-disclosures/2026/3%C2%BAtrimestre/9M2026-Results.pdf.coredownload.inline.pdf",
    "apoio": "https://www.novobanco.pt/en/personal/help-and-contacts/direct-line",
    "custoMes": "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/GBES0741.pdf.coredownload.inline.pdf",
    "ab": "https://www.novobanco.pt/en/personal/current-accounts/open-online-bank-account",
@@ -485,7 +508,8 @@
    "perfis.jovem": "https://www.bancobpi.pt/contentservice/getContent?documentName=NTAXZDI0OTM4NDA4NGIX",
    "perfis.menor": "https://www.bancobpi.pt/contentservice/getContent?documentName=YZUZMTC2ZGZKNZFLNGEZ",
    "perfis.conjunta": "https://www.bancobpi.pt/particulares/contas/abrir-conta-no-bpi",
-   "premio": "https://www.bancobpi.pt/campanha-domiciliar-ordenado"
+   "premio": "https://www.bancobpi.pt/campanha-domiciliar-ordenado",
+   "tags": "https://www.bancobpi.pt/campanha-conta-online-50eur"
   },
   "novobanco-empresas": {
    "manut": "https://novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/GBES2922.pdf.coredownload.inline.pdf",
@@ -507,13 +531,13 @@
    "promo": "https://novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/GBES2922.pdf.coredownload.inline.pdf"
   },
   "revolut-business": {
-   "manut": "https://cdn.revolut.com/terms_and_conditions/pdf/business_fees_basic_53242b1e_1.5.0_1776182187_en.pdf",
+   "manut": "https://cdn.revolut.com/terms_and_conditions/pdf/business_fees_basic_53242b1e_1.6.0_1789051263_en.pdf",
    "plano": "https://www.revolut.com/pt-PT/business/business-account-plans/",
    "outrosPlanos": "https://www.revolut.com/pt-PT/business/business-account-plans/",
    "cartoes": "https://www.revolut.com/en-PT/business/business-account-plans/",
-   "transf": "https://cdn.revolut.com/terms_and_conditions/pdf/business_fees_basic_53242b1e_1.5.0_1776182187_en.pdf",
-   "levant": "https://cdn.revolut.com/terms_and_conditions/pdf/business_fees_basic_53242b1e_1.5.0_1776182187_en.pdf",
-   "cambio": "https://cdn.revolut.com/terms_and_conditions/pdf/business_fees_basic_53242b1e_1.5.0_1776182187_en.pdf",
+   "transf": "https://cdn.revolut.com/terms_and_conditions/pdf/business_fees_basic_53242b1e_1.6.0_1789051263_en.pdf",
+   "levant": "https://cdn.revolut.com/terms_and_conditions/pdf/business_fees_basic_53242b1e_1.6.0_1789051263_en.pdf",
+   "cambio": "https://cdn.revolut.com/terms_and_conditions/pdf/business_fees_basic_53242b1e_1.6.0_1789051263_en.pdf",
    "tpa": "https://revolut.com/pt-PT/business/accept-payments-pricing",
    "iban": "https://help.revolut.com/business/help/setting-up-an-account/managing-my-currency-accounts/question-local-ibans-available/",
    "estado": "https://info.portaldasfinancas.gov.pt/pt/apoio_ao_contribuinte/pagamentos_e_reembolsos/pagamentos/Como_pagar_no_Estrangeiro",
@@ -709,8 +733,8 @@
    "pagamentos": "https://www.abanca.pt/pt/cartoes/",
    "numerario": "https://www.abanca.pt/files/documents/precario-folheto-comissoes-02a74c0f.pdf",
    "carteiras": "https://www.abanca.pt/pt/cartoes/",
-   "jurosConta": "https://www.abanca.pt/files/documents/folheto-taxa-juro-precario-5baad9c7.pdf",
-   "jurosMax": "https://www.abanca.pt/files/documents/folheto-taxa-juro-precario-5baad9c7.pdf",
+   "jurosConta": "https://www.abanca.pt/files/documents/folheto-taxa-juro-precario-711aabef.pdf",
+   "jurosMax": "https://www.abanca.pt/files/documents/folheto-taxa-juro-precario-711aabef.pdf",
    "poupanca": "https://www.abanca.pt/pt/poupancas/deposito-prazo-especial/",
    "investir": "https://www.abanca.pt/pt/poupancas/",
    "garantia": "https://www.abanca.pt/pt/poupancas/deposito-prazo-especial/",

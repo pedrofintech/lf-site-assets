@@ -1,26 +1,1186 @@
 {
  "nota": "Impressão digital de cada fonte de dados/fontes.json na última verificação. PDF: texto completo. Página: valores em euros e percentagens e frases sobre comissões, isenções, cartões e campanhas. \"desde\": primeira verificação com esta impressão. \"visto\": última verificação. Gerado por ferramentas/guardar-impressoes.py.",
- "atualizado": "2026-12-01",
+ "atualizado": "2026-12-15",
  "fontes": {
+  "https://assets.traderepublic.com/assets/files/CA_PT-en.pdf": {
+   "fp": "pc552a3bf",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://assets.traderepublic.com/assets/files/Fee_Information_pt_final.pdf": {
+   "fp": "p305a15df",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://assets.traderepublic.com/assets/files/Final_PT_Ficha.pdf": {
+   "fp": "p93a2ff2d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://assets.traderepublic.com/assets/files/PR_FC_20261208.pdf": {
+   "fp": "pcb3bcc88",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://assets.traderepublic.com/assets/files/PT_Ficha_2.pdf": {
+   "fp": "paa91c9c2",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://bancobpi.pt/contentservice/getContent?documentName=ZGRMZGEZMME3NZUZNDI2": {
+   "fp": "p58754468",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://bancobpi.pt/particulares": {
+   "fp": "h2974af28c8121482",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://bancobpi.pt/particulares/cartoes": {
+   "fp": "h811c9dc512ef1947",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://bancobpi.pt/particulares/contactos-bpi/contactos": {
+   "fp": "h15bddf3f93175c7a",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://bancobpi.pt/particulares/precario---folheto-comissoes-despesas---cartoes---particulares---bpi": {
+   "fp": "pae43c2f0",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://bancobpi.pt/particulares/precario---folheto-taxas-juro---depositos---particulares": {
+   "fp": "p543b431d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://bancobpi.pt/particulares/precario---informacao-complementar---titulos": {
+   "fp": "p71ab85fb",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://cdn.revolut.com/terms_and_conditions/pdf/business_fees_basic_53242b1e_1.6.0_1789051263_en.pdf": {
+   "fp": "p753fe122",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://cdn.revolut.com/terms_and_conditions/pdf/comiss_es_para_clientes_particulares_standard_8c859b1b_2.2.6_1793878327_pt.pdf": {
+   "fp": "pfa4d1439",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://cdn.revolut.com/terms_and_conditions/pdf/documento_de_informa_o_sobre_comiss_es_6b477ca2_2.0.3_1792679958_pt.pdf": {
+   "fp": "p65b17b21",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.5.0_1796811658_pt.pdf": {
+   "fp": "pe1744848",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://cdn.revolut.com/terms_and_conditions/pdf/legal_disclaimer_9ad813f4_1.0.1_1772789574_pt.pdf": {
+   "fp": "pa2461a90",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://cdn.revolut.com/terms_and_conditions/pdf/pre_rio_18f7b306_1.5.6_1793878682_pt.pdf": {
+   "fp": "p9b1c2979",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://cdn.revolut.com/terms_and_conditions/pdf/termos_e_condi_es_mb_way_d84021e9_1.0.2_1772717297_pt.pdf": {
+   "fp": "p7c8a3380",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://cdn.revolut.com/terms_and_conditions/pdf/termos_e_condi_es_para_clientes_particulares_dac36970_2.3.3_1790931433_pt.pdf": {
+   "fp": "p4888745c",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://clientebancario.bportugal.pt/sites/default/files/precario/0007_/0007_PRE.pdf": {
+   "fp": "p29f411d4",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://clientebancario.bportugal.pt/sites/default/files/precario/0010_/0010_PRE.pdf": {
+   "fp": "p67bdeeda",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://clientebancario.bportugal.pt/sites/default/files/precario/0018_/0018_PRE.pdf": {
+   "fp": "pca90fdf2",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://clientebancario.bportugal.pt/sites/default/files/precario/0023_/0023_PRE.pdf": {
+   "fp": "pa064c6f8",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://clientebancario.bportugal.pt/sites/default/files/precario/0033_/0033_PRE_1.pdf": {
+   "fp": "pc28aeeaa",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://clientebancario.bportugal.pt/sites/default/files/precario/0035_/0035_PRE.pdf": {
+   "fp": "pcfbd9ec3",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://clientebancario.bportugal.pt/sites/default/files/precario/0061_/0061_PRE.pdf": {
+   "fp": "p210e34f5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://clientebancario.bportugal.pt/sites/default/files/precario/0065_/0065_PRE.pdf": {
+   "fp": "pe410dd2d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://clientebancario.bportugal.pt/sites/default/files/precario/0170_/0170_PRE_1_20260707000608.pdf": {
+   "fp": "pdcb541f3",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://clientebancario.bportugal.pt/sites/default/files/precario/0269_/0269_PRE_0.pdf": {
+   "fp": "p5b6bc5fd",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://comunicacion.abanca.com/es/noticias/abanca-cierra-la-compra-de-eurobic-y-se-convierte-en-la-septima-entidad-de-portugal/": {
+   "fp": "h2f97df3b811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://help.bunq.com/articles/what-are-the-benefits-of-the-bunq-free-plan": {
+   "fp": "h29f36af0811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://help.revolut.com/pt-PT/help/cards/multibanco/can-i-pay-bills-taxes-and-online-purchases-using-multibanco/": {
+   "fp": "ha78cce7d811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://ind.millenniumbcp.pt/pt/Articles/Documents/precario/SECCAO_03.pdf": {
+   "fp": "pbd6d794c",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://ind.millenniumbcp.pt/pt/Documents/empresas/abrir-conta-empresarial/Solucao-M-Empresa_AGO2025.pdf": {
+   "fp": "p0a5827df",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://ind.millenniumbcp.pt/pt/Institucional/investidores/Documents/ApresentacaoResultados/2026/20260729_Resultados_Millennium_BCP_1S26.pdf": {
+   "fp": "p1a3d3daf",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://ind.millenniumbcp.pt/pt/Particulares/Contas/Documents/dic/DIC_ContaMillennium.pdf": {
+   "fp": "p8339efad",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://ind.millenniumbcp.pt/pt/negocios/Documents/MEmpresa.pdf": {
+   "fp": "pff184e93",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://investimentos.millenniumbcp.pt/pt/Documents/10901033-PT.pdf": {
+   "fp": "p1284232e",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://investimentos.millenniumbcp.pt/pt/Documents/10903546-PT.pdf": {
+   "fp": "p4a370f22",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://investimentos.millenniumbcp.pt/pt/Documents/SC0708-PT.pdf": {
+   "fp": "p5bc1d5cb",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://investimentos.millenniumbcp.pt/pt/Documents/SC0729-PT.pdf": {
+   "fp": "pfb0dcdb1",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://moey.pt/abrir-conta-bancaria-online": {
+   "fp": "h849f83fd709403ca",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://moey.pt/en/open-account": {
+   "fp": "h9ac95a44b547915e",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://moey.pt/hubfs/Condicoes_Gerais_Conta_Moey_v41.pdf": {
+   "fp": "p5ae6e8bd",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://moey.pt/hubfs/DIC_MOEY-3.pdf": {
+   "fp": "p53f0ce37",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://moey.pt/hubfs/FIN%20MOEY%20GOALS.pdf": {
+   "fp": "pae53d2f0",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://moey.pt/hubfs/FIN_MOEY_v33_pt.pdf": {
+   "fp": "pb3369f1d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://n26.com/en-eu/free-bank-account": {
+   "fp": "h6ceb5145811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://n26.com/en-eu/free-business-account": {
+   "fp": "h5d92ea99811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://n26.com/en-eu/plans-business": {
+   "fp": "h997e0cb6811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://n26.com/en-eu/savings-account": {
+   "fp": "ha7a87bd2811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://n26.com/en-eu/savings-account-lifecycle": {
+   "fp": "ha7a87bd2811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/GBES2922.pdf.coredownload.inline.pdf": {
+   "fp": "p3b2daa37",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/precario/outros-clientes/OC_FCD_contas_deposito.pdf.coredownload.inline.pdf": {
+   "fp": "p023ebd29",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/precario/particulares/P_FCD_cartoes_credito_debito.pdf": {
+   "fp": "p0e56817d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://revolut.com/pt-PT/business/accept-payments-pricing": {
+   "fp": "hc41fb4b57004e583",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://revolut.com/pt-PT/contact-us": {
+   "fp": "ha78cce7d610ef5d3",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://revolut.com/pt-PT/instant-access-savings": {
+   "fp": "h54c4c1c4a7119144",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://revolut.com/pt-PT/our-pricing-plans": {
+   "fp": "hcdca55ecfedeb4d5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://support.apple.com/pt-pt/109516": {
+   "fp": "h811c9dc5f7aaaf0b",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://support.n26.com/en-at/memberships-and-account-types/business-accounts/how-does-n26-business-work": {
+   "fp": "hae773083811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://support.n26.com/en-de/app-and-features/overdraft-and-credit/how-to-get-a-n26-overdraft": {
+   "fp": "hbf1849a6811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://support.n26.com/en-es/memberships-and-account-types/business-accounts/what-is-a-n26-business-account": {
+   "fp": "h5d92ea99811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://support.n26.com/en-eu/app-and-features/savings-and-invest/what-is-n26-instant-savings-de-iban-austria": {
+   "fp": "ha8f82d22811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://support.n26.com/en-eu/payments-transfers-and-withdrawals/card-and-online-payments/how-to-use-my-card-to-pay-abroad": {
+   "fp": "hb005d102811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://support.n26.com/en-eu/payments-transfers-and-withdrawals/transfers/what-are-instant-transfers": {
+   "fp": "hf831959c811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://support.n26.com/en-eu/payments-transfers-and-withdrawals/withdrawals/how-often-can-i-withdraw-cash-for-free": {
+   "fp": "h447bfc27811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://wise.com/help/articles/50VrYRVwHcsYeKzvWbjf3n/how-our-eu-entity-wise-europe-sa-safeguards-customer-funds": {
+   "fp": "h6a961277811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://wise.com/pt/blog/abrir-conta-wise-portugal": {
+   "fp": "ha795163052b0d9cd",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://wise.com/pt/business/": {
+   "fp": "h8ef8c760811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://wise.com/pt/help/articles/50VrYRVwHcsYeKzvWbjf3n/como-a-nossa-entidade-da-ue-wise-europe-sa-salvaguarda-os-fundos-dos-clientes": {
+   "fp": "h64a7670d811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://wise.com/pt/interest/": {
+   "fp": "h5df0f2c8811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://wise.com/pt/pricing/": {
+   "fp": "h9b8d8765811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://wise.com/pt/pricing/business/": {
+   "fp": "hab9d6cc0811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://wise.com/pt/pricing/business/card-fees": {
+   "fp": "h922bba44811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://wise.com/pt/pricing/business/send-money": {
+   "fp": "h38af8ded811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://wise.com/pt/pricing/card-fees": {
+   "fp": "hbb0ce0b1811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://wise.com/us/blog/deposit-cash-wise-account": {
+   "fp": "h8a719d7b811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.abanca.pt/files/documents/dic-conta-new-life-81cf349f.pdf": {
+   "fp": "p4e6da959",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.abanca.pt/files/documents/fin-conta-business-basic-empresas-254c524b.pdf": {
+   "fp": "p756a1104",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.abanca.pt/files/documents/fin-conta-futuro-2dc3f241.pdf": {
+   "fp": "pc654b8af",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.abanca.pt/files/documents/fin-conta-new-life-6712f6e1.pdf": {
+   "fp": "p28213262",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.abanca.pt/files/documents/folheto-taxa-juro-precario-711aabef.pdf": {
+   "fp": "p428e8fb3",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.abanca.pt/files/documents/precario-folheto-comissoes-02a74c0f.pdf": {
+   "fp": "p16094fbb",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.abanca.pt/pt/cartoes/": {
+   "fp": "h5dc9780a5c5de5eb",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.abanca.pt/pt/contacte-nos/": {
+   "fp": "h811c9dc528f28063",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.abanca.pt/pt/contas/campanha-domiciliacao-ordenado/": {
+   "fp": "hcfa0f0649da85241",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.abanca.pt/pt/empresas/contas/conta-business": {
+   "fp": "h3a0cdfbd811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.abanca.pt/pt/poupancas/": {
+   "fp": "h43c4f3be478dcbec",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.abanca.pt/pt/poupancas/deposito-prazo-especial/": {
+   "fp": "hfa3500de811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.activobank.pt/abertura-conta": {
+   "fp": "h2f97df3be19fb824",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.activobank.pt/cartao-debito": {
+   "fp": "hf97d96a0b3421dd1",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.activobank.pt/conta-menores": {
+   "fp": "ha9f8e0676afcb5ef",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.activobank.pt/conta-simples": {
+   "fp": "h30a2c0293f194679",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.activobank.pt/onde-estamos": {
+   "fp": "h811c9dc52a255cf1",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.activobank.pt/pagamentos-digitais": {
+   "fp": "h811c9dc52a255cf1",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.activobank.pt/planos": {
+   "fp": "hde2b302ce9435bbd",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobest.pt/ptg/AberturaContaOnline": {
+   "fp": "ha3c0459e47c263ce",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobest.pt/ptg/best__cartoes?active=visadebit": {
+   "fp": "h5ff1b28acb5ec76f",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobest.pt/ptg/best_contactos": {
+   "fp": "h6646394d03cd0987",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobest.pt/ptg/best_contas?active=digital": {
+   "fp": "h77d3c3d561089990",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobest.pt/ptg/best_contas?active=startplus": {
+   "fp": "h77d3c3d561089990",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobest.pt/ptg/depositos": {
+   "fp": "h8af0fe4896c0c27b",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobest.pt/ptg/investimento": {
+   "fp": "ha2172317fcb7ec16",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobpi.pt/campanha-domiciliar-ordenado": {
+   "fp": "h83b2329b874414ed",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobpi.pt/contentservice/getContent?documentName=MZI0NDMXYWM5ODGZNGZJ": {
+   "fp": "p0fd8a5e4",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobpi.pt/contentservice/getContent?documentName=NDCYNGI3YZA4MMEXNGUZ": {
+   "fp": "pc18e42a5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobpi.pt/contentservice/getContent?documentName=NTAXZDI0OTM4NDA4NGIX": {
+   "fp": "p5df3ca1d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobpi.pt/contentservice/getContent?documentName=OTEZMMI2MZUZNZBMNDZI": {
+   "fp": "pacd4f97f",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobpi.pt/contentservice/getContent?documentName=YZUZMTC2ZGZKNZFLNGEZ": {
+   "fp": "pfc02f814",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobpi.pt/contentservice/getContent?documentName=ZTK4ZGFHZJJKMJHKNDU0": {
+   "fp": "p5cc4c349",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobpi.pt/empresas/contas-valor-bpi-negocios": {
+   "fp": "h3c68b4d127294121",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobpi.pt/particulares/contas/abrir-conta-no-bpi": {
+   "fp": "h4d2c7d9518570243",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobpi.pt/particulares/planos-contas": {
+   "fp": "h5d89f16b3de31468",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bancobpi.pt/particulares/planos-contas/plano-livre": {
+   "fp": "h013ffd7bdd565262",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
   "https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/PP5928.pdf": {
    "fp": "pfe225db2",
    "desde": "2026-12-01",
-   "visto": "2026-12-01"
+   "visto": "2026-12-15"
   },
   "https://www.bancomontepio.pt/content/dam/montepio/pdf/geral/precario/folheto-comissoes-despesas/outros-clientes/9-comissoes-contas-deposito-outros-clientes.pdf": {
    "fp": "p6fb75e0e",
    "desde": "2026-12-01",
-   "visto": "2026-12-01"
+   "visto": "2026-12-15"
   },
   "https://www.bancomontepio.pt/content/dam/montepio/pdf/geral/precario/folheto-taxas-juro/outros-clientes/19-taxas-contas-deposito-outros-clientes.pdf": {
-   "fp": "p1138ee99",
-   "desde": "2026-12-01",
-   "visto": "2026-12-01"
+   "fp": "p5a736afe",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
   },
   "https://www.bancomontepio.pt/empresas/gestao-corrente/contas-e-solucoes": {
    "fp": "hf846c83899a17f41",
    "desde": "2026-12-01",
-   "visto": "2026-12-01"
+   "visto": "2026-12-15"
+  },
+  "https://www.bankinter.pt/cartoes/apple-pay": {
+   "fp": "ha6c96790ff1ef620",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bankinter.pt/conta-mais-ordenado": {
+   "fp": "h24e9c40d9002864f",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bankinter.pt/contactos1": {
+   "fp": "ha6c96790ad6fa196",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bankinter.pt/dia-a-dia/bankinter-mobile-app": {
+   "fp": "ha6c967900a0b0b5e",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bankinter.pt/dia-a-dia/contas-oferta/abrir-conta-bankinter-online": {
+   "fp": "he436b95f155335bf",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bankinter.pt/dia-a-dia/contas-oferta/conta-jovem-bk-mini": {
+   "fp": "hbe485e878d9c6fc2",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bankinter.pt/dia-a-dia/contas-oferta/conta-mais-ordenado": {
+   "fp": "h24e9c40d9002864f",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bankinter.pt/documents/20182/497914/DIC+Conta+ONline+-+PT+01.102023.pdf/694ebe83-ac04-4764-8072-26bfd3effda9?version=1.2": {
+   "fp": "p1dcecc9e",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bankinter.pt/documents/20182/497914/FIN+Conta+ONline/9bf9ea97-b9b2-4aef-9aed-0572f45e2542?version=1.21": {
+   "fp": "p490d4462",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bankinter.pt/informacao-util-footer": {
+   "fp": "ha6c96790c6a38859",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.big.pt/AbrirConta/AberturaDeContas/Condicoes/Junior": {
+   "fp": "hb3c90b14340a969a",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.big.pt/Apoio/ApoioAoCliente": {
+   "fp": "h7102e869e0232774",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.big.pt/Cartoes/Cartoes": {
+   "fp": "h811c9dc5834dd876",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.big.pt/Precario/PrecarioInvesteFuturo": {
+   "fp": "h77668eb0d2a21f3f",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.big.pt/QuemSomos/ApoioAgenciasContactos/Contactos": {
+   "fp": "h1db96b4a811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.big.pt/TaxasDepositos/ContaBigAforro": {
+   "fp": "hba8ff849878c18f1",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.big.pt/TaxasDepositos/SuperConta": {
+   "fp": "h903c41df68a69a2d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.big.pt/pdf/BIG018b_precario.pdf": {
+   "fp": "p1c195bee",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.big.pt/pdf/abrirconta/CondicoesGerais_AC.pdf": {
+   "fp": "pc72805e4",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bportugal.pt/sites/default/files/anexos/legislacoes/437664911_2.docx.pdf": {
+   "fp": "pa98c5e50",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bunq.com/en-es/personal/features/atm-withdrawals-and-deposits": {
+   "fp": "h2c2e47e2811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bunq.com/pt-pt/personal/plans": {
+   "fp": "h32c525162701ae16",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bunq.com/pt-pt/personal/plans/bunq-free": {
+   "fp": "h4587047436e4dd23",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.bunq.com/pt-pt/savings": {
+   "fp": "h7ec7341bff2db772",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Ajuda/Contactos/Pages/Contactos.aspx": {
+   "fp": "h811c9dc55b14d3ea",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Empresas/Gestao_corrente/Contas-ordem/Documents/Abertura-Conta-Empresas.pdf": {
+   "fp": "p7c6e910f",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Empresas/Gestao_corrente/Pages/Conta-Caixa-Business.aspx": {
+   "fp": "h9c13ba5940b7ce2f",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Empresas/Gestao_corrente/PublishingImages/Conta-Caixa/ICGDPT0389.pdf": {
+   "fp": "p1308adc0",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Empresas/Gestao_corrente/PublishingImages/Conta-Caixa/ICGDPT0390.pdf": {
+   "fp": "pc0337dae",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Empresas/Gestao_corrente/Servicos/Pages/Solucao-TPA-Caixa.aspx": {
+   "fp": "hfdaa8a64811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Investor-Relations/Informacao-Financeira/CGD/Relatorios-Contas/2026/Documents/Press-Release-PT-1S-2026.pdf": {
+   "fp": "p0ab14a20",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Particulares/Cartoes/Cartoes-de-Debito/Pages/Cartao-Debito-Caixa-Debito.aspx": {
+   "fp": "h7ce374322ff2c753",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Documents/TC-aberturaConta-camp2026.pdf": {
+   "fp": "p24fae6c9",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Pages/Abertura-conta.aspx": {
+   "fp": "h92aff26ac81cc403",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Particulares/Contas/Caixadirecta/Pages/Caixadirecta.aspx": {
+   "fp": "h811c9dc532ca0e62",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Particulares/Contas/Contas-a-Ordem/Pages/Caixajovem-Extracto.aspx": {
+   "fp": "hfce88388f2bd6547",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Particulares/Contas/Contas-a-Ordem/Pages/Conta-Caixa-S.aspx": {
+   "fp": "h3ac7be08f42ba80a",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Particulares/Poupanca-Investimento/Depositos-a-Prazo-e-Poupanca/Pages/conta-poupanca-diaria.aspx": {
+   "fp": "hea5f2d23c2a2ec5c",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Precario/Documents/17.pdf": {
+   "fp": "p5e6d8381",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Precario/Documents/19.pdf": {
+   "fp": "pa62e7e16",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Precario/Documents/3.pdf": {
+   "fp": "pd72edadb",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Precario/Documents/9.pdf": {
+   "fp": "paa0cb0b8",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/Precario/Documents/Folheto-Completo-Comissoes-Despesas.pdf?v=11": {
+   "fp": "p1a41cb0c",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.cgd.pt/_layouts/15/CaixatecCGDLayoutsV2/fin.aspx?pff=400&pfc=014&moe=EUR": {
+   "fp": "p44b4a5f7",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.creditoagricola.pt/-/media/0f36e5a4e33b476ababd2487c429d8f1.pdf": {
+   "fp": "p19d2acd4",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.creditoagricola.pt/-/media/b475f42d70834ab9b128f44eb7ae3011.pdf": {
+   "fp": "p06c36cce",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.creditoagricola.pt/empresas/tesouraria/conta-pacote-ca-empresas-mais": {
+   "fp": "h9ffcf442e6a9b4b2",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.millenniumbcp.pt/abrir-conta-online": {
+   "fp": "h540bccede018ce01",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.millenniumbcp.pt/cartoes/cartao-debito": {
+   "fp": "h833a95aa37050da6",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.millenniumbcp.pt/cartoes/m-travel": {
+   "fp": "h23a0b41200f140c7",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.millenniumbcp.pt/contactos": {
+   "fp": "h811c9dc5aed20bc6",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.millenniumbcp.pt/contas/abrir-conta-para-menor/lets-go": {
+   "fp": "h5b75d50c600ce0a4",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.millenniumbcp.pt/contas/conta-a-ordem/conta-millennium-cliente-frequente": {
+   "fp": "hd6bd3c30cee98ff7",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.millenniumbcp.pt/empresas": {
+   "fp": "h2f97df3b811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.millenniumbcp.pt/empresas/abrir-conta-empresa-online": {
+   "fp": "ha345049886646f5b",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.millenniumbcp.pt/investimentos": {
+   "fp": "h72df173b1c482591",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.millenniumbcp.pt/media/hovb5c5p/reg-campanha-pingo-doce-novos.pdf": {
+   "fp": "p1c7d90e3",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.millenniumbcp.pt/poupanca/reforco-frequente": {
+   "fp": "hd796870183f3fc42",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.moey.pt/": {
+   "fp": "h5cdd023561dec4b0",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.com/content/dam/novobanco-com/investors/financial-disclosures/2026/3%C2%BAtrimestre/9M2026-Results.pdf.coredownload.inline.pdf": {
+   "fp": "p1495c788",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/GBES0741.pdf.coredownload.inline.pdf": {
+   "fp": "p3eb8e741",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/GBES2960.pdf.coredownload.inline.pdf": {
+   "fp": "pc4bfcb34",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/precario/outros-clientes/OC_FCD_transferencias.pdf.coredownload.inline.pdf": {
+   "fp": "p531855fe",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/precario/particulares/PRE-FT.pdf.coredownload.inline.pdf": {
+   "fp": "pb7d822fb",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/empresas/tesouraria/contas/solucao-novo-negocio": {
+   "fp": "h1bc9870ca528c1b3",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/en/personal/cards/digital-payments": {
+   "fp": "h2f97df3bf0cc925d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/en/personal/current-accounts/accounts-with-no-maintenance-fees": {
+   "fp": "h87a18aa68006f2ce",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/en/personal/current-accounts/open-current-account-online": {
+   "fp": "h59d3eb32f0cc925d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/en/personal/current-accounts/open-online-bank-account": {
+   "fp": "h2f97df3bf0cc925d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/en/personal/current-accounts/packaged-accounts/100-account": {
+   "fp": "hf6099500f0cc925d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/en/personal/current-accounts/packaged-accounts/1825-account": {
+   "fp": "h99ccb9d51bedc681",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/en/personal/digital-channels/online-banking": {
+   "fp": "h2f97df3bf0cc925d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/en/personal/help-and-contacts/direct-line": {
+   "fp": "h2f97df3bf0cc925d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.novobanco.pt/particulares/contas/contas-pacote/conta-100": {
+   "fp": "h145a0f90244f4d0b",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.openbank.pt/": {
+   "fp": "h9783d01749ceb85e",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.openbank.pt/assets/static/pt/pdf/Products/Precontratual_CartaoR42_PT.pdf": {
+   "fp": "p943f06b7",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.openbank.pt/assets/static/pt/pdf/Products/Precontratual_ContaOrdem_DIC_PT.pdf": {
+   "fp": "p549b4cbb",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.openbank.pt/assets/static/pt/pdf/Products/Precontratual_ContaOrdem_PT.pdf": {
+   "fp": "p98e34ddf",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.openbank.pt/cartao-debito-r42": {
+   "fp": "hb7c9ee30784dd597",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.openbank.pt/cartoes-bancarios": {
+   "fp": "hd9bdf988881de4a5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.openbank.pt/conta-poupanca": {
+   "fp": "h2ecaf55077452911",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.openbank.pt/conta-remunerada-poupanca": {
+   "fp": "ha1ed4ccb91ab5c2d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.openbank.pt/domiciliar-ordenado": {
+   "fp": "h7e642b76811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.openbank.pt/enviar-dinheiro": {
+   "fp": "h811c9dc5350a18d0",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.openbank.pt/informacao-legal-reclamacoes": {
+   "fp": "hd7ed8a9913929a2f",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.revolut.com/en-PT/business/": {
+   "fp": "h719c7ef668520cd9",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.revolut.com/en-PT/business/business-account-plans/": {
+   "fp": "he6d817a7170c70a3",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.revolut.com/pro-vs-business/": {
+   "fp": "hdfe0fdde811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.revolut.com/pt-PT/business/": {
+   "fp": "hbc3242c38546fd81",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.revolut.com/pt-PT/business/blog/post/business-invest/": {
+   "fp": "hadd9869fd4937213",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.revolut.com/pt-PT/business/business-account-plans/": {
+   "fp": "hb8584c9d1283dec5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.revolut.com/pt-PT/business/savings/": {
+   "fp": "hd2e98d31fc92cbfd",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.revolut.com/pt-PT/open-joint-bank-account/": {
+   "fp": "h395f7ec4b94ec157",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/contactos": {
+   "fp": "h5dfc948aafa3c742",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/contas": {
+   "fp": "h0dacee4902e6f085",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/contas/conta-bancaria-para-menores": {
+   "fp": "heac2c9b01ec2112b",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/contas/conta-santander-mais": {
+   "fp": "h16e313d47037caab",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/empresas/abrir-conta-empresas-online": {
+   "fp": "h9ba89aee95514d0d",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/empresas/tesouraria/pagamentos-cobrancas/tpa-getnet": {
+   "fp": "h4c463c344f327fb6",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/investimentos": {
+   "fp": "hb36f3b6f9b80ca2f",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pagamentos-digitais": {
+   "fp": "h5dfc948a51f7f0a1",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/investor-relations/santander-totta-sa/comunicados-resultados/2026/PR_Set26_VF.pdf": {
+   "fp": "pff9bbba4",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/particulares/campanhas/BST-IE-50009285.pdf": {
+   "fp": "p2fb07a06",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/particulares/campanhas/BST-IE-50009295.pdf": {
+   "fp": "p9b705a30",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/particulares/campanhas/BST-IE-50009296.pdf": {
+   "fp": "pd8e4e409",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/particulares/contas/conta-jovem/BST-IE-50008945.pdf": {
+   "fp": "p71d044ef",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/particulares/contas/contas-mundo-123/BST-IE-50008239.pdf": {
+   "fp": "p5f705da6",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/particulares/contas/contas-mundo-123/BST-IE-50008240.pdf": {
+   "fp": "p35d53981",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/pdfs-empresas/contas/BST-IE-50008453.pdf": {
+   "fp": "pfaef0326",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/precario-banco-outros-documentos/contas/em-vigor/BST-IE-50008231.pdf": {
+   "fp": "pc5805dae",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/precario-banco/folheto-comissoes-despesas/clientes-particulares/3-cartoes-credito-debito/3_folhetocomissoesdespesas_cp_cartoescreddeb.pdf": {
+   "fp": "pd64c1954",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/precario-banco/folheto-comissoes-despesas/outros-clientes/11-cartoes-credito-debito/11_folhetocomissoesdespesas_oc_cartoescreddeb.pdf": {
+   "fp": "p6fc69155",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/precario-banco/folheto-comissoes-despesas/outros-clientes/13-transferencias/13_folhetocomissoesdespesas_oc_transferencias.pdf": {
+   "fp": "p8124ceaa",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/pdfs/precario-banco/folheto-comissoes-despesas/outros-clientes/9-contas-deposito/9_folhetocomissoesdespesas_oc_contasdep.pdf": {
+   "fp": "p07cd0869",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.santander.pt/poupancas": {
+   "fp": "h5850d6a55b3f521c",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
+  },
+  "https://www.wise.com/help/articles/2ns36RddtM1kAb5vbWxGMx/getting-paid-to-your-wise-business-by-card-apple-pay-or-google-pay": {
+   "fp": "hd252c827811c9dc5",
+   "desde": "2026-12-15",
+   "visto": "2026-12-15"
   }
  }
 }
