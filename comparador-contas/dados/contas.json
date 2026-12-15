@@ -1,5 +1,5 @@
 {
- "verificado": "1 de dezembro de 2026",
+ "verificado": "15 de dezembro de 2026",
  "comparar": {
   "particular": [
    "revolut",
@@ -61,7 +61,7 @@
       "s": "Na app dos pais"
      },
      "nota": "Subconta do pai ou da mãe, que têm de ter conta Revolut. No plano Standard inclui 1 conta para menores. O jovem tem app própria.",
-     "src": "https://www.revolut.com/pt-PT/kids-and-teens/kids-bank-account/"
+     "src": "https://www.revolut.com/pt-PT/revolut-kids-and-teens-parent-and-guardians/"
     },
     "conjunta": {
      "v": "2 titulares",
@@ -329,6 +329,12 @@
      "w": 1,
      "i": "usr",
      "s": "A Conta Bankinter Online sem comissões é só para novos clientes"
+    },
+    {
+     "t": "100€ para casais",
+     "w": 0,
+     "s": "O cônjuge de um cliente que abra conta como 1.º titular até 31/12/2026 recebe 100€ brutos, com 1.000€ na conta durante 6 meses. Se nenhum dos dois for cliente, o casal recebe 100€ uma só vez. Código CASALBK26",
+     "ate": "2026-12-31"
     }
    ],
    "premio": {
@@ -928,7 +934,7 @@
     },
     "numerario": {
      "v": "Não",
-     "s": "Depósitos em lojas só nos Países Baixos, Alemanha e Áustria"
+     "s": "Depósitos em lojas só nos planos pagos (desde 3,99€/mês) e nos países com PaysafeCash ou Barzahlen"
     },
     "carteiras": {
      "v": "Sim",
@@ -1142,7 +1148,6 @@
      "produto": "Conta Start Plus",
      "idade": "Até aos 17 anos",
      "custoMes": 0,
-     "conf": true,
      "cartao": "Grátis",
      "ab": {
       "v": "Mín. 100€",
@@ -1430,8 +1435,17 @@
     "v": "Sem mínimo",
     "s": "Online"
    },
+   "perfis": {
+    "conjunta": {
+     "v": "2 titulares",
+     "s": "Na app, os 2 com conta",
+     "cartao2": "2.º cartão: 5,20€ uma vez",
+     "nota": "Conta coletiva à parte, com IBAN português e 0€ de manutenção. Os 2 titulares têm de ter conta individual na Trade Republic com IBAN português, 18 anos ou mais e residência fiscal em Portugal. Rende 2,50% TANB sobre todo o saldo, sem a campanha de 4%.",
+     "src": "https://assets.traderepublic.com/assets/files/Final_PT_Ficha.pdf"
+    }
+   },
    "review": "https://www.literaciafinanceira.pt/artigos/analise-trade-republic-portugal",
-   "src": "https://assets.traderepublic.com/assets/files/FeeInformation_PaymentAccount_en.pdf",
+   "src": "https://assets.traderepublic.com/assets/files/Fee_Information_pt_final.pdf",
    "f": {
     "custoAno": 0,
     "iban": "PT",
@@ -1451,8 +1465,8 @@
      "s": "Conta sem comissão de manutenção"
     },
     "cartao": {
-     "v": "Físico: 5€ uma vez",
-     "s": "Cartão Visa de débito. O virtual é grátis e o físico Classic custa 5€, sem anuidade"
+     "v": "Físico: 5,20€ uma vez",
+     "s": "Cartão Visa de débito. O virtual é grátis e o físico Classic custa 5€ + IS, sem anuidade"
     },
     "credito": {
      "v": "Não tem",
@@ -1460,11 +1474,11 @@
     },
     "levant": {
      "v": "Grátis a partir de 100€",
-     "s": "Abaixo de 100€ pagas 1€ por levantamento"
+     "s": "Abaixo de 100€ pagas 1€ + IS (1,04€) por levantamento"
     },
     "levantFora": {
      "v": "Grátis a partir de 100€",
-     "s": "Abaixo de 100€, 1€. Câmbio Visa sem comissão da Trade Republic. O dono do multibanco pode cobrar"
+     "s": "Abaixo de 100€, 1€ + IS (1,04€). Câmbio Visa sem comissão da Trade Republic. O dono do multibanco pode cobrar"
     },
     "transf": {
      "v": "Grátis",
@@ -1488,7 +1502,7 @@
     },
     "numerario": {
      "v": "Não",
-     "s": "Carregas por transferência ou cartão"
+     "s": "Carregas por transferência sem custo. Com cartão, Apple Pay ou Google Pay pagas 1% + IS"
     },
     "carteiras": {
      "v": "Sim",
@@ -1496,7 +1510,7 @@
     },
     "jurosConta": {
      "v": "4,00% TANB até 20.000€",
-     "s": "Novos clientes, até 1 de março de 2027. Acima disso e para clientes atuais, 2,50% TANB (taxa do BCE). Juros mensais, com retenção de IRS. Verificado a 13 de novembro de 2026"
+     "s": "Novos clientes, até 1 de março de 2027. Acima disso e para clientes atuais, 2,50% TANB (taxa do BCE). Tens de ativar os juros na app. Juros mensais, com retenção de IRS. Verificado a 15 de dezembro de 2026"
     },
     "poupanca": {
      "v": "-",
@@ -1508,7 +1522,7 @@
     },
     "garantia": {
      "v": "Até 100.000€",
-     "s": "Em contas de bancos parceiros, protegidas até 100.000€ por cliente. Acima do montante de parceiro vai para fundos monetários, sem garantia"
+     "s": "Só a parte em bancos parceiros: até 5.000€ nas contas abertas desde 16 de julho de 2026. O resto vai para fundos monetários, sem garantia de depósitos"
     },
     "regulador": {
      "v": "BaFin, Bundesbank e Banco de Portugal",
@@ -1590,7 +1604,7 @@
     "conjunta": {
      "v": "Vários titulares",
      "s": "Só na agência",
-     "cartao2": "2.º cartão: por confirmar",
+     "cartao2": "1 cartão incluído",
      "nota": "Aceita vários titulares, mas só na agência: online a conta abre com 1 titular. O pacote S inclui 1 cartão de débito.",
      "src": "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Pages/Abertura-conta.aspx"
     }
@@ -1691,7 +1705,15 @@
      "v": "Telefone 24 horas",
      "s": "217 900 790, todos os dias. Assistente digital no site"
     }
-   }
+   },
+   "tags": [
+    {
+     "t": "50€ para novos clientes",
+     "w": 0,
+     "s": "Para contas abertas na app ou na agência até 31/12/2026 com a Conta Caixa S, M ou Azul. Exige depósito de 50€ e, em 30 dias, 3 movimentos acima de 5€ ou 1 débito direto ativo",
+     "ate": "2026-12-31"
+    }
+   ]
   },
   {
    "id": "abanca",
@@ -2050,6 +2072,12 @@
      "w": 0,
      "i": "cal",
      "s": "Sem comissão de manutenção nos primeiros 6 meses se abrires a conta online. Depois, 8,94€ por mês"
+    },
+    {
+     "t": "50€ com o código NATAL50",
+     "w": 0,
+     "s": "Para novos clientes que abram a conta online com o código NATAL50 até 30/12/2026. Exige cartão de débito ativo, uma transferência única de 150€ em 30 dias e 12 meses de permanência",
+     "ate": "2026-12-30"
     }
    ],
    "promo": {
@@ -2058,8 +2086,8 @@
    },
    "premio": {
     "t": "Até 1.000€ em pontos ou 500€",
-    "s": "1.000€ em pontos Santander Rewards (750€ com o ordenado e 250€ com 1 débito direto) ou 500€ na conta, com ordenado desde 1.200€. 100€ na conta com ordenado de 850€ a 1.199€. Só novos clientes, fidelização de 25 meses. Contas abertas até 02/12/2026.",
-    "ate": "2026-12-02",
+    "s": "1.000€ em pontos Santander Rewards (750€ com o ordenado e 250€ com 1 débito direto) ou 500€ na conta, com ordenado desde 1.200€. 100€ na conta com ordenado de 850€ a 1.199€. Só novos clientes, fidelização de 25 meses. Contas abertas até 30/12/2026.",
+    "ate": "2026-12-30",
     "url": "https://www.santander.pt/contas/domiciliar-ordenado"
    },
    "ab": {
@@ -2078,7 +2106,15 @@
      },
      "premio": true,
      "nota": "Manutenção e cartão de débito do 1.º titular grátis até aos 26 anos. Dos 27 aos 30 anos, 6€ + IS por trimestre de manutenção mais o cartão. Aos 31 anos passa a conta normal.",
-     "src": "https://www.santander.pt/pdfs/particulares/contas/conta-jovem/BST-IE-50008945.pdf"
+     "src": "https://www.santander.pt/pdfs/particulares/contas/conta-jovem/BST-IE-50008945.pdf",
+     "tags": [
+      {
+       "t": "30€ com o código NATAL30",
+       "w": 0,
+       "s": "Dos 18 aos 26 anos, para novos clientes que abram a Conta Jovem online com o código NATAL30 até 30/12/2026. Exige cartão de débito ativo, uma transferência única de 30€ em 30 dias e 12 meses de permanência",
+       "ate": "2026-12-30"
+      }
+     ]
     },
     "menor": {
      "produto": "Conta Sub18",
@@ -2090,7 +2126,15 @@
       "s": "Na app ou no balcão"
      },
      "nota": "Dos 0 aos 12 anos, 2 cartões pré-pagos grátis. Dos 13 aos 17, cartão de débito grátis e app para menores. Abrem os pais, os avós ou o representante legal.",
-     "src": "https://www.santander.pt/contas/conta-bancaria-para-menores"
+     "src": "https://www.santander.pt/contas/conta-bancaria-para-menores",
+     "tags": [
+      {
+       "t": "Oferta de 20€ na poupança",
+       "w": 0,
+       "s": "Ao abrir a primeira conta e fazer um Depósito Jovem de 20€, recebe mais 20€ para a poupança. Até 31/12/2026",
+       "ate": "2026-12-31"
+      }
+     ]
     },
     "conjunta": {
      "v": "Vários titulares",
@@ -2188,8 +2232,8 @@
      "s": "Com Chave Móvel Digital (sem mínimo) ou Cartão de Cidadão e vídeo (50€). No balcão: 150€ recomendados"
     },
     "balcoes": {
-     "v": "261 agências",
-     "s": "Rede em Portugal em junho de 2026"
+     "v": "258 agências",
+     "s": "Rede em Portugal em setembro de 2026"
     },
     "apoio": {
      "v": "Telefone 24 horas",
@@ -2272,7 +2316,7 @@
     },
     "cartao": {
      "v": "Incluído",
-     "s": "Cartão de débito sem comissão na Conta 100%. O cartão pré-pago está temporariamente indisponível para novas adesões. À parte o débito custa 25€/ano + IS"
+     "s": "Cartão de débito sem comissão na Conta 100%. O cartão pré-pago está temporariamente indisponível para novas adesões. À parte o débito custa 24€/ano + IS"
     },
     "credito": {
      "v": "Incluído",
@@ -2337,8 +2381,8 @@
      "s": "Chave Móvel Digital ou documento, selfie em vídeo e assinatura digital. Online só para cidadãos portugueses, brasileiros ou com passaporte do Espaço Schengen, com residência em Portugal. Mínimo 250€"
     },
     "balcoes": {
-     "v": "302 balcões",
-     "s": "Rede do grupo em março de 2026"
+     "v": "301 balcões",
+     "s": "Rede do grupo em setembro de 2026"
     },
     "apoio": {
      "v": "Telefone todos os dias",
@@ -2384,7 +2428,15 @@
      },
      "nota": "Sem comissão de manutenção dos 18 aos 25 anos. Inclui 2 cartões de débito e 2 cartões de crédito BPI Classic sem comissão. Aos 26 anos passa a 5,19€ por mês com IS (ordenado ou pensão desde 500€ ou 30.000€ em aplicações) ou 8,31€ sem essas condições. Permanência mínima de 3 meses.",
      "src": "https://www.bancobpi.pt/contentservice/getContent?documentName=NTAXZDI0OTM4NDA4NGIX",
-     "premio": true
+     "premio": true,
+     "tags": [
+      {
+       "t": "50€ na abertura pela app",
+       "w": 0,
+       "s": "Para novos clientes com 18 ou mais anos que abram um Plano BPI na BPI App e adiram à campanha até 31/12/2026. Permanência de 12 meses",
+       "ate": "2026-12-31"
+      }
+     ]
     },
     "menor": {
      "produto": "Plano Jovem",
@@ -2500,7 +2552,15 @@
      "v": "Telefone 24 horas",
      "s": "BPI Direto 21 720 77 07, 24 horas por dia. Assistente virtual também 24 horas"
     }
-   }
+   },
+   "tags": [
+    {
+     "t": "50€ na abertura pela app",
+     "w": 0,
+     "s": "Para novos clientes com 18 ou mais anos que abram um Plano BPI na BPI App e adiram à campanha até 31/12/2026. Permanência de 12 meses",
+     "ate": "2026-12-31"
+    }
+   ]
   },
   {
    "id": "novobanco-empresas",
@@ -3609,7 +3669,7 @@
     },
     "tpa": {
      "v": "Não",
-     "s": "Sem terminal. Receber por cartão com link de pagamento está indisponível para novos clientes Wise Business"
+     "s": "Sem terminal. Depois de pedires o serviço à Wise, recebes por cartão com link de pagamento: 1% nos cartões nacionais de particulares e 2,9% nos restantes"
     },
     "cheques": {
      "v": "Não",
