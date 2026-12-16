@@ -836,7 +836,7 @@
    "seg": "particular",
    "ordem": 7,
    "name": "bunq",
-   "produto": "bunq Free",
+   "produto": "bunq Core",
    "tipo": "digital",
    "tipoTxt": "Banco digital",
    "entidade": "bunq B.V",
@@ -851,10 +851,9 @@
    },
    "tags": [
     {
-     "t": "Levantamentos a 2,99€",
+     "t": "Grátis com 100€ de saldo",
      "w": 1,
-     "i": "cash",
-     "s": "Sem levantamentos grátis no plano Free e só em multibancos com Apple Pay ou Google Pay"
+     "s": "Abaixo de 100€ nas contas à ordem e conjuntas pagas 3,99€ por mês. Quem abre conta tem um mês para lá chegar"
     }
    ],
    "ab": {
@@ -862,17 +861,28 @@
     "s": "Online"
    },
    "perfis": {
+    "jovem": {
+     "produto": "bunq Pro para estudantes",
+     "idade": "Estudantes até aos 25 anos",
+     "custoMes": 0,
+     "cartao": "Incluído",
+     "ab": {
+      "v": "Sem mínimo",
+      "s": "Online"
+     },
+     "nota": "O bunq Pro é grátis para estudantes e o bunq Elite tem 50% de desconto. Inclui 25 contas com IBAN próprio, 5 cartões físicos e 4 levantamentos grátis por mês.",
+     "src": "https://www.bunq.com/pt-pt/pricing"
+    },
     "menor": {
-     "produto": "Conta para crianças",
+     "produto": "bunq Pro para menores",
      "idade": "0 a 17 anos",
-     "custoMes": 3.99,
-     "custoNota": "Plano Core dos pais",
+     "custoMes": 0,
      "cartao": "Incluído",
      "ab": {
       "v": "Sem mínimo",
       "s": "Na app dos pais"
      },
-     "nota": "A conta da criança é grátis, mas o pai ou a mãe tem de ter um plano pago (Core, desde 3,99€ por mês). Até 4 contas de menores.",
+     "nota": "O bunq Pro é grátis para menores de 18 anos e o bunq Elite tem 50% de desconto. A conta é aberta pelo pai ou pela mãe, na app da bunq. Até 4 contas de menores.",
      "src": "https://help.bunq.com/articles/how-do-i-open-an-account-for-my-child"
     }
    },
@@ -882,8 +892,8 @@
     "custoAno": 0,
     "iban": "NL",
     "mbway": false,
-    "cartaoFisico": false,
-    "cartaoGratis": false,
+    "cartaoFisico": true,
+    "cartaoGratis": true,
     "jurosMax": 3.11,
     "numerario": false,
     "garantia": "NL",
@@ -894,31 +904,31 @@
    "t": {
     "manut": {
      "v": "0€",
-     "s": "Plano bunq Free. Core 3,99€, Pro 9,99€ e Elite 18,99€ por mês"
+     "s": "Plano bunq Core, grátis quando o saldo chega aos 100€ (senão 3,99€ por mês). Pro 9,99€ e Elite 19,99€ por mês"
     },
     "cartao": {
-     "v": "Só digital",
-     "s": "Cartão digital grátis. O cartão físico só existe a partir do bunq Core (3,99€/mês)"
+     "v": "Incluído (débito e crédito)",
+     "s": "O bunq Core inclui um cartão de débito e um cartão de crédito, ambos físicos"
     },
     "credito": {
-     "v": "Virtual, sem anuidade",
-     "s": "No Free é só virtual e usa o saldo da conta"
+     "v": "Incluído, sem anuidade",
+     "s": "Cartão de crédito físico no Core, que usa o saldo da conta"
     },
     "levant": {
-     "v": "2,99€ cada",
-     "s": "Só em multibancos com pagamento por aproximação (Apple Pay ou Google Pay). Sem levantamentos grátis no Free"
+     "v": "2 grátis por mês",
+     "s": "Depois, 1,99€ por levantamento"
     },
     "levantFora": {
-     "v": "2,99€ cada",
-     "s": "Igual a Portugal, só em multibancos com Apple Pay ou Google Pay"
+     "v": "2 grátis por mês",
+     "s": "Os mesmos 2 levantamentos grátis valem em todo o mundo. Depois, 1,99€ cada"
     },
     "transf": {
      "v": "Grátis",
      "s": "SEPA normais e imediatas sem custo nos planos pessoais"
     },
     "cambio": {
-     "v": "0% até 1.000€/ano",
-     "s": "No Free, depois de 1.000€ por ano em compras noutras moedas pagas 1,5% por pagamento"
+     "v": "0%",
+     "s": "Pagamentos noutras moedas sem comissão de câmbio e sem limite anual (ZeroFX)"
     },
     "iban": {
      "v": "Neerlandês (NL)",
@@ -934,11 +944,11 @@
     },
     "numerario": {
      "v": "Não",
-     "s": "Depósitos em lojas só nos planos pagos (desde 3,99€/mês) e nos países com PaysafeCash ou Barzahlen"
+     "s": "Depósitos em lojas a partir do bunq Core e só nos países com PaysafeCash ou Barzahlen"
     },
     "carteiras": {
      "v": "Sim",
-     "s": "Apple Pay e Google Pay com o cartão digital"
+     "s": "Apple Pay e Google Pay"
     },
     "jurosConta": {
      "v": "Não",
@@ -946,7 +956,7 @@
     },
     "poupanca": {
      "v": "3,11% TANB",
-     "s": "Todo o saldo até ao 1.º recálculo (1/1 ou 1/7). Depois até 1,61% abaixo do teu limiar e 3,11% acima. Juros semanais, até 100.000€"
+     "s": "Todo o saldo até ao 1.º recálculo (1/1 ou 1/7). Depois 3,11% acima do teu limiar e, abaixo dele, 1,26% a partir de 1/1/2027. Juros semanais, até 100.000€"
     },
     "investir": {
      "v": "Ações, ETFs e cripto",
