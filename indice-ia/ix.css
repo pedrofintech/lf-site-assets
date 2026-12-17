@@ -13,6 +13,8 @@
 .lfk .ix-brand b{display:block;font-weight:600;color:var(--lfk-text)}
 .lfk .ix-brand small{display:block;font-size:var(--lfk-fs-xs);line-height:var(--lfk-lh-xs);color:var(--lfk-text-4)}
 .lfk .ix-table td{white-space:normal;vertical-align:middle}
+/* O kit parte as palavras dos cabeçalhos (word-break:break-word). Aqui os cabeçalhos só quebram entre palavras. */
+.lfk .ix-table th{word-break:normal;overflow-wrap:normal}
 .lfk .ix-table td.ix-pos{width:2.5rem;color:var(--lfk-text-4);font-variant-numeric:tabular-nums}
 .lfk .ix-val{display:flex;align-items:center;gap:.75rem;min-width:7rem}
 .lfk .ix-val>b{min-width:2rem;font-weight:600;font-variant-numeric:tabular-nums}
@@ -42,7 +44,8 @@
   .lfk .ix-row{grid-template-columns:minmax(0,1fr) 4.5rem}
   .lfk .ix-row>.ix-bar{grid-column:1/-1;grid-row:2}
   .lfk .ix-table .ix-brand small{display:none}
-  .lfk .ix-table :is(th,td){padding:.625rem .5rem}
+  .lfk .ix-table :is(th,td){padding:.625rem .375rem}
+  .lfk .ix-table th{font-size:.8125rem}
   .lfk .ix-table td.ix-pos{width:1.25rem}
   .lfk .ix-table .ix-brand{gap:.5rem}
   .lfk .ix-table .ix-logo{width:2rem;height:2rem}
