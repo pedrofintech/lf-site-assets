@@ -46,13 +46,13 @@
       rows.forEach(function (b) { h += "<tr><td>" + brand(b) + "</td>" + b.sp.map(function (v, j) { return heatCell(v, b.s[j]); }).join("") + heatCell(b.ap, b.a, 1) + "</tr>"; });
       h += '</tbody></table></div><p class="lfk-table-note">' + esc(c[2]) + "</p></div>";
     });
-    heat.innerHTML = h; tabs(heat.parentNode); logos(heat);
+    heat.setAttribute("data-ix-tabs", ""); heat.innerHTML = h; tabs(heat.parentNode); logos(heat);
   }
 
   var ex = document.getElementById("ix-ex");
   if (ex) {
     var opts = D.B.slice().sort(function (a, b) { return a.n.localeCompare(b.n, "pt"); });
-    ex.innerHTML = '<div class="lfk-field"><label class="lfk-label" for="ix-sel">Marca</label><select class="lfk-input" id="ix-sel">' +
+    ex.innerHTML = '<div class="lfk-field"><label class="lfk-label" for="ix-sel">Escolhe a marca</label><select class="lfk-input" id="ix-sel">' +
       opts.map(function (b) { return '<option value="' + esc(b.d) + '"' + (b.d === D.def ? " selected" : "") + ">" + esc(b.n) + "</option>"; }).join("") +
       '</select></div><div id="ix-ex-out" class="lfk-stack"></div>';
     var sel = document.getElementById("ix-sel"), out = document.getElementById("ix-ex-out");
@@ -63,10 +63,10 @@
       var txt = b.q ? "Aparece mais em " + D.V[best][1].toLowerCase() + " (" + b.v[best] + " de " + D.V[best][2] + " respostas). " + (zero ? "Não aparece em " + zero + " das 12 áreas." : "Aparece nas 12 áreas.")
                     : "O site não aparece em nenhuma das " + D.N + " respostas de IA do Google que analisámos.";
       var mx = Math.max.apply(null, b.sp) || 1;
-      var o = '<div class="ix-ex-head">' + mark(b.d, b.i) + '<div><div class="lfk-h-sm">' + esc(b.n) + '</div><div class="lfk-small lfk-muted">' + esc(b.d) + " · " + esc(c[1]) + "</div></div></div>";
-      o += '<div class="lfk-kpis"><div class="lfk-stat"><div class="lfk-stat-l">Pesquisas de finanças</div><div class="lfk-stat-v">' + b.q + " de " + D.N + '</div><div class="lfk-stat-s">em ' + areas + " de 12 áreas</div></div>";
-      o += '<div class="lfk-stat"><div class="lfk-stat-l">Posição em ' + esc(c[1].toLowerCase()) + '</div><div class="lfk-stat-v">' + b.k + ".º de " + b.kN + '</div><div class="lfk-stat-s">quota média de ' + esc(b.a) + "</div></div>";
-      o += '<div class="lfk-stat"><div class="lfk-stat-l">Citações nas IA</div><div class="lfk-stat-v">' + esc(b.t) + '</div><div class="lfk-stat-s">nas seis plataformas</div></div></div>';
+      var o = '<div class="ix-ex-head">' + mark(b.d, b.i) + '<div><div class="lfk-h">' + esc(b.n) + '</div><div class="lfk-small lfk-muted">' + esc(b.d) + " · " + esc(c[1]) + "</div></div></div>";
+      o += '<div class="lfk-kpis ix-kpis is-3"><div class="lfk-stat"><div class="lfk-stat-v">' + b.q + " de " + D.N + '</div><div class="lfk-stat-l">respostas de IA do Google com o site</div><div class="lfk-stat-s">em ' + areas + " das 12 áreas</div></div>";
+      o += '<div class="lfk-stat"><div class="lfk-stat-v">' + b.k + ".º de " + b.kN + '</div><div class="lfk-stat-l">posição em ' + esc(c[1].toLowerCase()) + '</div><div class="lfk-stat-s">quota média de ' + esc(b.a) + " nas plataformas</div></div>";
+      o += '<div class="lfk-stat"><div class="lfk-stat-v">' + esc(b.t) + '</div><div class="lfk-stat-l">citações nas plataformas de IA</div><div class="lfk-stat-s">soma das seis plataformas</div></div></div>';
       o += '<p class="lfk-text">' + esc(txt) + "</p>";
       o += '<div><div class="lfk-subtitle">Presença nas respostas de IA do Google, por área</div>';
       D.V.forEach(function (v, j) { var x = b.v[j]; o += '<div class="ix-row' + (x ? "" : " is-zero") + '"><span>' + esc(v[1]) + '</span><span class="ix-bar"><i style="width:' + Math.round(100 * x / v[2]) + '%"></i></span><b>' + (x ? x + " de " + v[2] : "0 de " + v[2]) + "</b></div>"; });
