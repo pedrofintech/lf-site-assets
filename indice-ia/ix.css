@@ -84,6 +84,10 @@
 .lfk .ix-arow>span:not(.ix-logo){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lfk .ix-arow>b{font-weight:600;color:var(--lfk-text);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lfk .ix-arow>b small{font-size:var(--lfk-fs-xs);font-weight:400;color:var(--lfk-text-4)}
+/* No Webflow o fundo da página é o mesmo cinzento dos cartões is-soft: os cartões do CTA passam a brancos com contorno. */
+.lfk .ix-cta.is-soft{border-color:var(--lfk-border-3);background:var(--lfk-bg)}
+/* Espaço entre o subtítulo da página (texto do Webflow) e a linha de autor. */
+.lfk.ix>.ix-meta{margin-top:1.5rem}
 @media (max-width:767px){
   .lfk .ix-podium{grid-template-columns:minmax(0,1fr);gap:.75rem}
   .lfk .ix-pod{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;row-gap:.5rem;align-items:center;padding:1rem}
