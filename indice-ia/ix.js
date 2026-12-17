@@ -98,7 +98,7 @@
       var mx = Math.max.apply(null, b.sp) || 1;
       var o = '<div class="ix-ex-head">' + mark(b.d, b.i) + '<div><div class="lfk-h">' + esc(b.n) + '</div><div class="lfk-small lfk-muted">' + esc(b.d) + " · " + esc(c[1]) + "</div></div></div>";
       o += '<div class="lfk-kpis ix-kpis is-3"><div class="lfk-stat"><div class="lfk-stat-v">' + b.q + " de " + D.N + '</div><div class="lfk-stat-l">respostas de IA do Google com o site</div><div class="lfk-stat-s">em ' + areas + " das 12 áreas</div></div>";
-      o += '<div class="lfk-stat"><div class="lfk-stat-v">' + b.k + ".º de " + b.kN + '</div><div class="lfk-stat-l">posição em ' + esc(c[1].toLowerCase()) + '</div><div class="lfk-stat-s">quota média de ' + esc(b.a) + " nas plataformas</div></div>";
+      o += '<div class="lfk-stat"><div class="lfk-stat-v">' + b.k + ".º de " + b.kN + '</div><div class="lfk-stat-l">posição em ' + esc(c[1].toLowerCase()) + ', nas seis plataformas de IA</div><div class="lfk-stat-s">quota média de ' + esc(b.a) + "</div></div>";
       o += '<div class="lfk-stat"><div class="lfk-stat-v">' + esc(b.t) + '</div><div class="lfk-stat-l">citações nas plataformas de IA</div><div class="lfk-stat-s">soma das seis plataformas</div></div></div>';
       o += '<p class="lfk-text">' + esc(txt) + "</p>";
       o += '<div><div class="lfk-subtitle">Presença nas respostas de IA do Google, por área</div>';
