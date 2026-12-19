@@ -1,4 +1,6 @@
-/* lf-ic-embed.js v1.8.0 - Literacia Financeira
+/* lf-ic-embed.js v1.9.0 - Literacia Financeira
+   v1.9.0 (18/12/2026): no artigo do crédito habitação mais barato (melhor-credito-habitacao) o bloco sobe para logo a seguir à introdução (antes do 1.º H2).
+   Bloco também nos artigos IMT jovem (comprar casa) e amortizar crédito habitação (transferir crédito).
    v1.8.0 (26/11/2026): no artigo dos melhores intermediários o bloco sobe para logo a seguir à introdução (antes do 1.º H2).
    v1.7.0 (26/11/2026): bloco de publicidade sem a frase "Parceiro do Literacia Financeira" (fica só a etiqueta Anúncio e o registo no BdP);
    no artigo dos melhores intermediários entra antes do 2.º H2, onde estava a secção do Balcão que saiu do texto.
@@ -26,7 +28,7 @@
   var ARTIGOS = {
     'melhores-intermediarios-credito-portugal': { partner: 'balcao', link: true, h2: 1, cta: true },
     'melhor-banco-para-credito-habitacao': {},
-    'melhor-credito-habitacao': {},
+    'melhor-credito-habitacao': { h2: 1 },
     'transferir-credito-habitacao': { tipo: 'transferencia' },
     'spread-credito-habitacao': {},
     'taxa-fixa-variavel-ou-mista': {},
@@ -40,7 +42,9 @@
     'comprar-segunda-habitacao': {},
     'porta-65-jovem-guia': {},
     'isencao-imi': {},
-    'heranca-indivisa': {}
+    'heranca-indivisa': {},
+    'imt-jovem': {},
+    'amortizar-credito-habitacao': { tipo: 'transferencia' }
   };
   var CFG = window.LF_IC_CFG || {};
   var conf = (CFG.artigos && CFG.artigos[slug]) || ARTIGOS[slug];
