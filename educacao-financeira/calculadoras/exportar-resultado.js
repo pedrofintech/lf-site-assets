@@ -12,7 +12,7 @@
       if (r) v = r.closest("label") ? limpo(r.closest("label")) : r.value;
       else if (i && i.tagName === "SELECT") v = i.options[i.selectedIndex] ? i.options[i.selectedIndex].text : "";
       else if (i && i.type === "date") v = i.value.split("-").reverse().join("/");
-      else if (i) { var u = f.querySelector(".lfk-unit"); u = u ? limpo(u) : ""; v = u === "R$" ? "R$ " + i.value : (i.value + (u === "%" ? "%" : u ? " " + u : "")); }
+      else if (i) { var u = f.querySelector(".lfk-unit"); u = u ? limpo(u) : ""; v = u === "R$" ? "R$ " + i.value : (i.value + (u.charAt(0) === "%" ? u : u ? " " + u : "")); }
       if (v) ent.push([limpo(l), v]);
     });
     if (ent.length) b.push({ t: "Dados informados", l: ent, n: [] });
@@ -28,7 +28,7 @@
     return b;
   }
   function titulo() { var h = document.querySelector("h1"); return h ? limpo(h) : document.title; }
-  function link() { return location.origin + location.pathname; }
+  function link() { var c = document.querySelector("link[rel=canonical]"); return c && c.href ? c.href : location.origin + location.pathname; }
   function texto(b) {
     return titulo() + "\n\n" + b.map(function (s) { return s.t + "\n" + s.l.map(function (x) { return x[0] + ": " + x[1]; }).concat(s.n).join("\n"); }).join("\n\n") + "\n\n" + link();
   }

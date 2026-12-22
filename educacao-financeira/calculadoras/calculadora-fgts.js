@@ -112,7 +112,7 @@
     else if (sit === "acordo") t = aniv ? "No acordo a multa é de 20%. Com o saque-aniversário o saldo não é liberado." : "No acordo a multa é de 20% e você saca até 80% do saldo. Os outros 20% ficam na conta.";
     else t = (sit === "ped" ? "Quem pede demissão" : "Quem é demitido por justa causa") + " não recebe a multa e não saca o saldo na saída. O dinheiro continua na conta e segue rendendo.";
     set("frase", t);
-    LFK.table($("t-evo"), { head: ["Ano", "Depósitos", "Rendimento", "Saldo"], num: [false, true, true, true], rows: x.linhas.map(function (l) { return [String(l[0]), f(l[1]), f(l[2]), f(l[3])]; }) });
+    LFK.table($("t-evo"), { head: ["Ano", "Saldo", "Depósitos", "Rendimento"], num: [false, true, true, true], rows: x.linhas.map(function (l) { return [String(l[0]), f(l[3]), f(l[1]), f(l[2])]; }) });
   }
   LFK.calc($("calcular"), { results: "#resfg", empty: "#vazio", run: run });
   if (LFK.selects) LFK.selects(root);

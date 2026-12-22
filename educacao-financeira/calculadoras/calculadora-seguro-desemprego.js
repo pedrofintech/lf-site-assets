@@ -71,7 +71,7 @@
     $("r-nao").hidden = !nao; $("r-nao").textContent = nao;
     $("r-card").hidden = !!(erro || nao);
     var t = tabela(d || "9999"), novo = !erro && !nao && d > t.ate;
-    $("r-tab").hidden = !novo; $("r-tab").textContent = "O governo ainda não publicou a tabela para essa data. O resultado usa a tabela de 2026 e o valor final deve ser maior.";
+    $("r-tab").hidden = !novo; $("r-tab").textContent = "O governo ainda não publicou a tabela para essa data. O resultado usa a tabela de 2026 e o valor final pode mudar.";
     if (erro || nao) return;
     var media = r2(v.reduce(function (a, b) { return a + b; }, 0) / v.length), x = valor(media, t), n = parcelas(p, m, c), f = LFK.fmt;
     set("valor", f(x)); set("n", String(n)); set("total", f(x * n)); set("media", f(media));
