@@ -296,8 +296,8 @@ $(document).ready(function () {
     );
     if (labelPagamento) {
       labelPagamento.textContent = isSAC
-        ? "Prestação mensal média"
-        : "Prestação mensal";
+        ? "Parcela mensal média"
+        : "Parcela mensal";
     }
     document.querySelector("[taeg-value]").textContent =
       (taeg * 100).toFixed(2).replace(".", ",") + "%";
@@ -317,7 +317,7 @@ $(document).ready(function () {
     // Usar exatamente o que o utilizador introduziu, com a sua casa decimal.
     const TANDisplay = $('[data-type="yield"]').val().trim() + "%";
     document.querySelector("[data-disclaimer]").innerHTML =
-      "Se pedir um <b>empréstimo de " +
+      "Se você pedir um <b>empréstimo de " +
       formatEuro(L_montanteEmprestimo) +
       "</b>, por <b>" +
       n_prazoAnos +
@@ -751,7 +751,7 @@ $(document).ready(function () {
           },
           title: {
             display: true,
-            text: "Valor da prestação",
+            text: "Valor da parcela",
             align: "start",
             color: "#3A4454",
             font: {
@@ -770,7 +770,7 @@ $(document).ready(function () {
             stacked: true,
             title: {
               display: true,
-              text: "Nº da prestação",
+              text: "Nº da parcela",
               align: "end",
               color: "#3A4454",
               font: {
@@ -798,7 +798,7 @@ $(document).ready(function () {
             stacked: true,
             title: {
               display: false,
-              text: "Valor Da Prestação",
+              text: "Valor da parcela",
               align: "start",
               color: "#6B7280",
               rotation: 0,
