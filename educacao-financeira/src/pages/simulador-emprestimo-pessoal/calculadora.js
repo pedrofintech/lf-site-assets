@@ -99,7 +99,7 @@ $(document).ready(function () {
       toNumber($('[data-type="taeg"]').val()).toFixed(2).replace(".", ",") +
       "%";
     document.querySelector("[data-disclaimer]").innerHTML =
-      "Se pedir um <b>empréstimo de " +
+      "Se você pedir um <b>empréstimo de " +
       formatCurrency(L) +
       "</b>, por <b>" +
       n +
@@ -207,7 +207,7 @@ $(document).ready(function () {
           },
           title: {
             display: true,
-            text: "Valor da prestação",
+            text: "Valor da parcela",
             align: "start",
             color: "#3A4454",
             font: {
@@ -225,7 +225,7 @@ $(document).ready(function () {
             grid: { display: false },
             title: {
               display: true,
-              text: "Nº da prestação",
+              text: "Nº da parcela",
               align: "end",
               color: "#3A4454",
               font: {
