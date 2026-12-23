@@ -1450,7 +1450,7 @@
      "v": "2 titulares",
      "s": "Na app, os 2 com conta",
      "cartao2": "2.º cartão: 5,20€ uma vez",
-     "nota": "Conta coletiva à parte, com IBAN português e 0€ de manutenção. Os 2 titulares têm de ter conta individual na Trade Republic com IBAN português, 18 anos ou mais e residência fiscal em Portugal. Rende 2,50% TANB sobre todo o saldo, sem a campanha de 4%.",
+     "nota": "Conta coletiva à parte, com IBAN português e 0€ de manutenção. Os 2 titulares têm de ter conta individual na Trade Republic com IBAN português, 18 anos ou mais e residência fiscal em Portugal. Rende 2,75% TANB sobre todo o saldo, sem a campanha de 4%.",
      "src": "https://assets.traderepublic.com/assets/files/Final_PT_Ficha.pdf"
     }
    },
@@ -1520,7 +1520,7 @@
     },
     "jurosConta": {
      "v": "4,00% TANB até 20.000€",
-     "s": "Novos clientes, até 1 de março de 2027. Acima disso e para clientes atuais, 2,50% TANB (taxa do BCE). Tens de ativar os juros na app. Juros mensais, com retenção de IRS. Verificado a 15 de dezembro de 2026"
+     "s": "Novos clientes, até 1 de março de 2027. Acima disso e para clientes atuais, 2,75% TANB (taxa do BCE). Tens de ativar os juros na app. Juros mensais, com retenção de IRS. Verificado a 23 de dezembro de 2026"
     },
     "poupanca": {
      "v": "-",
