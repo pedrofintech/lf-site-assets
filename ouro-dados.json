@@ -1,8 +1,8 @@
 {
-  "xauUsd": 3612.29,
-  "usdEur": 0.934,
-  "eurG": 108.47,
-  "data": "2026-12-22",
-  "atualizadoEm": "2026-12-22T14:59:50Z",
+  "xauUsd": 3585.0,
+  "usdEur": 0.9355,
+  "eurG": 107.82,
+  "data": "2026-12-23",
+  "atualizadoEm": "2026-12-23T14:53:44Z",
   "fonte": "api.gold-api.com + api.frankfurter.dev (BCE)"
 }
