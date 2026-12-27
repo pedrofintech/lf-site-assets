@@ -1,0 +1,87 @@
+/*! Literacia Financeira: ajustes das calculadoras ao UI Kit (dez 2026).
+    Corrige cor, contraste e peso de letra nas ferramentas que não usam as classes lfk-*.
+    Só muda propriedades de texto: não mexe em tamanhos, espaços nem estrutura.
+    É um remendo central. Cada regra pode sair quando o embed dessa ferramenta for corrigido na origem.
+    Hierarquia do kit: texto 1 = valor principal, 2 = rótulo, 3 = nota de resultado, 4 = apoio. Mínimo 4,5:1. */
+:root{
+  --lfa-1:var(--colors--text-primary,#202432);
+  --lfa-2:var(--colors--text-secondary,#3a4454);
+  --lfa-3:var(--colors--text-tertiary,#4f5969);
+  --lfa-4:var(--colors--text-color-quarterary,#697386);
+  --lfa-azul:var(--colors--text-blue,#155eef);
+  --lfa-verde:var(--colors--text-success-700,#067647);
+  --lfa-verm:var(--colors--text-error-primary,#d92d20);
+  --lfa-verm7:var(--colors--error-700,#b42318);
+  --lfa-aviso:var(--colors--text-warning-700,#93370d);
+  --lfa-marca7:var(--colors--brand-700,#c72307);
+}
+
+/* 1. Notas por baixo dos valores e instruções: cinzento fixo #98a2b3 (2,58:1) passa a texto 3 */
+.lfc-ep-row-note,.lfc-imi-row-note,.lfc-iuc-row-note,.lfc-mv-row-note,.lfc-ref-row-note,.lfk .lfk-line-note,
+.lfc-auto-hint,.lfc-transf-actions-hint,.lfc-inf-chart-hint,.lfc-fisc-name small,
+.lfc-cva-row .lfc-cva-row-label,span.lfc-cva-row-label,.main-wrapper td.is-muted{color:var(--lfa-3)!important}
+
+/* 2. Fontes, avisos legais e rodapés de gráficos: passam a texto 4 */
+.lfc-ca-disclaimer,.lfc-ca-disclaimer a,.lfc-cva-disclaimer,.lfc-ep-fonte,.lfc-ep-fonte a,.lfc-imi-fonte,.lfc-imi-fonte a,
+.lfc-inf-disclaimer,.lfc-iuc-fonte,.lfc-iuc-fonte a,.lfc-mv-fonte,.lfc-mv-fonte a,.lfc-ref-fonte,.lfc-ref-fonte a,.lfc-poup-disclaimer,
+.lfc-ouro-disclaimer,.lfc-ouro-fonte,.lfc-ouro-graph-disclaimer,.lfc-ouro-status-text.is-muted,
+.lfc-prata-disclaimer,.lfc-prata-fonte,.lfc-prata-graph-disclaimer,.lfc-prata-status-text.is-muted,
+.lfc-pet-disclaimer,.lfc-pet-fonte,.lfc-pet-graph-disclaimer,.lfc-pet-status-text.is-muted,
+.lfc-comb-fonte-2,.lfc-comb-status-text.is-muted,.lfc-comb-graph-disclaimer,.lfc-ext-foot,.lfc-ext-foot a,.lfc-fisc-foot,
+.lfc-eur-note,.lfc-eur-sim-foot,.irs-disc{color:var(--lfa-4)!important}
+
+/* 3. Rótulos dos cartões de cotação: #96a0b0 (2,64:1) passa a texto 4 */
+.lfc-comb-card-label,.lfc-ouro-card-label,.lfc-prata-card-label,.lfc-pet-card-label,.lfc-ouro-tq-sub,.lfc-prata-tq-sub{color:var(--lfa-4)!important}
+
+/* 4. Listas do Webflow: o #222222 de origem passa a texto 1 */
+.main-wrapper .dropdown-toggle.w-dropdown-toggle,.main-wrapper .dropdown-toggle.w-dropdown-toggle div,
+#lfc-inf-ano-inicial-label,#lfc-inf-ano-inicial-label div,#lfc-inf-ano-final-label,#lfc-inf-ano-final-label div{color:var(--lfa-1)}
+
+/* 5. Opção selecionada: azul de texto em vez do azul de ligação (4,10:1) */
+.lfc-iuc-pill.is-active,.lfc-imi-pill.is-active,.lfc-mv-pill.is-active,.lfc-ref-pill.is-active,.lfc-cva-pill.is-active,
+.lfc-ca-pill.is-active,.lfc-ca-pill.is-active .lfc-ca-pill-sub,.lfc-ep-pill.is-active,.lfc-poup-mode-pill.is-active,
+.lfc-auto-seg-btn.is-active,.view-toggle-btn.is-active{color:var(--lfa-azul)!important}
+
+/* 6. Subidas, descidas, erros e avisos */
+.lfc-ouro-var.is-down,.lfc-pet-var.is-down,.lfc-prata-var.is-down,.lfc-pet-hist-row .is-down,.tk-delta.is-sobe,
+.lfc-dp-row-val.is-negative{color:var(--lfa-verm)!important}
+.lfc-eur-card-delta[class*="up"],.lfc-eur-card-delta.is-up{color:var(--lfa-verm7)!important}
+.cb-tag.is-warn,.cb-tag.is-warn span,.dp-tag.is-warn{color:var(--lfa-aviso)!important}
+.cc-pair span[style*="240, 52, 6"],.cc-pair .is-sel,.el-drop-l,.el-eredes summary{color:var(--lfa-marca7)!important}
+.lf-tools_card-cta,.lf-tools_card-cta span,.lfc-eur-eyebrow,.lfc-eur-sim-eyebrow{color:var(--lfa-marca7)!important}
+/* cores postas pelo JavaScript da ferramenta, em style="" */
+.lfc-te-class-value[style*="240, 68, 56"],.lfc-te-class-word[style*="240, 68, 56"],.lfc-ch-credit-value[style*="240, 68, 56"],.lfc-ch-effort-value[style*="240, 68, 56"],
+.lfc-te-class-value[style*="f04438" i],.lfc-te-class-word[style*="f04438" i],.lfc-ch-credit-value[style*="f04438" i],.lfc-ch-effort-value[style*="f04438" i]{color:var(--lfa-verm)!important}
+.lfc-amort-kpi-delta-txt[style*="23, 178, 106"],.lfc-amort-kpi-delta-txt[style*="17b26a" i],#chj-jovem span[style*="23, 178, 106"],#chj-jovem span[style*="17b26a" i]{color:var(--lfa-verde)!important}
+
+/* 7. Botões secundários sobre cinzento claro: texto 4 dá 4,33:1, passa a texto 3 */
+.lfc-sp-scale-btn:not(.is-active),.lpc-tab:not(.is-active){color:var(--lfa-3)}
+
+/* 8. Peso: o design system só tem Regular, Medium e Semi Bold */
+.main-wrapper .text-size-small b,.cc-notes b,.dp-empty b,.irs-row.is-hl span,.is-escolhida td,.is-hoje td,.is-today td,.lf-eur-prest-atual td,
+.lfc-auto-tco-total span,.lfc-comb-card-delta span,.lfc-comb-card-prices span,.lfc-ext-row.is-hl span,.lfc-pet-card-prices span,.lfc-prata-card-prices span,.lfc-ouro-card-prices span,
+.lfc-pet-hist-row .is-valor,.lfc-cva-compare-value,.lfc-cva-verdict-title,.lfc-cva-verdict-title span,.lfc-ouro-card-delta,.lfc-pet-card-delta,.lfc-prata-card-delta,
+.lfc-ouro-tq-cell.is-valor,.lfc-pet-tq-cell.is-valor,.lfc-prata-tq-cell.is-valor,.lfc-ouro-var,.lfc-pet-var,.lfc-prata-var,
+.lfc-ca-row-value,.lfc-ep-row-value,.lfc-imi-row-value,.lfc-inf-row-value,.lfc-iuc-row-value,.lfc-mv-row-value,.lfc-poup-row-value,.lfc-ref-row-value,
+.lfc-fisc-name,.lfc-fisc-pct,.lfc-fisc-val,
+#lfc-eur .val,#lfc-eur .lbl,.lfc-eur-mm-card .val,.lfc-eur-mm-card .lbl,.lfc-eur-h2,.lfc-eur-sim-h2,.lfc-eur-card-label,.lfc-eur-card-val,.lfc-eur-eyebrow,.lfc-eur-sim-eyebrow,.lfc-eur-sim-prest-val,#lfc-eur-sim-tan span{font-weight:600!important}
+
+/* 9. Fórmulas em Inter, como o resto */
+.lfc-amort-formula{font-family:var(--font--primary-family,Inter,Arial,sans-serif)!important;font-variant-numeric:tabular-nums}
+.lfc-amort-kpi-label,.lfc-amort-kpi-unit{color:var(--colors--text-on-color-tertiary,#ced5df)}
+
+/* 10. Euribor: #394455 passa à variável do texto 2 (#3a4454) */
+#lfc-eur td,#lfc-eur .lg,.lfc-eur-card-line .v,#lfc-eur-mm-tbody td,#lfc-eur-tbody td{color:var(--lfa-2)}
+
+/* 11. Orçamento familiar: a página traz uma paleta própria */
+.main-wrapper .result-value:not(.positive):not(.negative){color:var(--lfa-1)}
+.main-wrapper :is(.group-label,.field-label,.result-label,.label-with-tip,.button.button-secondary){color:var(--lfa-2)}
+.main-wrapper :is(.amount-wrap span,.legend-item,.footnote,.view-toggle-btn:not(.is-active)){color:var(--lfa-4)}
+.main-wrapper .result-value.positive{color:var(--lfa-verde)}
+.main-wrapper .status.status-positive{color:var(--lfa-verde)}
+
+/* 12. Mensagem dos campos inteiros (lf-ajustes-kit.js) e foco visível nas pílulas */
+.lfa-nota{display:block;margin-top:.375rem;font-family:var(--font--primary-family,Inter,Arial,sans-serif);font-size:.75rem;line-height:1.125rem;letter-spacing:-.1px;color:var(--lfa-3)}
+[data-lfa-pill]{cursor:pointer}
+[data-lfa-pill]:focus{outline:0}
+[data-lfa-pill]:focus-visible{outline:0;box-shadow:0 0 0 4px var(--colors--border-focus,#d1e0ff)}
