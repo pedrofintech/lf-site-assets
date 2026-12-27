@@ -2,6 +2,7 @@
     Põe de acordo com o kit as ferramentas que não usam as classes lfk-*.
     Secções 1 a 12: cor, contraste, peso e letra. Não mudam tamanhos nem espaços.
     Secções 13 a 15: tamanhos por função e as duas páginas mais longe do kit (Euribor hoje e orçamento familiar).
+    Secção 16: duas correções no modelo dos artigos.
     É um remendo central: cada secção pode ser apagada sozinha e cada regra sai quando o embed dessa ferramenta for corrigido na origem.
     Hierarquia do kit: texto 1 = valor principal, 2 = rótulo, 3 = nota de resultado, 4 = apoio. Mínimo 4,5:1. */
 :root{
@@ -214,3 +215,7 @@ main.tool .sankey-frame{border-color:var(--lfa-borda-2);border-radius:.75rem;bac
 main.tool .footnote{font-size:.75rem;line-height:1.125rem;letter-spacing:-.1px;color:var(--lfa-4)}
 @media screen and (max-width:991px){main.tool .card-body{padding:1.5rem 1rem}}
 @media screen and (max-width:767px){main.tool :is(.group-label,.field-label){font-size:1rem;line-height:1.5rem;letter-spacing:-.2px}}
+
+/* 16. Artigos: data de publicação sobre cinzento claro (4,33:1) e tabelas soltas, que no telemóvel ficavam cortadas */
+.publish-date_wrapper,.publish-date_wrapper > div{color:var(--lfa-3)!important}
+.text-rich-text.is-artigo > div:not([class]):has(> table){overflow-x:auto}

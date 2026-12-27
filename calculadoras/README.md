@@ -7,7 +7,8 @@ Servem sobretudo as páginas que não usam as classes `lfk-*`, que são a maiori
 |---|---|---|
 | `lf-ajustes-kit.css` | 1 a 12 | Cor, contraste, peso e tipo de letra. Não muda tamanhos nem espaços. |
 | `lf-ajustes-kit.css` | 13 | Tamanho de letra por função, como no Figma (`kit/docs/estilos-lf.json`): título do formulário, linhas de resultado, opções e tabelas. |
-| `lf-ajustes-kit.css` | 14 e 15 | Euribor hoje e orçamento familiar, as duas páginas com desenho próprio, passam às medidas do kit. |
+| `lf-ajustes-kit.css` | 14 e 15 | Euribor hoje e orçamento familiar, as duas páginas com desenho próprio, passam às medidas do kit. No telemóvel, a coluna dos 12 meses da Euribor deixa de ficar cortada. |
+| `lf-ajustes-kit.css` | 16 | Artigos: contraste da data e tabelas soltas com scroll no telemóvel. |
 | `lf-ajustes-kit.js` | 1 a 6 | Campos inteiros, etiquetas, pílulas por teclado, resultado antigo, tamanho dos rádios e formato dos números. Não toca nas fórmulas. |
 
 Cada secção pode ser apagada sem partir as outras.
