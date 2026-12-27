@@ -41,32 +41,41 @@
     var m = /^(\d{1,3}(?:\.\d{3})+|\d+),\d*$/.exec(t) || /^(\d{1,3}(?:,\d{3})+|\d+)\.\d{1,2}$/.exec(t);
     return m ? m[1].replace(/[.,]/g, '') : null;
   }
+  /* O estado fica por id e não no elemento: o comparador de depósitos volta a desenhar o campo enquanto se escreve. */
+  var estados = {};
+  function st(el) { return el.id ? (estados[el.id] || (estados[el.id] = {})) : (el.__lfaEst || (el.__lfaEst = {})); }
+  function avisa(el) {
+    var v = el.value, agora = function () { var x = (el.id && D.getElementById(el.id)) || el; if (x.value === v) note(x, msg(x)); };
+    setTimeout(agora, 0); setTimeout(agora, 500);
+  }
   D.addEventListener('beforeinput', function (e) {
     var el = e.target; if (!field(el)) return;
-    var t = e.data;
-    if (e.inputType === 'insertText' && t === ',') { e.preventDefault(); if (el.value) { el.__cents = 2; note(el, msg(el)); } return; }
-    if (e.inputType === 'insertText' && el.__cents > 0 && /^\d$/.test(t)) { e.preventDefault(); el.__cents--; return; }
-    if (e.inputType !== 'insertFromPaste' && e.inputType !== 'insertFromDrop') el.__cents = 0;
+    var t = e.data, s = st(el);
+    if (e.inputType === 'insertText' && t === ',') { e.preventDefault(); if (el.value) { s.c = 2; avisa(el); } return; }
+    if (e.inputType === 'insertText' && s.c > 0 && /^\d$/.test(t)) { e.preventDefault(); s.c--; return; }
+    if (e.inputType !== 'insertFromPaste' && e.inputType !== 'insertFromDrop') s.c = 0;
   }, true);
-  function put(el, v) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); note(el, msg(el)); }
+  function put(el, v) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); avisa(el); }
   /* o calculadora-inputs.js bloqueia a vírgula no keypress, antes do beforeinput: apanha-a no keydown.
-     __raw guarda o que foi mesmo escrito, para distinguir 1.500 (milhares) de 345.67 (cêntimos) ao sair do campo. */
+     s.r guarda o que foi mesmo escrito, para distinguir 1.500 (milhares) de 345.67 (cêntimos) ao sair do campo. */
   D.addEventListener('keydown', function (e) {
     var el = e.target; if (!field(el) || e.ctrlKey || e.metaKey || e.altKey) return;
-    var k = e.key === 'Decimal' ? ',' : e.key;
+    var k = e.key === 'Decimal' ? ',' : e.key, s = st(el);
     if (k === 'Enter') { settle(el); return; }
+    s.t = Date.now();
     if (k.length === 1 && /[\d.,]/.test(k)) {
-      var s = el.selectionStart, f = el.selectionEnd, tudo = s === 0 && f === el.value.length;
-      el.__raw = tudo ? k : (s === f && f === el.value.length && el.__raw != null ? el.__raw + k : null);
-    } else if (k !== 'Tab' && k !== 'Shift') el.__raw = null;
-    if (k === ',') { if (el.value) { el.__cents = 2; setTimeout(function () { note(el, msg(el)); }, 0); } }
-    else if (!/^\d$/.test(k)) { el.__cents = 0; if (k === 'Backspace' || k === 'Delete') note(el, ''); }
+      var i = el.selectionStart, f = el.selectionEnd, tudo = i === 0 && f === el.value.length;
+      s.r = tudo ? k : (i === f && f === el.value.length && s.r != null ? s.r + k : null);
+    } else if (k !== 'Tab' && k !== 'Shift') s.r = null;
+    if (k === ',') { if (el.value) { s.c = 2; avisa(el); } }
+    else if (!/^\d$/.test(k)) { s.c = 0; if (k === 'Backspace' || k === 'Delete') note(el, ''); }
   }, true);
   function settle(el) {
-    var m = /^(\d+)\.\d{1,2}$/.exec(el.__raw || ''); el.__raw = null;
+    var s = st(el), m = /^(\d+)\.\d{1,2}$/.exec(s.r || ''); s.r = null;
     if (m) put(el, m[1]);
   }
-  D.addEventListener('focusout', function (e) { if (field(e.target)) settle(e.target); }, true);
+  /* quando a página troca o campo a meio da escrita, o foco sai e volta logo: não conta */
+  D.addEventListener('focusout', function (e) { if (field(e.target) && e.target.isConnected) settle(e.target); }, true);
   D.addEventListener('paste', function (e) {
     var el = e.target; if (!field(el)) return;
     var t = (e.clipboardData || window.clipboardData); t = t && t.getData('text'); if (!t) return;
@@ -76,7 +85,11 @@
     el.setSelectionRange && el.setSelectionRange(0, el.value.length);
     put(el, w);
   }, true);
-  D.addEventListener('focusin', function (e) { if (field(e.target)) { e.target.__cents = 0; e.target.__raw = e.target.value ? null : ''; } });
+  D.addEventListener('focusin', function (e) {
+    if (!field(e.target)) return;
+    var s = st(e.target); if (Date.now() - (s.t || 0) < 800) return;
+    s.c = 0; s.r = e.target.value ? null : '';
+  });
 
   /* ---- 2. etiquetas ---- */
   function rotulo(el) {
