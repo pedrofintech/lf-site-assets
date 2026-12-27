@@ -1,18 +1,26 @@
 # Ajustes das calculadoras ao UI Kit
 
 Dois ficheiros que põem as ferramentas da Literacia Financeira de acordo com o kit sem lhes mexer por dentro.
-Servem as páginas que não usam as classes `lfk-*`, que são a maioria.
+Servem sobretudo as páginas que não usam as classes `lfk-*`, que são a maioria.
 
-| Ficheiro | O que faz |
-|---|---|
-| `lf-ajustes-kit.css` | Cor, contraste e peso de letra. Não toca em tamanhos, espaços nem estrutura. |
-| `lf-ajustes-kit.js` | Campos inteiros, etiquetas dos campos e pílulas por teclado. Não toca nas fórmulas. |
+| Ficheiro | Secções | O que faz |
+|---|---|---|
+| `lf-ajustes-kit.css` | 1 a 12 | Cor, contraste, peso e tipo de letra. Não muda tamanhos nem espaços. |
+| `lf-ajustes-kit.css` | 13 | Tamanho de letra por função, como no Figma (`kit/docs/estilos-lf.json`): título do formulário, linhas de resultado, opções e tabelas. |
+| `lf-ajustes-kit.css` | 14 e 15 | Euribor hoje e orçamento familiar, as duas páginas com desenho próprio, passam às medidas do kit. |
+| `lf-ajustes-kit.js` | 1 a 6 | Campos inteiros, etiquetas, pílulas por teclado, resultado antigo, tamanho dos rádios e formato dos números. Não toca nas fórmulas. |
 
-## O erro que justifica o JavaScript
+Cada secção pode ser apagada sem partir as outras.
 
-O `calculadora-inputs.js` tira tudo o que não é algarismo. Quem escreve `1500,50` num montante fica com `150.050`
-e quem escreve uma prestação de `345,67` na taxa de esforço fica com `34.567`. Com este ficheiro o campo fica
-com `1.500` ou `345` e mostra uma nota a dizer que só aceita euros inteiros.
+## Os dois erros que justificam o JavaScript
+
+**Vírgula nos campos inteiros.** O `calculadora-inputs.js` tira tudo o que não é algarismo. Quem escreve `1500,50` num
+montante fica com `150.050` e quem escreve uma prestação de `345,67` na taxa de esforço fica com `34.567`. Com este
+ficheiro o campo fica com `1.500` ou `345` e mostra uma nota a dizer que só aceita euros inteiros.
+
+**Resultado antigo à vista.** Ao mudar um dado depois de calcular, o resultado anterior continua no ecrã como se fosse
+o novo. O kit manda tirá-lo e voltar a mostrar «Preenche os dados e clica em Calcular». É o que este ficheiro faz.
+Se a pessoa repuser o valor, o resultado volta.
 
 ## Carregar
 

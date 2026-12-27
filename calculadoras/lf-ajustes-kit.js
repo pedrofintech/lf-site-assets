@@ -1,8 +1,11 @@
 /*! Literacia Financeira: ajustes das calculadoras ao UI Kit (dez 2026).
-    Três correções de comportamento, sem mexer nas fórmulas nem no desenho:
+    Correções de comportamento, sem mexer nas fórmulas:
     1. Campos inteiros: escrever ou colar "1500,50" deixa de dar 150.050. Fica 1.500, com uma nota.
     2. Etiquetas: liga cada campo ao texto que já tem por cima, para leitores de ecrã.
-    3. Pílulas em div/span: passam a funcionar com Tab, Enter e Espaço, com aria-pressed. */
+    3. Pílulas em div/span: passam a funcionar com Tab, Enter e Espaço, com aria-pressed.
+    4. Resultado antigo: ao mudar um dado, o resultado sai e volta a indicação para clicar em Calcular.
+    5. Rádios e caixas dos formulários do kit passam ao tamanho da Literacia (is-sm).
+    6. Formato dos números: "2500 €" e "34.0%" passam a "2.500€" e "34,0%" nas três ferramentas onde falhava. */
 (function () {
   'use strict';
   if (window.__LFA) return;
@@ -74,17 +77,24 @@
   D.addEventListener('focusin', function (e) { if (field(e.target)) { e.target.__cents = 0; e.target.__raw = e.target.value ? null : ''; } });
 
   /* ---- 2. etiquetas ---- */
+  function rotulo(el) {
+    for (var b = el.parentElement, i = 0; b && i < 6 && !match(b, 'form,.main-wrapper'); b = b.parentElement, i++) {
+      var l = b.querySelector('.form_label,label,.field-label,.group-label,.dp-label'), t = l && l.textContent.trim();
+      if (t && !l.contains(el)) return b.querySelectorAll('input:not([type=hidden]),select,textarea').length <= 3 || match(b, '.form_field-wrapper,.field-row') ? l : null;
+    }
+    return null;
+  }
   function labels(root) {
     all('input,select,textarea', root).forEach(function (el) {
-      if (/^(hidden|submit|button)$/.test(el.type) || el.closest('.footer,.lfk,.lfv2-footer')) return;
+      if (/^(hidden|submit|button)$/.test(el.type) || el.closest('.footer,.lfk,.lfv2-footer,.lfn-hp')) return;
+      if (el.placeholder === 'Example text') el.removeAttribute('placeholder'); /* texto de origem do Webflow */
       if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.closest('label')) return;
       if (el.id && D.querySelector('label[for="' + el.id.replace(/(["\\])/g, '\\$1') + '"]')) return;
-      var w = el.closest('.form_field-wrapper,.field-row,.line-item'), l = w && w.querySelector('.form_label,label,.field-label');
-      if (l && w.querySelectorAll('input:not([type=hidden]),select,textarea').length <= 2) {
-        if (!l.id) l.id = 'lfa-l' + (++n);
-        el.setAttribute('aria-labelledby', l.id);
-      } else if (el.placeholder) el.setAttribute('aria-label', el.placeholder);
-      else if (el.type === 'number' || el.inputMode === 'decimal') el.setAttribute('aria-label', 'Valor em euros');
+      var l = rotulo(el);
+      if (l) { if (!l.id) l.id = 'lfa-l' + (++n); el.setAttribute('aria-labelledby', l.id); }
+      else if (el.type === 'file') el.setAttribute('aria-label', 'Escolher ficheiro');
+      else if (el.placeholder && !/^[\d.,\s€%]+$/.test(el.placeholder)) el.setAttribute('aria-label', el.placeholder);
+      else if (el.type === 'number' || el.inputMode === 'decimal' || field(el)) el.setAttribute('aria-label', 'Valor em euros');
     });
   }
 
@@ -100,10 +110,69 @@
       el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
     });
   }
-  function run() { var r = D.querySelector('.main-wrapper') || D.body; labels(r); pills(r); }
+  /* ---- 4. resultado antigo ----
+     Regra do kit: ao mudar um dado, o resultado anterior deixa de estar à vista.
+     Compara os dados com os do último cálculo, por isso repor o valor traz o resultado de volta. */
+  var atual = null;
+  function visivel(el) { return !!el && el.getClientRects().length > 0; }
+  function partes(btn) {
+    var f = btn.closest('form'), p = /^(.+)-calcular$/.exec(btn.id); if (!f) return null;
+    var r = p ? D.getElementById(p[1] + '-resultados') : D.querySelector('.all-results_wrapper');
+    return r ? { f: f, r: r, v: p ? D.getElementById(p[1] + '-placeholder') : D.querySelector('.placeholder-results_wrapper') } : null;
+  }
+  function dados(f) {
+    return all('input,select,textarea', f).map(function (i) { return /^(checkbox|radio)$/.test(i.type) ? (i.checked ? 1 : 0) : String(i.value).replace(/[.\s\u00a0]/g, ''); })
+      .concat(all('.w-dropdown-toggle', f).map(function (t) { return t.textContent.trim(); }), all(PILL + ',[class*="-seg-btn"]', f).map(function (b) { return b.classList.contains('is-active') ? 1 : 0; })).join('|');
+  }
+  function repoe(a) {
+    if (!a || !a.fora) return;
+    a.fora = false; a.r.removeAttribute('data-lfa-antigo');
+    if (a.aviso) { a.aviso.remove(); a.aviso = null; } else if (a.v) { a.v.style.removeProperty('display'); if (a.dv) a.v.style.display = a.dv; }
+  }
+  function tira(a) {
+    if (a.fora || !visivel(a.r)) return;
+    a.fora = true; a.r.setAttribute('data-lfa-antigo', '');
+    if (a.v && a.modo) { a.dv = a.v.style.display; a.v.style.setProperty('display', a.modo, 'important'); }
+    else {
+      a.aviso = D.createElement('p'); a.aviso.className = 'lfa-pede'; a.aviso.setAttribute('role', 'status');
+      a.aviso.textContent = 'Mudaste os dados. Clica em Calcular para veres o resultado novo.'; a.r.parentNode.insertBefore(a.aviso, a.r);
+    }
+  }
+  function confere() { if (atual && atual.base != null) { if (dados(atual.f) === atual.base) repoe(atual); else tira(atual); } }
+  D.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#calcular,button[id$="-calcular"]');
+    if (!b) { if (atual && atual.f.contains(e.target)) setTimeout(confere, 60); return; }
+    var a = partes(b); if (!a) return;
+    repoe(atual);
+    a.modo = visivel(a.v) ? getComputedStyle(a.v).display : (atual && atual.r === a.r ? atual.modo : '');
+    a.base = null; atual = a;
+    setTimeout(function () { if (atual === a) a.base = dados(a.f); }, 50);
+  }, true);
+  ['input', 'change'].forEach(function (t) { D.addEventListener(t, function (e) { if (atual && atual.f.contains(e.target)) setTimeout(confere, 60); }, true); });
+
+  /* ---- 6. formato dos números ---- */
+  var NUM = 'main.tool .result-value,main.tool .status,main.tool .amount-wrap > span,.lfc-amort-kpi-delta-txt,.table-content td';
+  function formato(t) {
+    return t.replace(/^EUR$/, '€').replace(/(\d)[ \u00a0\u202f]+€/g, '$1€')
+      .replace(/(^|[^\d.,])(\d{4,})(?=(?:,\d+)?€)/g, function (m, a, d) { return a + d.replace(/\B(?=(\d{3})+$)/g, '.'); })
+      .replace(/(^|[^\d.,])(\d+)\.(\d{1,2})(?=%)/g, '$1$2,$3');
+  }
+  function numeros(root) {
+    all(NUM, root).forEach(function (el) {
+      var w = D.createTreeWalker(el, 4), t, f;
+      while ((t = w.nextNode())) { f = formato(t.nodeValue); if (f !== t.nodeValue) t.nodeValue = f; }
+    });
+  }
+
+  function raiz() { return D.querySelector('.main-wrapper') || D.body; }
+  function run() {
+    var r = raiz(); labels(r); pills(r); numeros(r);
+    /* ---- 5. rádios e caixas do kit ---- */
+    all('.lfk form :is(.lfk-radio,.lfk-check):not(.is-sm)', r).forEach(function (el) { el.classList.add('is-sm'); });
+  }
   function start() {
     run();
-    var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 250); }).observe(D.querySelector('.main-wrapper') || D.body, { childList: true, subtree: true });
+    var t = 0; new MutationObserver(function () { numeros(raiz()); clearTimeout(t); t = setTimeout(run, 250); }).observe(raiz(), { childList: true, subtree: true });
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 })();
