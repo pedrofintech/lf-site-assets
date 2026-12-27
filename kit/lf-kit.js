@@ -177,7 +177,15 @@
       el.__lfkRejected = null;
     }
     var pos = el.selectionStart == null ? el.value.length : el.selectionStart;
-    var v = el.value, r = formatField(el, v, e.data, pos);
+    var v = el.value, L = LOCALES[locale(el)];
+    /* "1.500" escrito com o ponto dos milhares: o ponto vira vírgula ao ser escrito (1,50),
+       mas com um terceiro algarismo já não pode ser decimal. Volta a ser milhares (1.500). */
+    if (e.data === ".") el.__lfkDot = true;
+    else if (!/^\d$/.test(e.data || "")) el.__lfkDot = false;
+    if (el.__lfkDot && L.d === "," && L.g === "." && inputDecimals(el) === 2 && pos === v.length && /,\d{3}$/.test(v)) {
+      v = v.replace(",", ""); pos = v.length; el.__lfkDot = false;
+    }
+    var r = formatField(el, v, e.data, pos);
     /* backspace/delete em cima de um separador de milhares: apaga tambem o digito ao lado */
     if (/^delete/.test(e.inputType || "") && r.text === el.__lfkPrev) {
       var back = e.inputType === "deleteContentBackward";
