@@ -16,6 +16,16 @@ function lfJurosAfterPaint(fn) {
   });
 }
 
+// Dados em falta: esconde os resultados anteriores e volta a mostrar o cartao de
+// espera. O setTimeout corre depois do calcular-scroll-results.js, que o esconde.
+function lfJurosSemResultados(mensagem) {
+  $(".all-results_wrapper").css("display", "none");
+  setTimeout(function () {
+    $(".placeholder-results_wrapper").css("display", "");
+  }, 0);
+  alert(mensagem);
+}
+
 document.getElementById("calcular").addEventListener("click", function (e) {
   e.preventDefault();
 
@@ -45,7 +55,7 @@ document.getElementById("calcular").addEventListener("click", function (e) {
     document.querySelector('[data-type="period-years"]').value
   );
   if (!(periodYears >= 1)) {
-    alert("Indica o prazo em anos (mínimo 1) para calcular.");
+    lfJurosSemResultados("Indica o prazo em anos (mínimo 1) para calcular.");
     return;
   }
 

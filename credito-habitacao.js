@@ -51,32 +51,49 @@ $(document).ready(function () {
       return parseFloat(s);
     }
 
-    function toInt(val) {
-      if (val == null) return 0;
-      const digits = String(val).replace(/[^\d]/g, "");
-      return digits ? parseInt(digits, 10) : 0;
+    // Valores em euros: "." separa os milhares e "," os centimos
+    function toAmount(val) {
+      return parseFloat(String(val || "").replace(/\./g, "").replace(",", ".")) || 0;
+    }
+
+    // Dados em falta: esconde os resultados anteriores e volta a mostrar o cartao de
+    // espera. O setTimeout corre depois do calcular-scroll-results.js, que o esconde.
+    function semResultados(mensagem) {
+      $(".all-results_wrapper").css("display", "none");
+      setTimeout(function () {
+        $(".placeholder-results_wrapper").css("display", "");
+      }, 0);
+      alert(mensagem);
     }
 
     // ------------------INPUTS------------------
     //
     const L_montanteEmprestimo = roundTo2(
-      Number($('[data-type="montante-emprestimo"]').val().replace(/\./g, ""))
+      toAmount($('[data-type="montante-emprestimo"]').val())
     );
+    if (!(L_montanteEmprestimo > 0)) {
+      semResultados("Indica o montante do empréstimo para calcular.");
+      return;
+    }
     const n_prazoMeses = roundTo2(
       $('[data-type="period-emprestimo"]').val() * 12
     );
     const n_prazoAnos = $('[data-type="period-emprestimo"]').val();
-    const TAN_taxaAnualNominal = toNumber($('[data-type="yield"]').val()) / 100; // sem roundTo2: 3,5% tem de ficar 0,035
-    if (!(TAN_taxaAnualNominal > 0)) {
-      alert("Indica a taxa de juro anual (TAN) para calcular.");
+    if (!(n_prazoMeses >= 12)) {
+      semResultados("Indica o prazo do empréstimo em anos (mínimo 1) para calcular.");
       return;
     }
-    const C0_comissoesIniciais = toInt(
-      $('[data-type="comissoes-iniciais"]').val().replace(/\./g, "")
+    const TAN_taxaAnualNominal = toNumber($('[data-type="yield"]').val()) / 100; // sem roundTo2: 3,5% tem de ficar 0,035
+    if (!(TAN_taxaAnualNominal > 0)) {
+      semResultados("Indica a taxa de juro anual (TAN) para calcular.");
+      return;
+    }
+    const C0_comissoesIniciais = toAmount(
+      $('[data-type="comissoes-iniciais"]').val()
     );
 
     const SeguroAnual_premioAnual = roundTo2(
-      Number($('[data-type="premio-seguro"]').val().replace(/\./g, ""))
+      toAmount($('[data-type="premio-seguro"]').val())
     );
     // custom attribute -> total-juros-value
     //
@@ -89,21 +106,13 @@ $(document).ready(function () {
     const SeguroMensal = roundTo2(SeguroAnual_premioAnual / 12); //(16.66666666)
     const ComissoesMensais = roundTo2(C0_comissoesIniciais / n_prazoMeses); //1.6666667
     const OutrosCustosFixos = roundTo2(SeguroMensal + ComissoesMensais);
+    // Verbas 17.1.2 e 17.1.3 da TGIS: 0,5% abaixo de 5 anos, 0,6% a partir dos 5
     let Imposto_Selo = 0;
-    if (n_prazoMeses <= 5 * 12) {
+    if (n_prazoMeses < 5 * 12) {
       Imposto_Selo = roundTo2(0.005 * L_montanteEmprestimo);
     } else {
       Imposto_Selo = roundTo2(0.006 * L_montanteEmprestimo);
     }
-    /*
-    if (n_prazoMeses <= 5 * 12) {
-      //0.50%
-      Imposto_Selo = roundTo2(0.005 * L_montanteEmprestimo);
-    } else {
-      //0.60%
-      Imposto_Selo = roundTo2(0.006 * L_montanteEmprestimo);
-    }
-    */
     //
     // ------------------CONSTANTES------------------
     //
