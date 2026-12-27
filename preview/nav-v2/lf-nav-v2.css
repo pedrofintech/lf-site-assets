@@ -19,7 +19,7 @@ html.lfv2-on .lf-secnav.is-fixed{top:var(--lfv2-h)!important}
 .lfv2-bar{position:relative;height:80px;padding:0 max(24px,min(80px,5.5556vw));background:#fff;border-bottom:1px solid #f2f4f7;transition:background-color .2s ease,border-color .2s ease}
 .lfv2-header.is-scrolled .lfv2-bar{background:rgba(252,252,253,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom-color:transparent}
 .lfv2-bar_in{max-width:1280px;height:100%;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.lfv2-logo,.lfv2-logo.w-nav-brand{float:none;justify-self:start;display:inline-flex;align-items:center;height:36px;border-radius:6px;color:#121721}
+.lfv2-logo,.lfv2-logo.w-nav-brand{float:none;margin:0;padding:0;justify-self:start;display:inline-flex;align-items:center;height:36px;border-radius:6px;color:#121721}
 .lfv2-logo svg{width:209.06px;height:16px}
 .lfv2-menu{display:flex;align-items:center}
 .lfv2-header .lfv2-item{display:inline-flex;align-items:center;gap:4px;height:36px;padding:8px 12px;border-radius:10px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:-.2px;color:#3a4454;white-space:nowrap;transition:background-color .15s ease,color .15s ease}

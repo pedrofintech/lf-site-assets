@@ -13,6 +13,7 @@ Só funciona em `literacia-financeira-staging.webflow.io` e só com o parâmetro
 | `?lfv2=1` | Navegação e footer novos, com as imagens do Figma no separador Créditos |
 | `?lfv2=1.noimg` | O mesmo, sem imagens nas ferramentas |
 | `?lfv2=1.kit` | Junta a camada do kit nas ferramentas: CSS do ramo `kit/ui-kit-raquel-dez-2026`, ficheiros do ramo `calculadoras/ajustes-kit` e descrições propostas |
+| `?lfv2=1.kit.azul` | O mesmo, com as ligações em `#155eef` em vez de `#2970ff` |
 | `?lfv2=kit` | Só a camada do kit, com a navegação atual |
 | `?lfv2=links` | Testa todos os links dos menus novos e mostra o estado de cada um |
 | `?lfv2=audit` | Mede a página aberta face às regras do kit |
