@@ -90,6 +90,7 @@ html.lfv2-on .lf-secnav.is-fixed{top:var(--lfv2-h)!important}
   .lfv2-m,.lfv2-m.w-nav-menu{position:fixed;top:0;right:0;bottom:0;left:0;float:none;z-index:3;display:flex;flex-direction:column;background:#fcfcfd;color:#3a4454}
   .lfv2-m_head{flex:none;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 20px;background:#fcfcfd;border-bottom:1px solid #f2f4f7}
   .lfv2-m_head.is-sub{padding:0 14px 0 4px}
+  .lfv2-m_head.is-list{background:#fff}
   .lfv2-header .lfv2-m_back{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 12px;border-radius:8px;font-size:14px;line-height:20px;font-weight:500;letter-spacing:-.2px;color:#202432}
   .lfv2-m_back svg{width:20px;height:20px}
   .lfv2-m_close{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#3a4454}
