@@ -18,8 +18,10 @@
   function match(el, s) { return el && el.matches && el.matches(s); }
 
   /* ---- 1. campos inteiros ---- */
-  function field(el) { return match(el, INT) || (match(el, '.lfk-num') && el.inputMode === 'numeric'); }
-  function box(el) { return el.closest('.form_field-wrapper,.lfk-field') || el.parentElement; }
+  /* os dois formatos do calculadora-inputs.js, os campos inteiros do kit e os que só pedem o teclado numérico
+     (tabelas de IRS, comparador de depósitos, idade e anos na reforma) */
+  function field(el) { return match(el, INT) || match(el, 'input[inputmode="numeric"]') || (match(el, '.lfk-num') && el.inputMode === 'numeric'); }
+  function box(el) { return el.closest('.form_field-wrapper,.lfk-field') || (el.closest('.dp-input-wrap') || el).parentElement; }
   function note(el, text) {
     var b = box(el), p = b.querySelector('.lfa-nota');
     if (!text) { if (p) p.remove(); return; }
@@ -28,8 +30,8 @@
   }
   function euros(el) {
     if (el.getAttribute('data-format') === 'currency') return true;
-    var u = box(el).querySelector('.lfk-unit');
-    return !!u && u.textContent.indexOf('€') > -1;
+    var u = box(el).querySelector('.lfk-unit') || el.parentElement;
+    return u.textContent.indexOf('€') > -1;
   }
   function msg(el) { return euros(el) ? 'Este campo só aceita euros inteiros: ficou ' + el.value + '€.' : 'Este campo só aceita números inteiros: ficou ' + el.value + '.'; }
   /* devolve a parte inteira se o texto tiver casas decimais, false se for negativo, null se não houver nada a corrigir */
