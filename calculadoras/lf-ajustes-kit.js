@@ -10,7 +10,7 @@
   'use strict';
   if (window.__LFA) return;
   window.__LFA = 1;
-  var D = document;
+  var D = document, W = window;
   var INT = '[data-format="currency"],[data-format="positive-integer-number"]';
   var PILL = '.lfc-iuc-pill,.lfc-imi-pill,.lfc-mv-pill,.lfc-ref-pill,.lfc-cva-pill,.lfc-ca-pill,.lfc-ep-pill,.lfc-poup-mode-pill,.lfc-poup-pill,[class*="lfc-imt-pill"]';
   var n = 0;
@@ -112,46 +112,73 @@
   }
   /* ---- 4. resultado antigo ----
      Regra do kit: ao mudar um dado, o resultado anterior deixa de estar à vista.
-     Compara os dados com os do último cálculo, por isso repor o valor traz o resultado de volta. */
-  var atual = null;
+     Compara os dados com os do último cálculo, por isso repor o valor traz o resultado de volta.
+     Ouve o pointerup e o teclado do botão porque há ferramentas que param o clique antes de ele chegar aqui. */
+  var BTN = '#calcular,button[id$="-calcular"]', atual = null;
   function visivel(el) { return !!el && el.getClientRects().length > 0; }
-  function partes(btn) {
-    var f = btn.closest('form'), p = /^(.+)-calcular$/.exec(btn.id); if (!f) return null;
+  function mostra(el, d) {
+    if (d === undefined) { var g = el.__lfa; if (!g) return; el.__lfa = null; el.style.removeProperty('display'); if (g[0]) el.style.setProperty('display', g[0], g[1]); return; }
+    if (!el.__lfa) el.__lfa = [el.style.getPropertyValue('display'), el.style.getPropertyPriority('display')];
+    el.style.setProperty('display', d, 'important');
+  }
+  function partes(b) {
+    var f = b && b.closest('form'), p = b && /^(.+)-calcular$/.exec(b.id); if (!f) return null;
     var r = p ? D.getElementById(p[1] + '-resultados') : D.querySelector('.all-results_wrapper');
-    return r ? { f: f, r: r, v: p ? D.getElementById(p[1] + '-placeholder') : D.querySelector('.placeholder-results_wrapper') } : null;
+    return r ? { b: b, f: f, r: r, v: p ? D.getElementById(p[1] + '-placeholder') : D.querySelector('.placeholder-results_wrapper'), modo: '', base: null } : null;
   }
   function dados(f) {
     return all('input,select,textarea', f).map(function (i) { return /^(checkbox|radio)$/.test(i.type) ? (i.checked ? 1 : 0) : String(i.value).replace(/[.\s\u00a0]/g, ''); })
-      .concat(all('.w-dropdown-toggle', f).map(function (t) { return t.textContent.trim(); }), all(PILL + ',[class*="-seg-btn"]', f).map(function (b) { return b.classList.contains('is-active') ? 1 : 0; })).join('|');
+      .concat(all('.w-dropdown-toggle', f).map(function (t) { return t.textContent.trim(); }), all(PILL + ',[class*="-seg-btn"]', f).map(function (x) { return x.classList.contains('is-active') ? 1 : 0; })).join('|');
   }
   function repoe(a) {
     if (!a || !a.fora) return;
-    a.fora = false; a.r.removeAttribute('data-lfa-antigo');
-    if (a.aviso) { a.aviso.remove(); a.aviso = null; } else if (a.v) { a.v.style.removeProperty('display'); if (a.dv) a.v.style.display = a.dv; }
+    a.fora = false; if (a.obs) a.obs.disconnect();
+    mostra(a.r); if (a.aviso) { a.aviso.remove(); a.aviso = null; } else if (a.v) mostra(a.v);
   }
   function tira(a) {
     if (a.fora || !visivel(a.r)) return;
-    a.fora = true; a.r.setAttribute('data-lfa-antigo', '');
-    if (a.v && a.modo) { a.dv = a.v.style.display; a.v.style.setProperty('display', a.modo, 'important'); }
+    a.fora = true; mostra(a.r, 'none');
+    if (a.v && a.modo) mostra(a.v, a.modo);
     else {
       a.aviso = D.createElement('p'); a.aviso.className = 'lfa-pede'; a.aviso.setAttribute('role', 'status');
       a.aviso.textContent = 'Mudaste os dados. Clica em Calcular para veres o resultado novo.'; a.r.parentNode.insertBefore(a.aviso, a.r);
     }
+    /* se a ferramenta calcular sem passar pelo botão, o conteúdo muda e o resultado volta.
+       O anúncio não conta: o site muda-o de sítio quando o resultado aparece ou sai */
+    a.obs = new MutationObserver(function (ms) {
+      if (!ms.some(function (m) { var t = m.target.nodeType === 1 ? m.target : m.target.parentElement; return t && t !== a.r && !t.closest('.is-pub,[class*="-ad_"],.lfk-partner'); })) return;
+      repoe(a); a.base = dados(a.f);
+    });
+    a.obs.observe(a.r, { childList: true, characterData: true, subtree: true });
   }
-  function confere() { if (atual && atual.base != null) { if (dados(atual.f) === atual.base) repoe(atual); else tira(atual); } }
-  D.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('#calcular,button[id$="-calcular"]');
-    if (!b) { if (atual && atual.f.contains(e.target)) setTimeout(confere, 60); return; }
-    var a = partes(b); if (!a) return;
-    repoe(atual);
+  function prepara(b) {
+    var a = partes(b);
+    if (!a) { setTimeout(function () { var x = partes(b); if (x && visivel(x.r)) { x.base = dados(x.f); atual = x; } }, 400); return; } /* há resultados que só nascem com o clique */
+    if (atual && atual.r === a.r && atual.fora) return; /* já está fora: volta quando o conteúdo mudar */
     a.modo = visivel(a.v) ? getComputedStyle(a.v).display : (atual && atual.r === a.r ? atual.modo : '');
-    a.base = null; atual = a;
-    setTimeout(function () { if (atual === a) a.base = dados(a.f); }, 50);
-  }, true);
-  ['input', 'change'].forEach(function (t) { D.addEventListener(t, function (e) { if (atual && atual.f.contains(e.target)) setTimeout(confere, 60); }, true); });
+    atual = a;
+    setTimeout(function () { if (atual === a && !a.fora) a.base = dados(a.f); }, 400);
+  }
+  function confere() { if (!atual || atual.base === null) return; if (dados(atual.f) === atual.base) repoe(atual); else tira(atual); }
+  function mudou(e) {
+    var f = e.target.closest && e.target.closest('form'); if (!f) return;
+    if (!atual || atual.f !== f) {
+      /* resultado aberto por uma ligação partilhada: não houve clique, qualquer mudança conta */
+      if (!e.isTrusted) return;
+      var a = partes(f.querySelector(BTN)); if (!a || !visivel(a.r)) return;
+      a.base = ''; atual = a;
+    }
+    setTimeout(confere, 60);
+  }
+  ['pointerup', 'keyup', 'click'].forEach(function (t) { W.addEventListener(t, function (e) {
+    var el = e.target, b = el.closest && el.closest(BTN);
+    if (b) { if (t !== 'keyup' || e.key === 'Enter' || e.key === ' ') prepara(b); }
+    else if (t === 'click' && atual && atual.f.contains(el)) setTimeout(confere, 60); /* listas e pílulas */
+  }, true); });
+  ['input', 'change'].forEach(function (t) { W.addEventListener(t, mudou, true); });
 
   /* ---- 6. formato dos números ---- */
-  var NUM = 'main.tool .result-value,main.tool .status,main.tool .amount-wrap > span,.lfc-amort-kpi-delta-txt,.table-content td';
+  var NUM = 'main.tool .result-value,main.tool .status,main.tool .amount-wrap > span,#sankey-svg text,.lfc-amort-kpi-delta-txt,.table-content td';
   function formato(t) {
     return t.replace(/^EUR$/, '€').replace(/(\d)[ \u00a0\u202f]+€/g, '$1€')
       .replace(/(^|[^\d.,])(\d{4,})(?=(?:,\d+)?€)/g, function (m, a, d) { return a + d.replace(/\B(?=(\d{3})+$)/g, '.'); })

@@ -93,8 +93,7 @@ a.cc-pair > span:not([class]),.el-drop-l,.el-eredes summary{color:var(--lfa-marc
 [data-lfa-pill]:focus{outline:0}
 [data-lfa-pill]:focus-visible{outline:0;box-shadow:0 0 0 4px var(--colors--border-focus,#d1e0ff)}
 
-/* 12. Resultado antigo: ao mudar um dado sai de vista e volta a indicação (lf-ajustes-kit.js) */
-[data-lfa-antigo]{display:none!important}
+/* 12. Aviso para voltar a calcular, nas ferramentas sem indicação inicial (lf-ajustes-kit.js) */
 .lfa-pede{padding:2.5rem 1.5rem;font-family:var(--font--primary-family,Inter,Arial,sans-serif);font-size:1rem;line-height:1.5rem;letter-spacing:-.2px;text-align:center;color:var(--lfa-3)}
 
 /* 13. Tamanhos de letra por função, como no Figma (kit/docs/estilos-lf.json) */
@@ -153,6 +152,7 @@ a.cc-pair > span:not([class]),.el-drop-l,.el-eredes summary{color:var(--lfa-marc
 #lfc-eur .lfc-eur-ranges button.is-active{background:var(--lfa-escuro);color:#f9fafb;box-shadow:none}
 #lfc-eur .lfc-eur-sim-sub{font-size:1rem;line-height:1.5rem;letter-spacing:-.2px}
 #lfc-eur .lfc-eur-sim-inputs{padding:1.5rem;border-color:var(--lfa-borda-2);border-radius:1.25rem;box-shadow:none}
+#lfc-eur .lfc-eur-sim-two{align-items:end}
 #lfc-eur .lfc-eur-sim-field label{margin-bottom:.375rem;font-size:.875rem;line-height:1.25rem;letter-spacing:-.2px;font-weight:500;color:var(--lfa-2)}
 #lfc-eur .lfc-eur-sim-field input{height:2.75rem;padding:.625rem .75rem;border-color:var(--lfa-borda);font-size:1rem;line-height:1.5rem;letter-spacing:-.2px;font-weight:400}
 #lfc-eur .lfc-eur-sim-field input:focus{border-color:var(--lfa-foco-2);box-shadow:0 0 0 4px var(--lfa-foco)}
@@ -162,6 +162,15 @@ a.cc-pair > span:not([class]),.el-drop-l,.el-eredes summary{color:var(--lfa-marc
 #lfc-eur .lfc-eur-sim-result{padding:1.5rem;border-radius:1.25rem}
 #lfc-eur .lfc-eur-sim-row{font-size:1rem;line-height:1.5rem;letter-spacing:-.2px}
 #lfc-eur .lfc-eur-sim-prest-val{font-size:1.5rem;line-height:2rem;letter-spacing:-.3px}
+/* no telemóvel a coluna dos 12 meses ficava cortada e sem forma de deslizar */
+@media screen and (max-width:767px){
+  #lfc-eur .lfc-eur-table-wrap{margin-inline:-.5rem;overflow-x:auto}
+  #lfc-eur .lfc-eur-table :is(th,td){padding:.625rem .25rem!important;font-size:.8125rem!important}
+  #lfc-eur .lfc-eur-table :is(th,td):first-child{padding-left:.5rem!important}
+  #lfc-eur .lfc-eur-table :is(th,td):last-child{padding-right:.5rem!important}
+  #lfc-eur .lfc-eur-sim-pills button{white-space:nowrap;letter-spacing:-.3px}
+  #lfc-eur .lfc-eur-sim-inputs{padding:1.25rem 1rem}
+}
 
 /* 15. Orçamento familiar: a página traz cores, medidas e botões próprios. Passa a usar as medidas do kit
    (lfk-card, lfk-input, lfk-btn, lfk-kv, lfk-alert e lfk-toggle) */
@@ -171,6 +180,7 @@ main.tool .card{border:4px solid var(--lfa-borda-3);border-radius:1.25rem}
 main.tool .card-body{padding:2.5rem}
 main.tool .groups{gap:2rem}
 main.tool :is(.group-label,.field-label){font-size:1.125rem;line-height:1.625rem;letter-spacing:-.3px;font-weight:500;color:var(--lfa-1)}
+main.tool .button-add{flex:none;white-space:nowrap}
 main.tool .field-row{gap:.5rem}
 main.tool :is(.input,.amount-wrap){height:2.75rem;border-color:var(--lfa-borda);font-size:1rem;line-height:1.5rem;letter-spacing:-.2px}
 main.tool .amount-input{border:0;height:100%;padding:0 0 0 .75rem;font-size:1rem;line-height:1.5rem;letter-spacing:-.2px}
@@ -203,3 +213,4 @@ main.tool .legend-item{padding:0;border:0;font-size:.75rem;line-height:1.125rem;
 main.tool .sankey-frame{border-color:var(--lfa-borda-2);border-radius:.75rem;background:#fff}
 main.tool .footnote{font-size:.75rem;line-height:1.125rem;letter-spacing:-.1px;color:var(--lfa-4)}
 @media screen and (max-width:991px){main.tool .card-body{padding:1.5rem 1rem}}
+@media screen and (max-width:767px){main.tool :is(.group-label,.field-label){font-size:1rem;line-height:1.5rem;letter-spacing:-.2px}}
