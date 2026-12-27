@@ -358,7 +358,13 @@
 .lfk .lfk-help-wrap:is(.is-left,.is-right) > .lfk-help-box::before{top:calc(50% - 4.257px)}
 .lfk .lfk-help-wrap.is-right > .lfk-help-box::before{left:-9.74px;transform:rotate(90deg)}
 .lfk .lfk-help-wrap.is-left > .lfk-help-box::before{left:auto;right:-9.74px;transform:rotate(-90deg)}
-.lfk .lfk-help-wrap:hover > .lfk-help-box,.lfk .lfk-help-wrap:focus-within > .lfk-help-box{opacity:1}
+.lfk .lfk-help-wrap:is(:hover,:focus-within):not([data-dismissed]) > .lfk-help-box{opacity:1;pointer-events:auto}
+.lfk .lfk-help-wrap[data-dismissed] > .lfk-help-box{display:none}
+/* A zona transparente cobre o intervalo até ao ícone sem alterar o balão. */
+.lfk .lfk-help-box::after{content:"";position:absolute;inset:100% 0 auto;height:11px}
+.lfk .lfk-help-wrap.is-bottom > .lfk-help-box::after{inset:auto 0 100%}
+.lfk .lfk-help-wrap.is-right > .lfk-help-box::after{inset:0 100% 0 auto;width:11px;height:auto}
+.lfk .lfk-help-wrap.is-left > .lfk-help-box::after{inset:0 auto 0 100%;width:11px;height:auto}
 .lfk .lfk-help:focus-visible{outline:none;border-radius:50%;box-shadow:0 0 0 3px var(--lfk-focus)}
 
 /* ---------- Resultados ---------- */
@@ -431,6 +437,8 @@
 .lfk .lfk-menu-item > span:last-child{color:var(--lfk-text-2);letter-spacing:var(--lfk-ls-s)}
 .lfk .lfk-menu-icon{display:flex;flex:none;align-items:center;justify-content:center;width:1rem;height:1rem}
 .lfk .lfk-menu-item.is-done .lfk-menu-icon{color:#17b26a}
+.lfk .lfk-menu-item[aria-disabled=true]{cursor:default}
+.lfk .lfk-menu-item[aria-disabled=true] > span:last-child{color:var(--lfk-text-3)}
 .lfk .lfk-menu-line{height:1px;margin:.25rem 0;border:0;background:var(--lfk-border-2)}
 .lfk .lfk-menu-item:focus{outline:0}
 .lfk .lfk-menu-item:focus-visible,.lfk .lfk-menu-toggle:focus-visible{outline:.125rem solid #4d65ff;outline-offset:.125rem}
@@ -478,13 +486,14 @@
 .lfk .lfk-zones-seg.is-warn,.lfk .lfk-zones-dot.is-warn{--lfk-zone:#eaaa08}
 .lfk .lfk-zones-seg.is-err,.lfk .lfk-zones-dot.is-err{--lfk-zone:#f04438}
 .lfk .lfk-zones-dot{position:absolute;top:2.75rem;width:22px;height:22px;border:2px solid var(--lfk-zone,#17b26a);border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);transform:translateX(-50%);transition:left .3s}
-.lfk .lfk-zones-tip{position:absolute;top:0;padding:6px 14px;border-radius:8px;background:#1f242f;color:#fff;font-size:.875rem;line-height:1.25rem;letter-spacing:-.1px;font-weight:600;white-space:nowrap;transform:translateX(-50%);transition:left .3s}
+.lfk .lfk-zones-tip{position:absolute;top:0;padding:6px 14px;border-radius:8px;background:#1f242f;color:#fff;font-size:var(--lfk-fs-xs);line-height:var(--lfk-lh-xs);letter-spacing:-.1px;font-weight:500;white-space:nowrap;transform:translateX(-50%);transition:left .3s}
 .lfk .lfk-zones-tip::after{content:"";position:absolute;top:100%;left:50%;border:6px solid transparent;border-top-color:#1f242f;border-bottom:0;transform:translateX(-50%)}
-.lfk .lfk-zones-result{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1.5rem 0 1rem;font-size:1.25rem;line-height:1.75rem;letter-spacing:-.3px;font-weight:600;color:var(--lfk-text)}
-.lfk .lfk-zones-result .is-ok{color:#17b26a}
-.lfk .lfk-zones-result .is-warn{color:#eaaa08}
-.lfk .lfk-zones-result .is-err{color:#f04438}
-.lfk .lfk-zones-text{padding-top:1rem;border-top:1px solid var(--lfk-border-2);color:var(--lfk-text-2)}
+/* Taxa de esforço, Figma 5254:5227. Usar as cores de texto sobre branco. */
+.lfk .lfk-zones-result{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;padding:1.5rem 0 .75rem;font-size:var(--lfk-fs-l);line-height:2rem;letter-spacing:-.2px;font-weight:600;color:var(--lfk-text)}
+.lfk .lfk-zones-result .is-ok{color:var(--lfk-ok)}
+.lfk .lfk-zones-result .is-warn{color:var(--lfk-warn)}
+.lfk .lfk-zones-result .is-err{color:var(--lfk-err-600)}
+.lfk .lfk-zones-text{padding-top:.75rem;border-top:1px solid var(--lfk-border-2);font-size:var(--lfk-fs-s);line-height:1.25rem;letter-spacing:-.2px;font-weight:400;color:var(--lfk-text-2)}
 .lfk .lfk-zones-text a{font-weight:600;color:inherit}
 
 /* ---------- Questionario por passos (calculadora de perfil de investidor) ----------
@@ -498,6 +507,8 @@
 .lfk .lfk-steps-fill{width:0;height:100%;border-radius:999px;background:var(--lfk-c2);transition:width .25s ease}
 .lfk .lfk-steps-stage{display:grid}
 .lfk .lfk-step{grid-area:1/1;display:flex;flex-direction:column;gap:.4375rem;transition:opacity .2s,transform .2s,visibility .2s}
+/* A pergunta que entra tem de aceitar foco desde o primeiro instante. */
+.lfk .lfk-steps.is-ready .lfk-step.is-current{transition-property:opacity,transform}
 .lfk .lfk-steps.is-ready .lfk-step:not(.is-current){opacity:0;visibility:hidden;pointer-events:none;transform:translateY(6px)}
 .lfk .lfk-label.is-strong{font-size:var(--lfk-fs-m);line-height:var(--lfk-lh-m);color:var(--lfk-text)}
 .lfk .lfk-options{display:flex;flex-direction:column;gap:8px}
@@ -519,9 +530,9 @@
      <div class="lfk-line-note">Explicacao curta</div></div> ; valor a vermelho com class="lfk-line is-down" */
 .lfk .lfk-line{padding:14px 0;border-bottom:1px dotted var(--lfk-border-2)}
 .lfk .lfk-line-main{display:flex;justify-content:space-between;align-items:baseline}
-.lfk .lfk-line-label{padding-right:16px;font-size:.875rem;line-height:1.25rem;color:var(--lfk-text-3)}
+.lfk .lfk-line-label{padding-right:16px;font-size:.875rem;line-height:1.25rem;color:var(--lfk-text-2)}
 .lfk .lfk-line-value{font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--lfk-text);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.lfk .lfk-line-note{margin-top:4px;font-size:.75rem;line-height:1.5;color:#98a2b3}
+.lfk .lfk-line-note{margin-top:4px;font-size:var(--lfk-fs-xs);line-height:var(--lfk-lh-xs);letter-spacing:-.1px;color:var(--lfk-text-3)}
 .lfk .lfk-line-note:empty{display:none}
 .lfk .lfk-line.is-down .lfk-line-value{color:#b42318}
 .lfk .lfk-subtitle{margin:24px 0 8px;font-size:13px;line-height:20px;font-weight:500;color:var(--lfk-text)}
@@ -755,6 +766,22 @@
 .lfk .lfk-social.is-x{background-image:url("icons/toc-x-20.svg")}
 .lfk .lfk-social.is-facebook{background-image:url("icons/toc-facebook-20.svg")}
 
+/* Literacia Financeira. Estilos das composições específicas da marca. */
+.lfk.lfk-literacia .lfk-option:is(.is-active,[aria-pressed=true]),
+.lfk.lfk-literacia .lfk-steps-nav button.is-next{color:var(--lfk-blue)}
+.lfk.lfk-literacia .lfk-alert.is-err{color:var(--colors--error-700,#b42318)}
+.lfk.lfk-literacia .lfk-steps-top,.lfk.lfk-literacia .lfk-subtitle{font-size:var(--lfk-fs-s);line-height:1.25rem;letter-spacing:-.2px}
+.lfk.lfk-literacia .lfk-chip{letter-spacing:-.2px}
+.lfk.lfk-literacia .lfk-calc-title{font-size:var(--lfk-fs-xl);line-height:var(--lfk-lh-xl);letter-spacing:var(--lfk-ls-xl)}
+.lfk.lfk-literacia .lfk-calc-results .lfk-kv:not(.is-total) > :last-child{font-weight:400}
+.lfk.lfk-literacia .lfk-hero-head .lfk-lead,
+.lfk.lfk-literacia .lfk-faq-q{line-height:1.625rem;letter-spacing:-.3px}
+.lfk.lfk-literacia .lfk-faq > .lfk-title{font-size:2rem;line-height:2.75rem;letter-spacing:0}
+.lfk.lfk-literacia .lfk-donut-value{font-weight:500;letter-spacing:-.6px}
+.lfk.lfk-literacia :is(.lfk-donut-label,.lfk-legend-name,.lfk-legend-val){letter-spacing:-.2px}
+.lfk.lfk-literacia .lfk-donut-label{color:var(--lfk-text-2)}
+.lfk.lfk-literacia .lfk-legend-val small{font-size:.6875rem;line-height:1rem;font-weight:500;letter-spacing:0}
+
 /* ---------- Teclado e acessibilidade ---------- */
 .lfk :is(.lfk-btn,.lfk-tab,.lfk-chip,.lfk-link):focus-visible{outline:none;box-shadow:0 0 0 4px var(--lfk-focus)}
 @media (forced-colors:active){
@@ -766,12 +793,18 @@
 /* ---------- Breakpoints do Webflow ---------- */
 @media screen and (max-width:991px){
   .lfk{--lfk-title-fs:2rem}
+  .lfk.lfk-literacia .lfk-hero-head .lfk-title{line-height:2.75rem;letter-spacing:0}
   .lfk.lfk-hero,.lfk .lfk-hero{padding:4rem 2.5rem}
   .lfk .lfk-calc-form{padding:1.5rem 1rem}
   .lfk .lfk-card,.lfk .lfk-calc-results .lfk-card{padding:1.5rem 1rem}
 }
 @media screen and (max-width:767px){
   .lfk{--lfk-fs-l:1rem}
+  .lfk.lfk-literacia .lfk-calc-title,
+  .lfk.lfk-literacia .lfk-calc-results .lfk-card-head .lfk-h-sm{font-size:1.125rem;line-height:1.625rem;letter-spacing:-.3px}
+  .lfk.lfk-literacia .lfk-hero-head .lfk-lead,
+  .lfk.lfk-literacia .lfk-faq-q{line-height:var(--lfk-lh-m);letter-spacing:var(--lfk-ls-m)}
+  .lfk .lfk-zones-result{line-height:var(--lfk-lh-m)}
   .lfk .lfk-faq-a{margin-top:.6rem}
   .lfk.lfk-hero,.lfk .lfk-hero{padding:3rem 1.5rem}
   .lfk .lfk-hero-head{margin-bottom:2.5rem}

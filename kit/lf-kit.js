@@ -112,6 +112,30 @@
     var n = m == null || m === "" ? NaN : parseFloat(m);
     return isNaN(n) ? null : n;
   }
+  // Opcional nos campos inteiros. Nunca elimines um sinal ou decimal para obter um inteiro.
+  function integerDigits(text, lang) {
+    var value = text.trim(), separator = LOCALES[lang].g;
+    if (/^\d+$/.test(value)) return value;
+    if (separator === NBSP) value = value.replace(/[ \u202f]/g, NBSP);
+    var parts = value.split(separator);
+    if (parts.length < 2 || !/^\d{1,3}$/.test(parts[0]) ||
+        !parts.slice(1).every(function (part) { return /^\d{3}$/.test(part); })) return null;
+    return parts.join("");
+  }
+  function positiveInteger(el) {
+    if (el.__lfkRejected === el.value) return null;
+    var n = Number(integerDigits(el.value, locale(el)));
+    return Number.isSafeInteger(n) && n > 0 ? n : null;
+  }
+  function integerEdit(el, e) {
+    var lang = locale(el), prev = el.__lfkPrev || "";
+    if (!el.value || integerDigits(el.value, lang) !== null) return true;
+    // Os grupos automáticos ficam incompletos ao inserir ou apagar dígitos no meio.
+    if (!prev || prev === el.__lfkRejected || integerDigits(prev, lang) === null) return false;
+    var insertingDigits = e.inputType === "insertText" && /^\d+$/.test(e.data);
+    return (insertingDigits || /^delete/.test(e.inputType)) &&
+      el.value.replace(/\d/g, "") === prev.replace(/\d/g, "");
+  }
   /* Formata o texto v do campo el. typed = caracter acabado de escrever, pos = cursor.
      Devolve o texto formatado e onde fica o cursor. */
   function formatField(el, v, typed, pos) {
@@ -145,6 +169,13 @@
   function onNumInput(e) {
     var el = e.target;
     if (!el || !el.matches || !el.matches(".lfk input.lfk-num") || e.isComposing) return;
+    if (el.hasAttribute("data-lfk-integer")) {
+      if (!integerEdit(el, e)) {
+        el.__lfkRejected = el.__lfkPrev = el.value;
+        return;
+      }
+      el.__lfkRejected = null;
+    }
     var pos = el.selectionStart == null ? el.value.length : el.selectionStart;
     var v = el.value, r = formatField(el, v, e.data, pos);
     /* backspace/delete em cima de um separador de milhares: apaga tambem o digito ao lado */
@@ -161,7 +192,7 @@
   }
   function numInputs(root) {
     (root || document).querySelectorAll(".lfk input.lfk-num").forEach(function (el) {
-      if (el.value) el.value = formatField(el, el.value, null, el.value.length).text;
+      if (el.value && (!el.hasAttribute("data-lfk-integer") || positiveInteger(el) !== null)) el.value = formatField(el, el.value, null, el.value.length).text;
       el.__lfkPrev = el.value;
     });
   }
@@ -203,7 +234,9 @@
       var chart = new Chart(canvas.getContext("2d"), cfg);
       canvas.__lfkChart = chart;
       /* redesenhar quando a Inter acabar de carregar, para nao ficar com a letra de reserva */
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { chart.update("none"); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+        if (canvas.__lfkChart === chart && chart.canvas) chart.update("none");
+      });
       return chart;
     });
   }
@@ -223,7 +256,7 @@
         })
       },
       options: {
-        responsive: true, maintainAspectRatio: false, animation: false, resizeDelay: 200,
+        responsive: true, maintainAspectRatio: false, animation: false,
         layout: { padding: { top: 20 } },
         interaction: { mode: "index", intersect: false },
         plugins: {
@@ -299,7 +332,7 @@
       type: "doughnut",
       data: { labels: o.labels, datasets: [{ data: o.data, backgroundColor: colors.slice(0, o.data.length), borderWidth: 0, cutout: "80%" }] },
       options: {
-        responsive: true, maintainAspectRatio: true, animation: false, resizeDelay: 200,
+        responsive: true, maintainAspectRatio: true, animation: false,
         plugins: {
           legend: { display: false },
           tooltip: tooltip(canvas, { callbacks: Object.assign(tooltip(canvas).callbacks, { label: function (c) { return c.label + ": " + money(c.raw); } }) })
@@ -309,17 +342,46 @@
   }
 
   /* Separadores dentro de um cartao: botoes [data-lfk-tab="x"] mostram [data-lfk-view="x"] */
+  function ensureId(node) {
+    if (!node.id) node.id = "lfk-ui-" + (++uid);
+    return node.id;
+  }
   function views(card) {
-    card.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-lfk-tab]");
-      if (!b || !card.contains(b)) return;
-      var v = b.getAttribute("data-lfk-tab");
-      card.querySelectorAll("[data-lfk-tab]").forEach(function (x) {
-        var on = x === b; x.classList.toggle("is-active", on); x.setAttribute("aria-selected", on ? "true" : "false");
+    var tabs = Array.from(card.querySelectorAll("[data-lfk-tab]"));
+    if (!tabs.length || card.__lfkViews) return;
+    card.__lfkViews = true;
+    var list = tabs[0].parentElement, title = card.querySelector("h2,h3,h4");
+    list.setAttribute("role", "tablist");
+    if (title) list.setAttribute("aria-labelledby", ensureId(title));
+    var panels = Array.from(card.querySelectorAll("[data-lfk-view]"));
+    function activate(tab) {
+      tabs.forEach(function (b) {
+        b.classList.toggle("is-active", b === tab);
+        b.setAttribute("aria-selected", String(b === tab));
+        b.tabIndex = b === tab ? 0 : -1;
       });
-      card.querySelectorAll("[data-lfk-view]").forEach(function (p) { p.hidden = p.getAttribute("data-lfk-view") !== v; });
+      panels.forEach(function (p) { p.hidden = p.dataset.lfkView !== tab.dataset.lfkTab; });
       if (window.Chart) card.querySelectorAll("canvas").forEach(function (c) { if (c.__lfkChart) c.__lfkChart.resize(); });
+    }
+    tabs.forEach(function (tab, i) {
+      var panel = panels.find(function (p) { return p.dataset.lfkView === tab.dataset.lfkTab; });
+      if (!panel) return;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", ensureId(panel));
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", ensureId(tab));
+      if (!panel.hasAttribute("tabindex")) panel.tabIndex = 0;
+      tab.addEventListener("click", function () { activate(tab); });
+      tab.addEventListener("keydown", function (e) {
+        var index = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (index == null) return;
+        e.preventDefault();
+        var target = tabs[(index + tabs.length) % tabs.length];
+        activate(target);
+        target.focus();
+      });
     });
+    activate(tabs.find(function (b) { return b.classList.contains("is-active"); }) || tabs[0]);
   }
 
   /* Tabela: opts {head:["Ano", ...], rows:[[...], ...], num:[false,true,...], limit:30, more:"Mostrar mais", less:"Mostrar menos"} */
@@ -328,19 +390,40 @@
     function cell(tag, v, i) { return "<" + tag + (o.num && o.num[i] ? ' class="is-num"' : "") + ">" + v + "</" + tag + ">"; }
     var ARROW_DOWN = '<span class="lfk-btn-icon"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     var ARROW_UP = '<span class="lfk-btn-icon"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 12.5L10 7.5L5 12.5" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    var header = o.head.map(function (v, i) { return cell("th", v, i); }).join("");
+    el.innerHTML = '<div class="lfk-table-wrap" tabindex="0"><table class="lfk-table"><thead><tr>' + header + '</tr></thead><tbody></tbody></table></div>';
+    var body = el.querySelector("tbody"), btn;
     function draw() {
       var rows = open ? o.rows : o.rows.slice(0, limit);
-      var h = '<div class="lfk-table-wrap"><table class="lfk-table"><thead><tr>' + o.head.map(function (v, i) { return cell("th", v, i); }).join("") + "</tr></thead><tbody>" +
-        rows.map(function (r) { return "<tr>" + r.map(function (v, i) { return cell("td", v, i); }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
-      if (o.rows.length > limit) h += '<div class="lfk-table-more"><button type="button" class="lfk-btn is-secondary is-sm">' + (open ? (o.less || "Mostrar menos") + ARROW_UP : (o.more || "Mostrar mais") + ARROW_DOWN) + "</button></div>";
-      el.innerHTML = h;
-      var btn = el.querySelector(".lfk-table-more button");
-      if (btn) btn.onclick = function () {
-        open = !open; draw();
-        /* como no site: ao fechar, voltar ao inicio da tabela */
-        if (!open) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 100, behavior: "smooth" });
-        /* a altura da pagina mudou: recalcular as animacoes de scroll do site */
+      body.innerHTML = rows.map(function (r) {
+        return "<tr>" + r.map(function (v, i) { return cell("td", v, i); }).join("") + "</tr>";
+      }).join("");
+      if (!btn) return;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? (o.less || "Mostrar menos") : (o.more || "Mostrar mais");
+      btn.insertAdjacentHTML("beforeend", open ? ARROW_UP : ARROW_DOWN);
+    }
+    if (o.rows.length > limit) {
+      var more = document.createElement("div");
+      more.className = "lfk-table-more";
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lfk-btn is-secondary is-sm";
+      more.appendChild(btn);
+      el.appendChild(more);
+      btn.onclick = function (event) {
+        open = !open;
+        draw();
         if (window.ScrollTrigger && window.ScrollTrigger.refresh) window.ScrollTrigger.refresh();
+        if (!event.detail) {
+          requestAnimationFrame(function () {
+            if (document.activeElement !== btn) return;
+            var bounds = btn.getBoundingClientRect();
+            if (bounds.top < 0 || bounds.bottom > window.innerHeight) btn.scrollIntoView({ block: "nearest" });
+          });
+        } else if (!open) {
+          window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 100, behavior: "smooth" });
+        }
       };
     }
     draw();
@@ -360,7 +443,7 @@
     dd.className = "lfk-dd" + (sel.classList.contains("is-sm") ? " is-sm" : "");
     var t = document.createElement("div");
     t.className = "lfk-dd-toggle"; t.tabIndex = sel.disabled ? -1 : 0;
-    t.setAttribute("role", "button"); t.setAttribute("aria-haspopup", "listbox"); t.setAttribute("aria-expanded", "false"); t.setAttribute("aria-controls", id);
+    t.setAttribute("role", "combobox"); t.setAttribute("aria-haspopup", "listbox"); t.setAttribute("aria-expanded", "false"); t.setAttribute("aria-controls", id);
     if (sel.id) { var lab = document.querySelector('label[for="' + sel.id + '"]'); if (lab) { lab.id = lab.id || sel.id + "-label"; t.setAttribute("aria-labelledby", lab.id); lab.addEventListener("click", function (e) { e.preventDefault(); t.focus(); }); } }
     var txt = document.createElement("div");
     var arrow = document.createElement("div"); arrow.className = "lfk-dd-arrow"; arrow.innerHTML = ARROW;
@@ -371,6 +454,10 @@
     list.setAttribute("data-lenis-prevent", "");
     var active = -1;
     function items() { return Array.prototype.slice.call(list.querySelectorAll(".lfk-dd-item")); }
+    function available(i) {
+      var option = sel.options[i];
+      return !!option && !sel.matches(":disabled") && !option.matches(":disabled");
+    }
     function render() {
       list.innerHTML = "";
       Array.prototype.forEach.call(sel.options, function (o, i) {
@@ -378,25 +465,40 @@
         a.href = "#"; a.className = "lfk-dd-item"; a.tabIndex = -1; a.textContent = o.text;
         a.setAttribute("role", "option"); a.setAttribute("aria-selected", i === sel.selectedIndex ? "true" : "false");
         if (i === sel.selectedIndex) a.classList.add("is-current");
-        if (o.disabled) a.setAttribute("aria-disabled", "true");
-        a.addEventListener("click", function (e) { e.preventDefault(); if (!o.disabled) pick(i); });
+        a.id = id + "-option-" + i;
+        if (!available(i)) a.setAttribute("aria-disabled", "true");
+        a.addEventListener("click", function (e) { e.preventDefault(); pick(i); });
         list.appendChild(a);
       });
       txt.textContent = sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : "";
     }
-    function setActive(i) {
-      var all = items(); if (!all.length) return;
-      active = (i + all.length) % all.length;
+    function setActive(i, direction) {
+      var all = items();
+      active = -1;
+      for (var n = 0; n < all.length; n++, i += direction) {
+        i = (i + all.length) % all.length;
+        if (available(i)) { active = i; break; }
+      }
       all.forEach(function (a, k) { a.classList.toggle("is-focus", k === active); });
+      if (active < 0) { close(); return; }
+      t.setAttribute("aria-activedescendant", all[active].id);
       all[active].scrollIntoView({ block: "nearest" });
     }
     function open() {
-      if (sel.disabled) return;
+      if (sel.matches(":disabled")) return;
+      render();
       closeAll(dd); dd.classList.add("is-open"); t.setAttribute("aria-expanded", "true");
-      setActive(Math.max(0, sel.selectedIndex));
+      setActive(Math.max(0, sel.selectedIndex), 1);
     }
-    function close() { dd.classList.remove("is-open"); t.setAttribute("aria-expanded", "false"); items().forEach(function (a) { a.classList.remove("is-focus"); }); }
+    function close() {
+      active = -1;
+      dd.classList.remove("is-open");
+      t.setAttribute("aria-expanded", "false");
+      t.removeAttribute("aria-activedescendant");
+      items().forEach(function (a) { a.classList.remove("is-focus"); });
+    }
     function pick(i) {
+      if (!available(i)) return;
       if (i !== sel.selectedIndex) {
         sel.selectedIndex = i;
         sel.dispatchEvent(new Event("input", { bubbles: true }));
@@ -405,21 +507,28 @@
       render(); close(); t.focus();
     }
     dd.__lfkClose = close;
+    dd.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !dd.contains(e.relatedTarget)) close();
+    });
     t.addEventListener("click", function () { dd.classList.contains("is-open") ? close() : open(); });
     t.addEventListener("keydown", function (e) {
       var isOpen = dd.classList.contains("is-open");
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!isOpen) open(); else setActive(active + (e.key === "ArrowDown" ? 1 : -1)); }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        var direction = e.key === "ArrowDown" ? 1 : -1;
+        if (!isOpen) open(); else setActive(active + direction, direction);
+      }
       else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (isOpen && active >= 0) pick(active); else open(); }
       else if (e.key === "Escape" || e.key === "Tab") { if (isOpen) close(); }
-      else if (e.key === "Home" && isOpen) { e.preventDefault(); setActive(0); }
-      else if (e.key === "End" && isOpen) { e.preventDefault(); setActive(-1); }
+      else if (e.key === "Home" && isOpen) { e.preventDefault(); setActive(0, 1); }
+      else if (e.key === "End" && isOpen) { e.preventDefault(); setActive(-1, -1); }
     });
     sel.addEventListener("change", render);
     sel.classList.add("lfk-dd-native");
     sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
     sel.parentNode.insertBefore(dd, sel);
     dd.appendChild(t); dd.appendChild(list); dd.appendChild(sel);
-    if (sel.disabled) dd.classList.add("is-disabled");
+    if (sel.matches(":disabled")) { dd.classList.add("is-disabled"); t.setAttribute("aria-disabled", "true"); t.tabIndex = -1; }
     render();
     sel.__lfkDd = dd;
     return dd;
@@ -493,6 +602,7 @@
   }
   function key(e) { return e.getAttribute("data-type") || e.name || e.id; }
   function shareUrl(form) {
+    if (!form || !/^https?:$/.test(location.protocol)) return null;
     var p = new URLSearchParams();
     formFields(form).forEach(function (e) {
       if ((e.type === "radio" || e.type === "checkbox") && !e.checked) return;
@@ -513,10 +623,18 @@
     return any;
   }
   function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    if (navigator.clipboard && window.isSecureContext) {
+      try { return navigator.clipboard.writeText(text); }
+      catch (error) { return Promise.reject(error); }
+    }
     var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
-    document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove();
-    return Promise.resolve();
+    var origin = document.activeElement;
+    document.body.appendChild(t);
+    try {
+      t.select();
+      return document.execCommand("copy") ? Promise.resolve() : Promise.reject(new Error("copy"));
+    } catch (error) { return Promise.reject(error); }
+    finally { t.remove(); if (origin) origin.focus({ preventScroll: true }); }
   }
   function item(action, icon, text) {
     return '<button type="button" class="lfk-menu-item" data-lfk-action="' + action + '"><span class="lfk-menu-icon">' + ICON[icon] + '</span><span>' + text + "</span></button>";
@@ -532,31 +650,72 @@
       var h = '<button type="button" class="lfk-menu-toggle" aria-haspopup="menu" aria-expanded="false" aria-label="' + (d.textMenu || TEXT.menu) + '">' + ICON.dots + '</button><div class="lfk-menu-list" role="menu">';
       if (d.chart) h += item("download-chart", "chart", T.chart);
       if (d.table) h += item("download-table", "table", T.table);
-      if (d.form) h += ((d.chart || d.table) ? '<hr class="lfk-menu-line">' : "") + item("share", "share", T.share);
+      if (d.form || m.hasAttribute("data-share-unavailable")) {
+        if (d.chart || d.table) h += '<hr class="lfk-menu-line">';
+        h += item("share", "share", T.share);
+      }
       m.innerHTML = h + "</div>";
     }
-    var tog = m.querySelector(".lfk-menu-toggle");
-    function close() { m.classList.remove("is-open"); tog.setAttribute("aria-expanded", "false"); }
-    m.__lfkClose = close;
-    tog.addEventListener("click", function () {
-      var open = !m.classList.contains("is-open");
-      document.querySelectorAll(".lfk-menu.is-open").forEach(function (o) { if (o !== m) o.__lfkClose(); });
-      m.classList.toggle("is-open", open); tog.setAttribute("aria-expanded", open ? "true" : "false");
+    var tog = m.querySelector(".lfk-menu-toggle"), list = m.querySelector(".lfk-menu-list");
+    var items = Array.from(list.querySelectorAll("[data-lfk-action]"));
+    tog.setAttribute("aria-controls", ensureId(list));
+    list.setAttribute("role", "menu");
+    list.setAttribute("aria-labelledby", ensureId(tog));
+    items.forEach(function (entry) {
+      entry.setAttribute("role", "menuitem");
+      entry.tabIndex = -1;
+      if (entry.dataset.lfkAction !== "share") return;
+      var label = entry.querySelector("span:last-child");
+      label.setAttribute("aria-live", "polite");
+      if (m.hasAttribute("data-share-unavailable") || !d.form || !/^https?:$/.test(location.protocol)) {
+        entry.setAttribute("aria-disabled", "true");
+        label.textContent = d.textUnavailable || "Partilha indisponível";
+      }
     });
-    m.addEventListener("keydown", function (e) { if (e.key === "Escape") { close(); tog.focus(); } });
+    function close() { m.classList.remove("is-open"); tog.setAttribute("aria-expanded", "false"); }
+    function open(index) {
+      document.querySelectorAll(".lfk-menu.is-open").forEach(function (o) { if (o !== m) o.__lfkClose(); });
+      m.classList.add("is-open");
+      tog.setAttribute("aria-expanded", "true");
+      if (items[index]) items[index].focus();
+    }
+    m.__lfkClose = close;
+    tog.addEventListener("click", function () { if (m.classList.contains("is-open")) close(); else open(0); });
+    m.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && !m.contains(e.relatedTarget)) close();
+    });
+    m.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { close(); tog.focus(); return; }
+      if (e.key === "Tab") { close(); tog.focus(); return; }
+      var i = items.indexOf(e.target), n = items.length;
+      if (!n) return;
+      var index = { ArrowDown: i + 1, ArrowUp: i < 0 ? n - 1 : i - 1, Home: 0, End: n - 1 }[e.key];
+      if (index == null) return;
+      e.preventDefault();
+      open((index + n) % n);
+    });
     m.addEventListener("click", function (e) {
       var b = e.target.closest("[data-lfk-action]"); if (!b) return;
+      if (b.getAttribute("aria-disabled") === "true") return;
       var a = b.getAttribute("data-lfk-action"), name = d.file || document.title;
       if (a === "download-chart") { var cv = q(d.chart); if (cv) save(chartImage(cv), name + "-grafico"); close(); }
       else if (a === "download-table") { var tb = q(d.table); if (tb && tb.querySelector ? (tb.tagName === "TABLE" || tb.querySelector("table")) : false) save(tableImage(tb), name + "-tabela"); close(); }
       else if (a === "share") {
-        var f = q(d.form); if (!f) return;
-        copy(shareUrl(f)).then(function () {
-          var ic = b.querySelector(".lfk-menu-icon"), tx = b.querySelector("span:last-child");
-          b.classList.add("is-done"); ic.innerHTML = ICON.done; tx.textContent = T.copied;
-          setTimeout(function () { b.classList.remove("is-done"); ic.innerHTML = ICON.share; tx.textContent = T.share; }, 1500);
-        });
+        var url = shareUrl(q(d.form)), ic = b.querySelector(".lfk-menu-icon"), tx = b.querySelector("span:last-child");
+        function feedback(ok) {
+          clearTimeout(b.__lfkFeedback);
+          b.classList.toggle("is-done", ok);
+          ic.innerHTML = ok ? ICON.done : ICON.share;
+          tx.textContent = ok ? T.copied : (d.textFailed || "Não foi possível copiar");
+          b.__lfkFeedback = setTimeout(function () {
+            b.classList.remove("is-done"); ic.innerHTML = ICON.share; tx.textContent = T.share;
+          }, 2000);
+        }
+        if (!url) { feedback(false); return; }
+        copy(url).then(function () { feedback(true); }, function () { feedback(false); });
+        return;
       }
+      tog.focus();
     });
     m.__lfkMenu = true;
     return m;
@@ -615,9 +774,32 @@
     el.insertBefore(bar, stage); el.insertBefore(top, bar); el.appendChild(nav);
     var back = nav.querySelector(".is-back"), next = nav.querySelector(".is-next");
     function key(i) { return all[i].dataset.name || "p" + (i + 1); }
+    var pending;
+    function cancelAdvance() { clearTimeout(pending); }
+    el.addEventListener("lfk:leave", cancelAdvance);
+    top.setAttribute("aria-live", "polite");
+    all.forEach(function (step) {
+      var prompt = step.querySelector(".lfk-label") || step;
+      prompt.tabIndex = -1;
+      step.querySelectorAll(".lfk-option").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    });
     function show(i) {
+      cancelAdvance();
+      var changed = cur !== i;
       cur = Math.max(0, Math.min(all.length - 1, i));
-      all.forEach(function (s, k) { s.classList.toggle("is-current", k === cur); s.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
+      var current = all[cur];
+      current.classList.add("is-current");
+      current.inert = false;
+      current.setAttribute("aria-hidden", "false");
+      if (changed && el.contains(document.activeElement)) {
+        (current.querySelector(".lfk-label") || current).focus();
+      }
+      all.forEach(function (step) {
+        if (step === current) return;
+        step.inert = true;
+        step.classList.remove("is-current");
+        step.setAttribute("aria-hidden", "true");
+      });
       top.innerHTML = "<span>" + (d.textStep || "Pergunta") + " <strong>" + (cur + 1) + "</strong> " + (d.textOf || "de") + " " + all.length + "</span><span>" + Math.round(Object.keys(answers).length / all.length * 100) + "%</span>";
       bar.firstChild.style.width = (Object.keys(answers).length / all.length * 100) + "%";
       back.hidden = cur === 0;
@@ -626,13 +808,16 @@
     el.addEventListener("click", function (e) {
       var o = e.target.closest(".lfk-option"); if (!o || !el.contains(o)) return;
       var step = o.closest(".lfk-step"), i = all.indexOf(step);
+      if (i !== cur) return;
+      cancelAdvance();
       step.querySelectorAll(".lfk-option").forEach(function (x) { var on = x === o; x.classList.toggle("is-active", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
       answers[key(i)] = o.dataset.value != null ? o.dataset.value : o.textContent.trim();
       el.__lfkAnswers = answers;
+      // Guardar logo a progressão. Só a mudança de pergunta tem atraso.
+      show(i);
       if (Object.keys(answers).length === all.length && i === all.length - 1) {
-        show(i);
         el.dispatchEvent(new CustomEvent("lfk:done", { bubbles: true, detail: Object.assign({}, answers) }));
-      } else setTimeout(function () { show(i + 1); }, 250);
+      } else pending = setTimeout(function () { show(i + 1); }, 250);
     });
     back.addEventListener("click", function () { show(cur - 1); });
     next.addEventListener("click", function () { show(cur + 1); });
@@ -651,7 +836,29 @@
       g.addEventListener("change", upd); upd();
     });
   }
+  function describe(control, message) {
+    var ids = (control.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+    var id = ensureId(message);
+    if (!ids.includes(id)) ids.push(id);
+    control.setAttribute("aria-describedby", ids.join(" "));
+  }
   function autoInit() {
+    document.querySelectorAll(".lfk .lfk-segment > button").forEach(function (b) {
+      if (!b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", String(b.classList.contains("is-on")));
+    });
+    document.querySelectorAll(".lfk .lfk-field").forEach(function (field) {
+      var input = field.querySelector(".lfk-dd-toggle, input.lfk-input, textarea.lfk-input");
+      if (input) field.querySelectorAll(".lfk-hint,.lfk-error").forEach(function (note) { describe(input, note); });
+    });
+    document.querySelectorAll(".lfk .lfk-help-wrap").forEach(function (wrap) {
+      var trigger = wrap.querySelector(".lfk-help"), box = wrap.querySelector(".lfk-help-box");
+      if (!trigger || !box) return;
+      box.setAttribute("role", "tooltip");
+      describe(trigger, box);
+      function reveal() { wrap.removeAttribute("data-dismissed"); tipFit(wrap); }
+      wrap.addEventListener("mouseenter", reveal);
+      trigger.addEventListener("focus", reveal);
+    });
     document.querySelectorAll(".lfk .lfk-steps").forEach(steps);
     document.querySelectorAll(".lfk .lfk-meter[data-value]").forEach(function (m) { meter(m); });
     document.querySelectorAll(".lfk .lfk-zones[data-value]").forEach(function (z) { zones(z, z.dataset.value); });
@@ -666,20 +873,37 @@
        run: function () { ... }     // faz as contas e preenche os resultados; devolve false se os dados forem invalidos
      });
      - So calcula ao clicar em Calcular. Mudar um campo ou uma lista NUNCA recalcula.
-     - Depois do clique o placeholder desaparece e os resultados aparecem.
+     - Um clique válido mostra os resultados. Editar o formulário ou falhar a validação repõe o placeholder.
+     - inputs limita a invalidação aos campos relevantes. onInvalidate limpa eventuais valores guardados.
      - Scroll suave ate aos resultados (100px acima), pelo Lenis em desktop e nativo em telemovel.
      - No fim chama ScrollTrigger.refresh() porque a altura da pagina mudou. */
   function calc(button, o) {
     if (!button) return;
     o = o || {};
     function el(x) { return typeof x === "string" ? document.querySelector(x) : x; }
+    var form = button.form || button.closest("form");
+    function invalidate(e) {
+      if (e && e.type !== "reset" && o.inputs && !e.target.matches(o.inputs)) return;
+      var res = el(o.results), empty = el(o.empty);
+      if (res && res.hidden && (!empty || !empty.hidden)) return;
+      if (res) res.hidden = true;
+      if (empty) empty.hidden = false;
+      if (o.onInvalidate) o.onInvalidate();
+      if (window.ScrollTrigger && window.ScrollTrigger.refresh) window.ScrollTrigger.refresh();
+    }
+    if (form) {
+      form.addEventListener("input", invalidate);
+      form.addEventListener("change", invalidate);
+      form.addEventListener("reset", invalidate);
+    }
     button.addEventListener("click", function (e) {
       e.preventDefault();
-      if (o.run && o.run() === false) return;
+      if (o.run && o.run() === false) { invalidate(); return; }
       var res = el(o.results), empty = el(o.empty);
       if (empty) empty.hidden = true;
       if (res) res.hidden = false;
       setTimeout(function () {
+        if (res && res.hidden) return;
         if (window.ScrollTrigger && window.ScrollTrigger.refresh) window.ScrollTrigger.refresh();
         if (!res || o.scroll === false) return;
         var top = Math.max(0, res.getBoundingClientRect().top + window.pageYOffset - 100);
@@ -693,6 +917,7 @@
   /* ---------- Hover do botao principal: se sair igual ao botao (EUPF), usa o cinzento do site, como no "Calcular" live ---------- */
   function theme(root) {
     (root ? [root] : document.querySelectorAll(".lfk")).forEach(function (el) {
+      if (/(^|\.)literaciafinanceira\.pt$/.test(location.hostname)) el.classList.add("lfk-literacia");
       el.style.removeProperty("--lfk-brand-hover");
       var cs = getComputedStyle(el);
       var probe = document.createElement("span");
@@ -725,12 +950,17 @@
     else if (r.right > window.innerWidth - m) dx = window.innerWidth - m - r.right;
     if (dx) box.style.setProperty("--lfk-tip-dx", Math.round(dx) + "px");
   }
-  ["mouseover", "focusin"].forEach(function (ev) {
-    document.addEventListener(ev, function (e) {
-      var w = e.target && e.target.closest && e.target.closest(".lfk .lfk-help-wrap");
-      if (w) tipFit(w);
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll(".lfk .lfk-help-wrap:is(:hover,:focus-within)").forEach(function (wrap) {
+      wrap.setAttribute("data-dismissed", "");
     });
   });
+  function leave() {
+    closeAll(null);
+    document.querySelectorAll(".lfk-menu.is-open").forEach(function (m) { m.__lfkClose(); });
+    document.querySelectorAll(".lfk-steps").forEach(function (el) { el.dispatchEvent(new Event("lfk:leave")); });
+  }
 
   /* ---------- Indice do artigo: <nav class="lfk-toc" data-lfk-spy> marca a seccao que esta no ecra ---------- */
   function toc(nav) {
@@ -754,5 +984,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { tocs(); });
   else tocs();
 
-  window.LFK = Object.assign(window.LFK || {}, { ready: ready, bar: bar, line: line, donut: donut, views: views, table: table, fmt: fmt, num: num, locale: locale, calc: calc, numInputs: numInputs, toc: toc, tocs: tocs, theme: theme, short: short, select: select, selects: selects, menu: menu, menus: menus, restore: restore, shareUrl: shareUrl, zones: zones, steps: steps, meter: meter, descs: descs });
+  window.LFK = Object.assign(window.LFK || {}, { ready: ready, leave: leave, bar: bar, line: line, donut: donut, views: views, table: table, fmt: fmt, num: num, positiveInteger: positiveInteger, locale: locale, calc: calc, numInputs: numInputs, toc: toc, tocs: tocs, theme: theme, short: short, select: select, selects: selects, menu: menu, menus: menus, restore: restore, shareUrl: shareUrl, zones: zones, steps: steps, meter: meter, descs: descs });
 })();
