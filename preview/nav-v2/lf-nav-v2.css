@@ -17,7 +17,7 @@ html.lfv2-on .lf-secnav.is-fixed{top:var(--lfv2-h)!important}
 .lfv2-header,.lfv2-header.w-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:transparent;color:#3a4454}
 .lfv2-header.w-nav:before,.lfv2-header.w-nav:after{content:none}
 .lfv2-bar{position:relative;height:80px;padding:0 max(24px,min(80px,5.5556vw));background:#fff;border-bottom:1px solid #f2f4f7;transition:background-color .2s ease,border-color .2s ease}
-.lfv2-header.is-scrolled .lfv2-bar{background:rgba(252,252,253,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom-color:transparent}
+/* o Figma não traz estado de scroll: a barra fica opaca e com a linha, como no site atual */
 .lfv2-bar_in{max-width:1280px;height:100%;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .lfv2-logo,.lfv2-logo.w-nav-brand{float:none;margin:0;padding:0;justify-self:start;display:inline-flex;align-items:center;height:36px;border-radius:6px;color:#121721}
 .lfv2-logo svg{width:209.06px;height:16px}
@@ -189,4 +189,4 @@ html.lfv2-on .lf-secnav.is-fixed{top:var(--lfv2-h)!important}
 .lfv2-badge b{font-weight:600}
 .lfv2-badge a{color:#ced5df;text-decoration:underline}
 .lfv2-badge a:hover{color:#fff}
-@media (max-width:991px){.lfv2-badge{bottom:96px;gap:8px;font-size:11px}}
+@media (max-width:991px){.lfv2-badge{right:12px;bottom:96px;flex-wrap:wrap;justify-content:center;gap:2px 12px;border-radius:14px;font-size:12px}.lfv2-badge b{flex:1 0 100%;text-align:center}.lfv2-badge a{padding:4px 0}}
