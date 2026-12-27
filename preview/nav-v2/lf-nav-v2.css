@@ -64,6 +64,8 @@ html.lfv2-on .lf-secnav.is-fixed{top:var(--lfv2-h)!important}
 .lfv2-card b{display:block;font-size:14px;line-height:20px;font-weight:600;letter-spacing:-.2px;color:#202432}
 .lfv2-card small{display:block;font-size:12px;line-height:18px;font-weight:400;letter-spacing:0;color:#3a4454}
 
+/* ---------- até 1365 px: o menu ao centro encostava ao logótipo, o espaço passa a ser repartido */
+@media (min-width:992px) and (max-width:1365px){.lfv2-bar_in{display:flex;justify-content:space-between}}
 /* ---------- 992 a 1199 px: sem desenho no Figma, versão compacta */
 @media (min-width:992px) and (max-width:1199px){
   .lfv2-bar{padding:0 24px}

@@ -16,7 +16,7 @@ Só funciona em `literacia-financeira-staging.webflow.io` e só com o parâmetro
 | `?lfv2=kit` | Só a camada do kit, com a navegação atual |
 | `?lfv2=links` | Testa todos os links dos menus novos e mostra o estado de cada um |
 | `?lfv2=audit` | Mede a página aberta face às regras do kit |
-| `?lfv2=auditall` | Faz a mesma medição a 63 páginas, depois de clicar em Calcular. Demora cerca de 3 minutos |
+| `?lfv2=auditall` | Faz a mesma medição a 63 páginas, depois de clicar em Calcular. Demora cerca de 3 minutos e não conta como visitas no Analytics |
 | `?lfv2=auditall.kit` | A mesma medição com a camada do kit ligada, para comparar antes e depois |
 | `?lfv2=0` | Desliga |
 
