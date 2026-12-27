@@ -94,6 +94,7 @@
       if (l) { if (!l.id) l.id = 'lfa-l' + (++n); el.setAttribute('aria-labelledby', l.id); }
       else if (el.type === 'file') el.setAttribute('aria-label', 'Escolher ficheiro');
       else if (el.placeholder && !/^[\d.,\s€%]+$/.test(el.placeholder)) el.setAttribute('aria-label', el.placeholder);
+      else if (match(el, '.is-disabled') && box(el).textContent.trim() === '%') el.setAttribute('aria-label', 'Taxa usada no cálculo, em percentagem'); /* calculadora do S&P 500 */
       else if (el.type === 'number' || el.inputMode === 'decimal' || field(el)) el.setAttribute('aria-label', 'Valor em euros');
     });
   }

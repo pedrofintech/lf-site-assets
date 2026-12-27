@@ -70,7 +70,8 @@ a.cc-pair > span:not([class]),.el-drop-l,.el-eredes summary{color:var(--lfa-marc
 .lfc-amort-kpi:not(.is-highlighted) .lfc-amort-kpi-delta-txt:not(.is-negative),#chj-jovem span[style*="23, 178, 106"],#chj-jovem span[style*="17b26a" i]{color:var(--lfa-verde)!important}
 
 /* 7. Botões secundários sobre cinzento claro: texto 4 dá 4,33:1, passa a texto 3 */
-.lfc-sp-scale-btn:not(.is-active),.lpc-tab:not(.is-active){color:var(--lfa-3)}
+.lfc-sp-scale-btn:not(.is-active),.lpc-tab:not(.is-active){color:var(--lfa-3)!important}
+.ix-lf-tag{color:var(--lfa-marca7)!important}
 
 /* 8. Peso: o design system só tem Regular, Medium e Semi Bold */
 .main-wrapper .text-size-small b,.cc-notes b,.dp-empty b,.irs-row.is-hl span,.is-escolhida td,.is-hoje td,.is-today td,.lf-eur-prest-atual td,
