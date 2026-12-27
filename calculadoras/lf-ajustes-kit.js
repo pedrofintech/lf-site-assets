@@ -5,7 +5,8 @@
     3. Pílulas em div/span: passam a funcionar com Tab, Enter e Espaço, com aria-pressed.
     4. Resultado antigo: ao mudar um dado, o resultado sai e volta a indicação para clicar em Calcular.
     5. Rádios e caixas dos formulários do kit passam ao tamanho da Literacia (is-sm).
-    6. Formato dos números: "2500 €" e "34.0%" passam a "2.500€" e "34,0%" nas três ferramentas onde falhava. */
+    6. Formato dos números: "2500 €" e "34.0%" passam a "2.500€" e "34,0%" nas três ferramentas onde falhava.
+    7. Salto para os resultados: um utm_source no endereço deixa de fazer a página calcular e descer sozinha. */
 (function () {
   'use strict';
   if (window.__LFA) return;
@@ -16,6 +17,21 @@
   var n = 0;
   function all(s, c) { return Array.prototype.slice.call((c || D).querySelectorAll(s)); }
   function match(el, s) { return el && el.matches && el.matches(s); }
+
+  /* ---- 7. salto para os resultados ----
+     Está em primeiro lugar para apanhar o clique antes dos outros ouvintes.
+     Sete ferramentas calculam sozinhas e descem até aos resultados quando o endereço traz qualquer parâmetro. Serve
+     para abrir as ligações partilhadas, mas um utm_source da newsletter tem o mesmo efeito. O clique automático só
+     passa quando há parâmetros da simulação. */
+  var CAMPANHA = /^(utm_\w+|gclid|gclsrc|gbraid|wbraid|gad_\w+|dclid|srsltid|fbclid|msclkid|ttclid|twclid|igshid|mc_[ce]id|_ga|_gl|lfv2)$/i;
+  if (location.search.length > 1 && location.search.slice(1).split('&').every(function (p) { return !p || CAMPANHA.test(p.split('=')[0]); })) {
+    var tocou = false;
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { W.addEventListener(t, function (e) { if (e.isTrusted) tocou = true; }, true); });
+    W.addEventListener('click', function (e) {
+      if (tocou || e.isTrusted || !e.target.closest || !e.target.closest('#calcular')) return;
+      e.stopImmediatePropagation(); e.preventDefault();
+    }, true);
+  }
 
   /* ---- 1. campos inteiros ---- */
   /* os dois formatos do calculadora-inputs.js, os campos inteiros do kit e os que só pedem o teclado numérico
