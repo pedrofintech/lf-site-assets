@@ -48,25 +48,30 @@
     var v = el.value, agora = function () { var x = (el.id && D.getElementById(el.id)) || el; if (x.value === v) note(x, msg(x)); };
     setTimeout(agora, 0); setTimeout(agora, 500);
   }
+  /* s.r guarda o que foi mesmo escrito, para distinguir 1.500 (milhares) de 345.67 (cêntimos) ao sair do campo */
+  function segue(el, k) {
+    var s = st(el), i = el.selectionStart, f = el.selectionEnd, tudo = i === 0 && f === el.value.length;
+    s.r = tudo ? k : (i === f && f === el.value.length && s.r != null ? s.r + k : null);
+  }
   D.addEventListener('beforeinput', function (e) {
     var el = e.target; if (!field(el)) return;
     var t = e.data, s = st(el);
+    if (s.u && e.inputType === 'insertText' && /^[\d.,]$/.test(t)) { s.t = Date.now(); segue(el, t); } /* teclado do Android: não diz a tecla no keydown */
     if (e.inputType === 'insertText' && t === ',') { e.preventDefault(); if (el.value) { s.c = 2; avisa(el); } return; }
     if (e.inputType === 'insertText' && s.c > 0 && /^\d$/.test(t)) { e.preventDefault(); s.c--; return; }
+    if (e.inputType === 'insertText' && /^\d$/.test(t)) note(el, ''); /* valor novo: a nota do anterior sai */
     if (e.inputType !== 'insertFromPaste' && e.inputType !== 'insertFromDrop') s.c = 0;
   }, true);
   function put(el, v) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); avisa(el); }
-  /* o calculadora-inputs.js bloqueia a vírgula no keypress, antes do beforeinput: apanha-a no keydown.
-     s.r guarda o que foi mesmo escrito, para distinguir 1.500 (milhares) de 345.67 (cêntimos) ao sair do campo. */
+  /* o calculadora-inputs.js bloqueia a vírgula e o ponto no keypress, antes do beforeinput: apanha-os no keydown */
   D.addEventListener('keydown', function (e) {
     var el = e.target; if (!field(el) || e.ctrlKey || e.metaKey || e.altKey) return;
     var k = e.key === 'Decimal' ? ',' : e.key, s = st(el);
     if (k === 'Enter') { settle(el); return; }
+    s.u = k === 'Unidentified' || k === 'Process'; if (s.u) return;
     s.t = Date.now();
-    if (k.length === 1 && /[\d.,]/.test(k)) {
-      var i = el.selectionStart, f = el.selectionEnd, tudo = i === 0 && f === el.value.length;
-      s.r = tudo ? k : (i === f && f === el.value.length && s.r != null ? s.r + k : null);
-    } else if (k !== 'Tab' && k !== 'Shift') s.r = null;
+    if (k.length === 1 && /[\d.,]/.test(k)) segue(el, k);
+    else if (k !== 'Tab' && k !== 'Shift') s.r = null;
     if (k === ',') { if (el.value) { s.c = 2; avisa(el); } }
     else if (!/^\d$/.test(k)) { s.c = 0; if (k === 'Backspace' || k === 'Delete') note(el, ''); }
   }, true);
