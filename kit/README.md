@@ -29,12 +29,12 @@ Para campos inteiros positivos na versão local, usa `data-lfk-integer` com `LFK
 
 ## Como usar
 
-Exemplo histórico do código personalizado. Este commit é anterior às correções locais. Antes de integrar, confirma o commit publicado que contém as funções usadas e substitui o identificador nos dois URLs. Não adiciones o kit duas vezes à mesma página.
+Código personalizado com o commit fixo desta versão. Usa o mesmo identificador nos dois URLs. Não adiciones o kit duas vezes à mesma página.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pedrofintech/lf-site-assets@dfdac1557c15ffd067c35f1e20ddfe4c93731826/kit/lf-kit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pedrofintech/lf-site-assets@f75b88c20a22afe0a7a874b8487a02e584c25f61/kit/lf-kit.css">
 <!-- listas (dropdown igual ao das calculadoras), gráficos, separadores e tabelas; carrega o Chart.js 4.5.1 só se houver gráficos -->
-<script src="https://cdn.jsdelivr.net/gh/pedrofintech/lf-site-assets@dfdac1557c15ffd067c35f1e20ddfe4c93731826/kit/lf-kit.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/pedrofintech/lf-site-assets@f75b88c20a22afe0a7a874b8487a02e584c25f61/kit/lf-kit.js"></script>
 ```
 
 E a ferramenta toda dentro de `<div class="lfk">`. Fora desse div o kit não mexe em nada.
@@ -100,7 +100,7 @@ Gráfico com tabela (igual ao graph_wrapper das calculadoras):
 
 `LFK.line` (linha, como o S&P 500 histórico) e `LFK.donut` (donut com valor ao centro, como os depósitos a prazo) recebem o mesmo tipo de dados. `LFK.fmt(10182.5)` escreve o valor no formato do site e da língua da página: `10.182,50€` na Literacia, `€10,182.50` na EUPF em inglês, `10 182,50 zł` na EUPF em polaco, `AED 10,182.50` na BrokerMatch, `R$ 10.182,50` na Educação Financeira (tabela completa no `CLAUDE.md`). `LFK.num('10.000')` lê um campo no mesmo formato. Sem moeda: `LFK.fmt(2.5, {currency: false})`.
 
-Na versão local, `LFK.calc(botao, {results, empty, run})` calcula apenas por clique. Editar o formulário depois de calcular mantém os resultados visíveis com o aviso «Resultado anterior» e o botão passa a «Calcular novamente». Repor os valores ou calcular outra vez tira o aviso. Se `run` devolver `false`, o aviso mantém-se. A opção `inputs` aceita um seletor dos campos relevantes. `textStale` e `textAgain` mudam os textos, que por omissão seguem a língua do site. Limpar o formulário esconde os resultados e chama `onInvalidate`. Consulta o [exemplo de validação](CLAUDE.md#3-estrutura-de-uma-calculadora). Estas alterações locais requerem uma versão de `lf-kit.js` que as inclua. O endereço CDN acima continua fixado na versão anterior.
+Na versão local, `LFK.calc(botao, {results, empty, run})` calcula apenas por clique. Editar o formulário depois de calcular mantém os resultados visíveis com o aviso «Resultado anterior» e o botão passa a «Calcular novamente». Repor os valores ou calcular outra vez tira o aviso. Se `run` devolver `false`, o aviso mantém-se. A opção `inputs` aceita um seletor dos campos relevantes. `textStale` e `textAgain` mudam os textos, que por omissão seguem a língua do site. Limpar o formulário esconde os resultados e chama `onInvalidate`. Consulta o [exemplo de validação](CLAUDE.md#3-estrutura-de-uma-calculadora).
 
 Listas: escrever um `<select class="lfk-input">` normal. O `lf-kit.js` troca-o pelo dropdown das calculadoras (lista própria, opção escolhida a azul, teclado com setas, Enter e Esc) e o `<select>` continua a existir escondido, com o valor e o evento `change`, por isso o resto do código lê-o como sempre. Para um `<select>` que já exista depois de a página carregar: `LFK.selects(elemento)`. Para manter o nativo: `class="lfk-input lfk-native"`.
 
