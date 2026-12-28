@@ -17,6 +17,16 @@ function lfFireAfterPaint(fn) {
   });
 }
 
+// Dados em falta: esconde os resultados anteriores e volta a mostrar o cartao de
+// espera. O setTimeout corre depois do calcular-scroll-results.js, que o esconde.
+function lfFireSemResultados(mensagem) {
+  $(".all-results_wrapper").css("display", "none");
+  setTimeout(function () {
+    $(".placeholder-results_wrapper").css("display", "");
+  }, 0);
+  alert(mensagem);
+}
+
 $(document).ready(function () {
   $("#calcular").on("click", function (e) {
     e.preventDefault();
@@ -48,6 +58,17 @@ $(document).ready(function () {
 
     // Calcular valor FIRE
     const valorMensalDesejado = parseFormattedNumber($("#Taxa-2").val());
+
+    let emFalta = "";
+    if (!(idadeAtual >= 0)) emFalta = "a tua idade";
+    else if (!(taxaRentabilidadeAnual > 0)) emFalta = "a rentabilidade anual esperada (acima de 0%)";
+    else if (!(taxaImposto >= 0 && taxaImposto < 1)) emFalta = "a taxa de imposto (de 0% a 99%)";
+    else if (!(valorMensalDesejado > 0)) emFalta = "o valor mensal que queres receber";
+    if (emFalta) {
+      lfFireSemResultados("Indica " + emFalta + " para calcular.");
+      return;
+    }
+
     const valorFire =
       (valorMensalDesejado * 12) / (taxaRentabilidadeAnual * (1 - taxaImposto));
 
@@ -66,7 +87,7 @@ $(document).ready(function () {
     while (montanteTotal < valorFire) {
       anosSimulados++;
       if (anosSimulados > 100) {
-        alert("Com estes valores não chegas ao objetivo em 100 anos. Aumenta o reforço mensal ou a rentabilidade esperada.");
+        lfFireSemResultados("Com estes valores não chegas ao objetivo em 100 anos. Aumenta o reforço mensal ou a rentabilidade esperada.");
         return;
       }
       // Calcular juros do capital inicial

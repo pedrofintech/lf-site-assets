@@ -1161,7 +1161,14 @@ $(document).ready(function () {
     function calculate_D41_SalarioBruto(D34, D36, D37, D38, D39) {
       return Math.round((D34 + D36 + D37 + D38 + D39) * 100) / 100;
     }
-    function calculate_D43(D15, D34, D45) {
+    // Cada retencao na fonte arredonda para o euro inferior (art. 99.º-E, n.º 1,
+    // do CIRS): 168,17€ dao 168€ e 35,70€ dao 35€.
+    function arredondaRetencao(valor) {
+      return Math.max(Math.floor(valor + 0.000001), 0);
+    }
+    // Retencao do mes antes de arredondar. O arredondamento faz-se no fim, para
+    // o IRS Jovem partir da taxa efetiva exata.
+    function calculate_D43(D15, D34) {
       let selectedR = get_selectedRow(D34);
       let baseCalculation =
         D34 * selectedR.rate - selectedR.deduction - D15 * selectedR.adDep;
@@ -1189,13 +1196,7 @@ $(document).ready(function () {
       console.log("Deduction - " + selectedR.deduction);
       console.log("AdDep - " + selectedR.adDep);
       */
-      const yo = D45 - Math.floor(D45);
-      //console.log("AQUIIIIIIIIIIIIIIIIII - " + real_deduction);
-      //console.log("Yo" + yo);
-      return Math.max(
-        Math.max(Math.round(real_deduction), 0) - (D45 - Math.floor(D45)),
-        0
-      );
+      return Math.max(real_deduction, 0);
     }
     /*
     function calculate_D44(D15, D37) {
@@ -1236,7 +1237,7 @@ $(document).ready(function () {
         D34 * selectedR.rate - parcela - D15 * selectedR.adDep,
         0
       );
-      return Math.round(D37 * (retencaoMes / D34) * 0.5 * 100) / 100;
+      return D37 * (retencaoMes / D34) * 0.5;
     }
     function calculate_D45(D22, D15, D36, selectedR) {
       let baseCalculation =
@@ -1249,16 +1250,11 @@ $(document).ready(function () {
           (parseFloat(String(selectedR.deduction).slice(12, 20)) - D22) -
         D15 * selectedR.adDep;
       const real_deduction =
-        typeof selectedRow.deduction === "string"
+        typeof selectedR.deduction === "string"
           ? alternativeCalculation
           : baseCalculation; // "Parcela a Abater"
       if (!(D22 > 0)) return 0;
-      let reall = (Math.max(real_deduction, 0) / D22) * D36;
-      /*
-      console.log("YOOOOOOOOOOOOOOOOOO " + real_deduction);
-      console.log("YOOOOOOOOOOOOOOOOOO " + reall);
-      */
-      return Math.round((Math.max(real_deduction, 0) / D22) * D36 * 100) / 100;
+      return (Math.max(real_deduction, 0) / D22) * D36;
     }
     function calculate_D47_contribuicaoSS(D25, D34, D36, D37) {
       return Math.round(0.11 * (D34 + D36 + D37 - D25) * 100) / 100;
@@ -1293,16 +1289,11 @@ $(document).ready(function () {
     }
     function calculate_T2D43(T2D26, T2D30, T2D31, T2D34, T1D43) {
       if (T2D26 == "Não aplicável" || !(T2D34 > 0)) {
-        resultado = T1D43;
-      } else {
-        if (T2D30 * T2D34 > T2D31) {
-          resultado = Math.floor(((T2D34 - T2D31) * T1D43) / T2D34);
-        } else {
-          resultado = Math.floor(((1 - T2D30) * T2D34 * T1D43) / T2D34);
-        }
+        return arredondaRetencao(T1D43);
       }
-
-      return Math.round(Math.max(resultado, 0) * 100) / 100;
+      return arredondaRetencao(
+        (T2D34 - Math.min(T2D30 * T2D34, T2D31)) * (T1D43 / T2D34)
+      );
     }
     // IRS Jovem na retribuicao extra: a taxa aplica-se so a parte nao isenta
     // (art. 99.º-F, n.º 4, do CIRS). A isencao e uma percentagem do rendimento,
@@ -1321,71 +1312,17 @@ $(document).ready(function () {
         result = 0;
       }
 
-      return Math.round(result * 100) / 100;
+      return arredondaRetencao(result);
     }
-    function calculate_T2D45(
-      T2D26,
-      T1D15,
-      T1D34,
-      T1D43,
-      T1D45,
-      T2D34,
-      T2D36,
-      T2D43
-    ) {
-      let selectedR = get_selectedRow(T1D34);
-      let result = 0;
-      if (T2D26 === "Não aplicável") {
-        result = T1D45;
-      } else {
-        if (T1D43 == 0 || T2D34 == 0) {
-          result = 0;
-        } else {
-          // Extracting values from deduction assuming it's structured properly
-          let deductionStr = String(selectedR.deduction);
-          let index_value1 = parseFloat(deductionStr.slice(0, 5)); // First part
-          let index_value2 = parseFloat(deductionStr.slice(7, 11)); // Second part
-          let index_value3 = parseFloat(deductionStr.slice(12, 20)); // Third part
-          //"16.50%*1.35(1477.67 - R)",
-          let baseCalculation =
-            T1D34 * selectedR.rate -
-            selectedR.deduction -
-            T1D15 * selectedR.adDep;
-
-          let alternativeCalculation =
-            T1D34 * selectedR.rate -
-            0.01 * index_value1 * index_value2 * (index_value3 - T1D34) -
-            T1D15 * selectedR.adDep;
-
-          const real_deduction =
-            typeof selectedR.deduction === "string"
-              ? alternativeCalculation
-              : baseCalculation; // "Parcela a Abater"
-          //T1D15
-          /*
-          console.log(
-            "1,2,3 " + index_value1 + "," + index_value2 + "," + index_value3
-          );
-          */
-          console.log("Alte Calculation: " + alternativeCalculation);
-          console.log("Base Calculation: " + baseCalculation);
-          result = Math.floor(
-            (real_deduction / T2D34) * T2D36 * (T2D43 / T1D43)
-          );
-        }
+    // Duodecimos com IRS Jovem: a retencao do subsidio (T1D45), so na parte nao
+    // isenta, com o mesmo criterio do calculate_T2D43.
+    function calculate_T2D45(T2D26, T1D45, T2D30, T2D31, D22) {
+      if (T2D26 === "Não aplicável" || !(D22 > 0)) {
+        return arredondaRetencao(T1D45);
       }
-      /*
-      console.log("GWEUYRGNWEIURWERG - " + result);
-      console.log("SDUFHDG + T2D26 | " + T2D26);
-      console.log("SDUFHDG + T1D15 | " + T1D15);
-      console.log("SDUFHDG + T1D34 | " + T1D34);
-      console.log("SDUFHDG + T1D43 | " + T1D43);
-      console.log("SDUFHDG + T1D45 | " + T1D45);
-      console.log("SDUFHDG + T2D34 | " + T2D34);
-      console.log("SDUFHDG + T2D36 | " + T2D36);
-      console.log("SDUFHDG + T2D43 | " + T2D43);
-      */
-      return result;
+      return arredondaRetencao(
+        T1D45 * (1 - Math.min(T2D30, T2D31 / D22))
+      );
     }
     function calculate_T2D50(D41, T2D43, T2D44, T2D45, D47, D48) {
       /*
@@ -1469,8 +1406,7 @@ $(document).ready(function () {
     );
     let D43_retIRSrendimentos = calculate_D43(
       D15_dependentes,
-      D34_real_rendimentoTributavel,
-      T1D45_retIRSduodecimos
+      D34_real_rendimentoTributavel
     );
     let D44_retIRSextra = calculate_D44(
       D15_dependentes,
@@ -1510,13 +1446,10 @@ $(document).ready(function () {
     );
     let T2D45_retIRSduodecimos = calculate_T2D45(
       T2D26_irsJovem,
-      D15_dependentes,
-      D34_real_rendimentoTributavel,
-      D43_retIRSrendimentos,
       T1D45_retIRSduodecimos,
-      D34_real_rendimentoTributavel,
-      D36_duodecimos,
-      T2D43_retIRSrendimentos
+      T2D30_taxaIsencaoIRS,
+      T2D31_limiteRendIsento,
+      D22_salarioBruto
     );
     let T2D50_salario_liquido = calculate_T2D50(
       D41_real_salarioBruto,
