@@ -100,7 +100,8 @@
      como no calculadora-inputs.js das calculadoras live (1600 -> 1.600 na Literacia, 1,600 na EUPF EN).
      - casas decimais: data-decimals="2"; sem o atributo, 2 com inputmode="decimal" e 0 nos outros
      - maximo: data-max (ou max-value / max, como nas calculadoras live)
-     - nos sites com virgula decimal, "." e "," escritos pelo utilizador viram a virgula, como no site
+     - nos sites com virgula decimal, "." e "," escritos pelo utilizador viram a virgula, como no site;
+       um "." seguido de tres digitos conta como ponto dos milhares (1.500 fica 1.500 e nao 1,50)
      Corre sozinho em todos os .lfk-num, tambem nos que forem acrescentados depois. */
   function inputDecimals(el) {
     var d = el.getAttribute("data-decimals");
@@ -142,9 +143,15 @@
     var L = LOCALES[locale(el)], dec = inputDecimals(el), mark = -1;
     var decChars = L.d === "," ? ",." : ".";
     if (dec > 0) {
-      if (typed && typed.length === 1 && decChars.indexOf(typed) >= 0 && pos > 0 && v.charAt(pos - 1) === typed) mark = pos - 1;
+      if (typed && typed.length === 1 && decChars.indexOf(typed) >= 0 && pos > 0 && v.charAt(pos - 1) === typed) {
+        mark = pos - 1;
+        /* "." escrito num site de virgula decimal: pode ser o ponto dos milhares (1.500) */
+        el.__lfkDot = typed === "." && L.d === "," && dec === 2;
+      }
       else mark = v.indexOf(L.d);
     }
+    if (mark < 0) el.__lfkDot = false;
+    var decMax = dec + (el.__lfkDot ? 1 : 0);
     /* posicao do cursor contada em digitos (mais 1 se o separador decimal estiver antes dele) */
     var key = 0;
     for (var k = 0; k < pos && k < v.length; k++) if (/\d/.test(v.charAt(k)) || k === mark) key++;
@@ -153,8 +160,10 @@
       var ch = v.charAt(k);
       if (k === mark) { if (decPart == null) decPart = ""; continue; }
       if (!/\d/.test(ch)) continue;
-      if (decPart == null) intPart += ch; else if (decPart.length < dec) decPart += ch;
+      if (decPart == null) intPart += ch; else if (decPart.length < decMax) decPart += ch;
     }
+    /* tres digitos depois de um "." escrito: era o ponto dos milhares, 1.500 fica mil e quinhentos */
+    if (el.__lfkDot && decPart != null && decPart.length === dec + 1) { intPart += decPart; decPart = null; el.__lfkDot = false; }
     intPart = intPart.replace(/^0+(?=\d)/, "");
     var max = inputMax(el);
     if (max != null && intPart !== "" && parseFloat(intPart + (decPart ? "." + decPart : "")) > max) {
