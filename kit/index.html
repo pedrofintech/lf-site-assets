@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Kit</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="docs/themes.css">
+  <link rel="stylesheet" href="docs/kit.css">
+  <script defer src="docs/colors.js"></script>
+  <script defer src="docs/examples.js"></script>
+  <script defer src="docs/semantics.js"></script>
+  <script defer src="docs/typography.js"></script>
+  <script defer src="docs/spacing.js"></script>
+  <script defer src="docs/kit.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  <header>
+    <div class="top">
+      <button id="openMenu" aria-label="Abrir menu" aria-controls="drawer" aria-expanded="false" data-icon="menu"></button>
+      <a class="logo" href="#introducao">UI Kit</a>
+      <button id="openSearch" aria-label="Pesquisar no kit" aria-haspopup="dialog">
+        <span data-icon="search"></span><span class="search-text">Pesquisar no kit…</span><kbd>⌘ K</kbd>
+      </button>
+    </div>
+    <div id="siteTabs" role="tablist" aria-label="Site"></div>
+  </header>
+  <div class="layout" id="sitePanel" role="tabpanel">
+    <aside id="rail"><nav id="navigation" aria-label="Índice do kit"></nav></aside>
+    <main id="conteudo" tabindex="-1">
+      <div class="crumb"><span id="group"></span><span data-icon="right"></span><span id="topic"></span></div>
+      <h1 tabindex="-1"></h1>
+      <p class="lead"></p>
+      <article id="foundation"></article>
+      <section id="examples" hidden aria-label="Exemplos do kit">
+        <p id="loading" role="status">A carregar exemplos…</p>
+        <iframe title="Exemplos do kit" id="preview"></iframe>
+      </section>
+      <nav id="pager" aria-label="Tópicos adjacentes"></nav>
+    </main>
+  </div>
+  <dialog id="drawer" aria-label="Menu do kit"><div class="dialog-head">Índice do kit<button data-icon="close" aria-label="Fechar menu"></button></div></dialog>
+  <dialog id="searchBox" aria-label="Pesquisar no kit">
+    <div class="dialog-head"><span data-icon="search"></span><input type="text" role="searchbox" aria-label="Pesquisar no kit" placeholder="Pesquisar no kit…" id="query" autocomplete="off"><button id="clear" hidden>Limpar</button><button data-icon="close" aria-label="Fechar pesquisa"></button></div>
+    <div id="matches"></div><span class="sr" role="status" id="count"></span>
+  </dialog>
+  <div role="status" id="notice"></div>
+</body>
+</html>

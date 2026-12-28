@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<title>Testes de regressão do UI Kit</title>
+<style>
+  body{font:16px/1.5 system-ui;color:#202432;margin:24px}
+  iframe{width:1280px;height:720px;border:1px solid #ced5df;max-width:100%}
+  li[data-error]{color:#b42318}
+</style>
+<h1>Testes de regressão da Literacia Financeira</h1>
+<p id="status" role="status">A carregar o kit local…</p>
+<ol id="results"></ol>
+<iframe id="kit" title="Kit em teste"></iframe>
+<!-- A simulação de cópia fica isolada nesta página de teste. -->
+<div class="lfk" hidden>
+  <form id="example"><input name="prazo" value="60"></form>
+  <div id="sharing" class="lfk-menu" data-form="#example"></div>
+</div>
+<script src="../lf-kit.js"></script>
+<script src="interacoes.js"></script>
+</html>
