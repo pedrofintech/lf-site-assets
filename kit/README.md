@@ -1,16 +1,35 @@
 # LF kit
 
-Estilos prontos para ferramentas embebidas no Webflow: calculadoras, comparadores, simuladores. Uma ferramenta feita com o kit fica igual às calculadoras live, sem CSS próprio para botões, campos, cartões, tabelas ou gráficos. Cada medida vem das classes do Webflow (form_input, form_label, button, table-results_wrapper, graph_wrapper, resultados_component, help-text_wrapper, badge) e das tabelas das calculadoras, e usa as cores de cada site. A tipografia (tamanhos, alturas de linha, tracking) é fixa e igual nos cinco, com os valores da Literacia, mesmo que as variáveis do Webflow difiram entre sites.
+Estilos para calculadoras, comparadores e simuladores no Webflow. As ferramentas partilham uma base tipográfica e usam as variáveis de cor de cada site.
+
+Em literaciafinanceira.pt, o script acrescenta `lfk-literacia` ao contentor `lfk`. Para testar a mesma variante noutro domínio ou antes de carregar o script, usa `<div class="lfk lfk-literacia">`. Esta variante aplica os estilos de texto e contraste da Literacia Financeira à calculadora, ao questionário, aos avisos, aos filtros, aos gráficos e ao glossário. Preserva a classe base `lfk` nas cinco marcas.
 
 Funciona nos cinco sites (Literacia, EUPF, BrokerMatch, Rahatarkus, Educação Financeira). As cores vêm das variáveis do Webflow de cada site, por isso o botão principal sai laranja na Literacia, verde na Educação Financeira e azul no Rahatarkus, com o mesmo código.
 
-**Para o Claude:** as instruções completas estão em [`CLAUDE.md`](CLAUDE.md). Num pedido novo basta escrever: "Lê o kit/CLAUDE.md do repo pedrofintech/lf-site-assets e usa o kit."
+## Instruções automáticas para IA
 
-Para ver todas as peças: https://htmlpreview.github.io/?https://github.com/pedrofintech/lf-site-assets/blob/main/kit/demo.html. Localmente: `python3 kit/serve.py` e abrir http://localhost:4321/demo.html (não abre bem com duplo clique). A demo carrega o CSS real do Webflow do site escolhido no seletor, por isso as letras, cores e tamanhos são os do site.
+A fonte das regras de implementação no Webflow é [CLAUDE.md](CLAUDE.md). A [configuração da equipa](IA-Webflow.md) explica a instalação única, os ficheiros que cada ferramenta utiliza, a verificação numa conversa nova e a alternativa para conectores que apenas pesquisam ficheiros.
+
+Para uma correção, começa por [Corrigir uma página existente](CLAUDE.md#corrigir-uma-página-existente). A ficha Calculadora inclui estas regras no botão «Copiar regras para IA». Os exemplos de construção de raiz não implicam uma migração.
+
+O [mapa de tipografia LF](docs/estilos-lf.json) liga cada função aos estilos Figma aprovados para computador e telemóvel. Consulta [Preservar os estilos de texto](CLAUDE.md#preservar-os-estilos-de-texto) ao editar páginas existentes. A ficha Calculadora e o separador Aplicação em Tipografia incluem estas verificações nas regras copiadas para a IA.
+
+Para consultar o catálogo, abre [UI Kit.html](UI%20Kit.html). A [demonstração de componentes](demo.html) inclui estilos externos dos sites.
+
+## Verificação local das interações
+
+A ficha [Calculadora](UI%20Kit.html#calculadora) inclui as [dez regras de interação](CLAUDE.md#regras-de-interação-na-literacia-financeira) no botão «Copiar regras para IA». As instruções de um repositório remoto ou os ficheiros da CDN podem corresponder a outra versão. Verifica a versão utilizada antes de aplicar o guia em Webflow.
+
+1. Na pasta do kit, executa `python3 docs/prepare.py` para regenerar o HTML autónomo e os exemplos após uma mudança nas fontes.
+2. Serve esta pasta por HTTP local. Se precisares de um servidor, usa `python3 -m http.server 4873 --bind 127.0.0.1`.
+3. Abre os [testes de regressão](http://127.0.0.1:4873/tests/interacoes.html) e confirma a passagem dos doze grupos. Recarrega a página para repetir. Os testes usam valores fictícios e simulam a autorização e a recusa da cópia num formulário isolado.
+4. Confirma também o teclado e o rato no [kit autónomo](http://127.0.0.1:4873/UI%20Kit.html#calculadora). Cola `10,50` e `-6` nos campos inteiros, corrige os erros, experimenta o avanço rápido e testa Escape nas ajudas. Em Botões, alterna entre o clique e a tecla Espaço para verificar o nome do estado.
+
+Para campos inteiros positivos na versão local, usa `data-lfk-integer` com `LFK.positiveInteger(campo)`. A função devolve um inteiro válido ou `null`. Mantém `LFK.num` nos campos que aceitam decimais. Os gráficos da demonstração não correspondem ao formulário de crédito. Por isso, usam `data-share-unavailable`. Numa ferramenta com recuperação verificada, usa `data-form` com o formulário correspondente.
 
 ## Como usar
 
-No custom code da página (ou num embed), com o commit fixo:
+Exemplo histórico do código personalizado. Este commit é anterior às correções locais. Antes de integrar, confirma o commit publicado que contém as funções usadas e substitui o identificador nos dois URLs. Não adiciones o kit duas vezes à mesma página.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pedrofintech/lf-site-assets@dfdac1557c15ffd067c35f1e20ddfe4c93731826/kit/lf-kit.css">
@@ -19,12 +38,6 @@ No custom code da página (ou num embed), com o commit fixo:
 ```
 
 E a ferramenta toda dentro de `<div class="lfk">`. Fora desse div o kit não mexe em nada.
-
-## Regras para o Claude
-
-Resumo (as regras completas estão no `CLAUDE.md`):
-
-> Usa o LF kit (`kit/lf-kit.css` do repo pedrofintech/lf-site-assets; exemplos em `kit/demo.html`). Tudo dentro de `<div class="lfk">`. Usa só as classes `lfk-*` do kit para texto, botões, campos, cartões, tabelas, etiquetas e avisos. Não escrevas CSS para cores, letras, bordas ou cantos: se faltar uma peça, junta só o mínimo num `<style>` com prefixo próprio e usa as variáveis do kit (`var(--lfk-brand)`, `var(--lfk-text)`, `var(--lfk-border-2)`, etc.), nunca cores em hexadecimal. Números com `class="lfk-num"` ou `is-num` nas tabelas, sempre escritos com `LFK.fmt` (formato do país de cada site) e lidos com `LFK.num`. Resultados só ao clicar em Calcular, com `LFK.calc`. Listas são `<select class="lfk-input">` (o `lf-kit.js` transforma-as no dropdown das calculadoras e mantém o `<select>` sincronizado). Gráficos só com `lf-kit.js` (`LFK.bar`, `LFK.line`, `LFK.donut`), dentro de um `lfk-card` com separadores Gráfico/Tabela. Botões são `<button>`, campos têm `<label for>`. Testa a 375 px de largura e num ecrã com 650 px de altura.
 
 ## Peças
 
@@ -61,7 +74,7 @@ Exemplo de campo com unidade e ajuda:
 </div>
 ```
 
-Nos campos com `lfk-num` os milhares aparecem enquanto se escreve, no formato do site (1600 fica `1.600` na Literacia, `1,600` na EUPF em inglês, `1 600` no Rahatarkus), como nas calculadoras live. Por omissão o campo não aceita decimais; com `inputmode="decimal"` aceita 2, ou o número que puseres em `data-decimals="1"`. Nos sites com vírgula decimal, tanto `.` como `,` escritos pelo utilizador viram vírgula. `data-max="500000"` (ou `max-value`, como no site) limita o valor. O valor lê-se sempre com `LFK.num(campo.value)`.
+Nos campos com `lfk-num` os milhares aparecem enquanto se escreve, no formato do site (1600 fica `1.600` na Literacia, `1,600` na EUPF em inglês, `1 600` no Rahatarkus), como nas calculadoras live. Por omissão o campo não aceita decimais; com `inputmode="decimal"` aceita 2, ou o número que puseres em `data-decimals="1"`. Nos sites com vírgula decimal, tanto `.` como `,` escritos pelo utilizador viram vírgula. `data-max="500000"` (ou `max-value`, como no site) limita o valor. Valida o texto antes da leitura. Usa `LFK.num(campo.value)` nos campos decimais e `LFK.positiveInteger(campo)` com `data-lfk-integer` nos inteiros positivos da versão atual.
 
 Gráfico com tabela (igual ao graph_wrapper das calculadoras):
 
@@ -87,11 +100,11 @@ Gráfico com tabela (igual ao graph_wrapper das calculadoras):
 
 `LFK.line` (linha, como o S&P 500 histórico) e `LFK.donut` (donut com valor ao centro, como os depósitos a prazo) recebem o mesmo tipo de dados. `LFK.fmt(10182.5)` escreve o valor no formato do site e da língua da página: `10.182,50€` na Literacia, `€10,182.50` na EUPF em inglês, `10 182,50 zł` na EUPF em polaco, `AED 10,182.50` na BrokerMatch, `R$ 10.182,50` na Educação Financeira (tabela completa no `CLAUDE.md`). `LFK.num('10.000')` lê um campo no mesmo formato. Sem moeda: `LFK.fmt(2.5, {currency: false})`.
 
-Calcular: `LFK.calc(botao, {results, empty, run})` faz o mesmo que as calculadoras do site. Só calcula no clique, esconde o placeholder `lfk-empty`, mostra os resultados e faz scroll suave até eles. Mudar um campo nunca recalcula.
+Na versão local, `LFK.calc(botao, {results, empty, run})` calcula apenas por clique. Editar o formulário depois de calcular mantém os resultados visíveis com o aviso «Resultado anterior» e o botão passa a «Calcular novamente». Repor os valores ou calcular outra vez tira o aviso. Se `run` devolver `false`, o aviso mantém-se. A opção `inputs` aceita um seletor dos campos relevantes. `textStale` e `textAgain` mudam os textos, que por omissão seguem a língua do site. Limpar o formulário esconde os resultados e chama `onInvalidate`. Consulta o [exemplo de validação](CLAUDE.md#3-estrutura-de-uma-calculadora). Estas alterações locais requerem uma versão de `lf-kit.js` que as inclua. O endereço CDN acima continua fixado na versão anterior.
 
 Listas: escrever um `<select class="lfk-input">` normal. O `lf-kit.js` troca-o pelo dropdown das calculadoras (lista própria, opção escolhida a azul, teclado com setas, Enter e Esc) e o `<select>` continua a existir escondido, com o valor e o evento `change`, por isso o resto do código lê-o como sempre. Para um `<select>` que já exista depois de a página carregar: `LFK.selects(elemento)`. Para manter o nativo: `class="lfk-input lfk-native"`.
 
-Partilhar resultados copia um link com os valores do formulário (`data-form`). Para o abrir já calculado: `if (LFK.restore('#formulario')) calcular();`. Textos do menu noutra língua: `data-text-chart`, `data-text-table`, `data-text-share`, `data-text-copied`, `data-text-menu`.
+Ativa «Partilhar resultados» com `data-form` apenas se o endereço recuperar os mesmos resultados. O exemplo de gráfico pressupõe esse destino. Para o abrir já calculado: `if (LFK.restore('#formulario')) calcular();`. Textos do menu noutra língua: `data-text-chart`, `data-text-table`, `data-text-share`, `data-text-copied`, `data-text-menu`.
 
 O que precisa de JavaScript (o kit só tem o aspeto):
 - `lfk-tab` e `lfk-chip`: trocar `is-active` / `is-on` no clique.

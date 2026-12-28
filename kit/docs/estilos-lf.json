@@ -1,0 +1,782 @@
+{
+  "sistema": "XyKuaQkA8DTmGjjg8FweQr",
+  "interfaces": "RJ8apuAnvPI1ewEDSkIXr0",
+  "unidades": "px a 100%. Pesos Regular 400, Medium 500, Semi Bold 600. Só estilos aprovados para LF. Respeitar o tamanho de raiz e o zoom.",
+  "origem": {
+    "3962:5435": "S&P 500, 1440",
+    "3962:5798": "S&P 500, 375",
+    "570:11063": "Juros Compostos, 1440",
+    "480:1291": "Juros Compostos, 375"
+  },
+  "uso": "Localizar por função e variante. Resolver estilo pelo par (estilo, px) em (name, size). Para outras calculadoras usar apenas em componentes equivalentes. Manter breakpoints existentes. Não inferir outro estado ou variante sem evidência.",
+  "funcoes": [
+    {
+      "funcao": "Título da página",
+      "desktop": {
+        "estilo": "Headings/Display xl",
+        "px": 40,
+        "no": "3962:5441",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Headings/Display lg",
+        "px": 32,
+        "no": "3962:5803",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Introdução",
+      "desktop": {
+        "estilo": "Body/Text lg/Regular",
+        "px": 18,
+        "no": "3962:5442",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text md/Regular",
+        "px": 16,
+        "no": "3962:5804",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Título do formulário",
+      "desktop": {
+        "estilo": "Body/Text xl/medium",
+        "px": 20,
+        "no": "3977:3887",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text lg/Medium",
+        "px": 18,
+        "no": "3962:5807",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Rótulo de campo",
+      "desktop": {
+        "estilo": "Body/Text sm/Medium",
+        "px": 14,
+        "no": "I3977:3890;201:348",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text sm/Medium",
+        "px": 14,
+        "no": "I3962:5810;201:348",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Valor de input",
+      "desktop": {
+        "estilo": "Body/Text md/Regular",
+        "px": 16,
+        "no": "I3977:3890;199:2488",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text md/Regular",
+        "px": 16,
+        "no": "I3962:5810;199:2488",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Unidade",
+      "desktop": {
+        "estilo": "Body/Text md/Regular",
+        "px": 16,
+        "no": "I3977:3890;202:464",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text md/Regular",
+        "px": 16,
+        "no": "I3962:5810;202:464",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Valor selecionado no dropdown",
+      "desktop": {
+        "estilo": "Body/Text md/Regular",
+        "px": 16,
+        "no": "I570:11079;199:4732",
+        "frame": "570:11063"
+      },
+      "mobile": {
+        "estilo": "Body/Text md/Regular",
+        "px": 16,
+        "no": "I523:1155;199:4732",
+        "frame": "480:1291"
+      }
+    },
+    {
+      "funcao": "Botão principal",
+      "desktop": {
+        "estilo": "Body/Text md/Medium",
+        "px": 16,
+        "no": "I3977:3904;183:917",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text md/Medium",
+        "px": 16,
+        "no": "I3962:5824;183:917",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Título do anúncio",
+      "desktop": {
+        "estilo": "Body/Text lg/SemiBold",
+        "px": 18,
+        "no": "I3977:3905;756:702",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text md/SemiBold",
+        "px": 16,
+        "no": "I3981:5568;748:2114",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Condições do anúncio",
+      "desktop": {
+        "estilo": "Body/Text xxs/Regular",
+        "px": 11,
+        "no": "I3977:3905;756:703",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text xs/Regular",
+        "px": 12,
+        "no": "I3981:5568;748:2115",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Título dos resultados",
+      "desktop": {
+        "estilo": "Body/Text xl/medium",
+        "px": 20,
+        "no": "3976:3683",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text lg/Medium",
+        "px": 18,
+        "no": "3962:5826",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Rótulo do resultado principal",
+      "desktop": {
+        "estilo": "Body/Text md/SemiBold",
+        "px": 16,
+        "no": "3976:3687",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text md/SemiBold",
+        "px": 16,
+        "no": "3962:5830",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Valor do resultado principal",
+      "desktop": {
+        "estilo": "Body/Text md/SemiBold",
+        "px": 16,
+        "no": "3976:3688",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text md/SemiBold",
+        "px": 16,
+        "no": "3962:5831",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Rótulo de resultado secundário",
+      "desktop": {
+        "estilo": "Body/Text md/Regular",
+        "px": 16,
+        "no": "3976:3690",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text md/Regular",
+        "px": 16,
+        "no": "3962:5834",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Valor de resultado secundário",
+      "desktop": {
+        "estilo": "Body/Text md/Regular",
+        "px": 16,
+        "no": "3976:3691",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text md/Regular",
+        "px": 16,
+        "no": "3962:5836",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Resumo dos resultados",
+      "desktop": {
+        "estilo": "Body/Text sm/Regular",
+        "px": 14,
+        "no": "3976:3695",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text sm/Regular",
+        "px": 14,
+        "no": "3962:5840",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Destaque no resumo",
+      "desktop": {
+        "estilo": "Body/Text sm/SemiBold",
+        "px": 14,
+        "no": "3976:3695",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text sm/SemiBold",
+        "px": 14,
+        "no": "3962:5840",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Nota sob os resultados",
+      "desktop": {
+        "estilo": "Body/Text xs/Regular",
+        "px": 12,
+        "no": "3976:3870",
+        "frame": "3962:5435"
+      },
+      "mobile": {
+        "estilo": "Body/Text xs/Regular",
+        "px": 12,
+        "no": "3962:6001",
+        "frame": "3962:5798"
+      }
+    },
+    {
+      "funcao": "Cabeçalho da tabela anual",
+      "desktop": {
+        "estilo": "Body/Text sm/Medium",
+        "px": 14,
+        "no": "I570:11099;575:705;221:558",
+        "frame": "570:11063"
+      },
+      "mobile": {
+        "estilo": "Body/Text sm/Medium",
+        "px": 14,
+        "no": "I523:1175;575:800;221:558",
+        "frame": "480:1291"
+      }
+    },
+    {
+      "funcao": "Célula comum da tabela anual (inclui o ano)",
+      "desktop": {
+        "estilo": "Body/Text sm/Regular",
+        "px": 14,
+        "no": "I570:11099;575:711;221:302",
+        "frame": "570:11063"
+      },
+      "mobile": {
+        "estilo": "Body/Text sm/Regular",
+        "px": 14,
+        "no": "I523:1175;575:806;221:302",
+        "frame": "480:1291"
+      }
+    },
+    {
+      "funcao": "Célula destacada de total final",
+      "desktop": {
+        "estilo": "Body/Text sm/SemiBold",
+        "px": 14,
+        "no": "I570:11099;575:720;221:302",
+        "frame": "570:11063"
+      },
+      "mobile": {
+        "estilo": "Body/Text sm/SemiBold",
+        "px": 14,
+        "no": "I523:1175;575:815;221:302",
+        "frame": "480:1291"
+      }
+    }
+  ],
+  "estilos": [
+    {
+      "name": "Headings/Display 4xl",
+      "family": "Tiempos Headline",
+      "style": "Regular",
+      "size": 72,
+      "line": 86,
+      "spacing": -0.4,
+      "paragraph": 0,
+      "caps": false,
+      "key": "5d201ef4f7703ad4136a2f874f515336c745ec0f"
+    },
+    {
+      "name": "Headings/Display 3xl",
+      "family": "Tiempos Headline",
+      "style": "Regular",
+      "size": 60,
+      "line": 68,
+      "spacing": -0.6,
+      "paragraph": 0,
+      "caps": false,
+      "key": "559c2b19d5c88054bf0e39d9ba6b9aeb35ea5aa8"
+    },
+    {
+      "name": "Headings/Display 2xl",
+      "family": "Tiempos Headline",
+      "style": "Regular",
+      "size": 48,
+      "line": 60,
+      "spacing": -0.2,
+      "paragraph": 0,
+      "caps": false,
+      "key": "f66de6fd37701ab17c455e4b3025676a7939b47c"
+    },
+    {
+      "name": "Headings/Display lg",
+      "family": "Tiempos Headline",
+      "style": "Regular",
+      "size": 36,
+      "line": 48,
+      "spacing": -0.2,
+      "paragraph": 0,
+      "caps": false,
+      "key": "ead4dc1731dabb7dd380c6eb77fac0b86f58f132"
+    },
+    {
+      "name": "Headings/Display xl",
+      "family": "Tiempos Headline",
+      "style": "Regular",
+      "size": 40,
+      "line": 54,
+      "spacing": -0.2,
+      "paragraph": 0,
+      "caps": false,
+      "key": "fb60876604bd364a9b1aaf2967986b2507e2fd4c"
+    },
+    {
+      "name": "Headings/Display lg",
+      "family": "Tiempos Headline",
+      "style": "Regular",
+      "size": 32,
+      "line": 44,
+      "spacing": 0,
+      "paragraph": 0,
+      "caps": false,
+      "key": "db8472a59ea01856ffed672940999ac56debb8e9"
+    },
+    {
+      "name": "Body/Text xxl/Regular",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 24,
+      "line": 32,
+      "spacing": -0.6,
+      "paragraph": 0,
+      "caps": false,
+      "key": "5c4fadff661fbdb01130225b41a9866134a85b73"
+    },
+    {
+      "name": "Body/Text xxl/Medium",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 24,
+      "line": 32,
+      "spacing": -0.6,
+      "paragraph": 0,
+      "caps": false,
+      "key": "7afe715452fbf025e80c48e3537be3a25f415d43"
+    },
+    {
+      "name": "Body/Text xxl/SemiBold",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 24,
+      "line": 32,
+      "spacing": -0.6,
+      "paragraph": 0,
+      "caps": false,
+      "key": "c091a15f2b512618161853f0ea8686b574b94115"
+    },
+    {
+      "name": "Body/Text xl/Regular",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 20,
+      "line": 30,
+      "spacing": -0.4,
+      "paragraph": 0,
+      "caps": false,
+      "key": "c33182320ed4debac91b0557af590c83beedf839"
+    },
+    {
+      "name": "Body/Text xl/medium",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 20,
+      "line": 30,
+      "spacing": -0.4,
+      "paragraph": 0,
+      "caps": false,
+      "key": "db7bf3b2725ab292390238b301fb1bde5b2364e5"
+    },
+    {
+      "name": "Body/Text xl/SemiBold",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 20,
+      "line": 30,
+      "spacing": -0.4,
+      "paragraph": 0,
+      "caps": false,
+      "key": "990ebb9294fe69ccea1ab2e0e980a19883a687f3"
+    },
+    {
+      "name": "Body/Text lg/Regular",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "line": 26,
+      "spacing": -0.3,
+      "paragraph": 0,
+      "caps": false,
+      "key": "5621d1ee16b3b7998175c03174310db7f15b6be3"
+    },
+    {
+      "name": "Body/Text lg/Medium",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 18,
+      "line": 26,
+      "spacing": -0.3,
+      "paragraph": 0,
+      "caps": false,
+      "key": "42e683ea5a960681139c2e96daf901fed69495d2"
+    },
+    {
+      "name": "Body/Text lg/SemiBold",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 18,
+      "line": 26,
+      "spacing": -0.3,
+      "paragraph": 0,
+      "caps": false,
+      "key": "8359eae95a8169983d78dfbe83516166973f8d4f"
+    },
+    {
+      "name": "Body/Text lg block/Regular",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 18,
+      "line": 32,
+      "spacing": -0.2,
+      "paragraph": 20,
+      "caps": false,
+      "key": "d2a8657eca5e229458375a7e6f49002df9e856fd"
+    },
+    {
+      "name": "Body/Text lg block/Medium",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 18,
+      "line": 32,
+      "spacing": -0.2,
+      "paragraph": 20,
+      "caps": false,
+      "key": "a674046eccf5005380123c0e7548cb156c7d7fe4"
+    },
+    {
+      "name": "Body/Text lg block/SemiBold",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 18,
+      "line": 32,
+      "spacing": -0.2,
+      "paragraph": 20,
+      "caps": false,
+      "key": "24dbbd86cfa983e8a38e80d164f311a754868d2c"
+    },
+    {
+      "name": "Body/Text md/Regular",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 16,
+      "line": 24,
+      "spacing": -0.2,
+      "paragraph": 20,
+      "caps": false,
+      "key": "439bf28ccaf21a7b8f6049238e150c56b6cbaa71"
+    },
+    {
+      "name": "Body/Text md/Medium",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 16,
+      "line": 24,
+      "spacing": -0.2,
+      "paragraph": 20,
+      "caps": false,
+      "key": "486a46474e60b48c17d251582a1007bc74473d47"
+    },
+    {
+      "name": "Body/Text md/SemiBold",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 16,
+      "line": 24,
+      "spacing": -0.2,
+      "paragraph": 20,
+      "caps": false,
+      "key": "fcf0fbe816f3d512623adda55681b0562897f02b"
+    },
+    {
+      "name": "Body/Text sm/Regular",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "line": 20,
+      "spacing": -0.2,
+      "paragraph": 0,
+      "caps": false,
+      "key": "589859a6deeefb6ec85028aaafb1016e8f0f49c8"
+    },
+    {
+      "name": "Body/Text sm/Medium",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 14,
+      "line": 20,
+      "spacing": -0.2,
+      "paragraph": 0,
+      "caps": false,
+      "key": "890b22e9b152375cd8e431747cd11fa3caef59be"
+    },
+    {
+      "name": "Body/Text sm/SemiBold",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 14,
+      "line": 20,
+      "spacing": -0.2,
+      "paragraph": 0,
+      "caps": false,
+      "key": "bb8eadec363d3b01b3bbf333d852eaaf14940741"
+    },
+    {
+      "name": "Body/Text sm block/regular",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 14,
+      "line": 22,
+      "spacing": -0.2,
+      "paragraph": 0,
+      "caps": false,
+      "key": "5ab6842f9a23675054d90f128ae1ba75f7db0bf4"
+    },
+    {
+      "name": "Body/Text xs/Regular",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 12,
+      "line": 18,
+      "spacing": -0.1,
+      "paragraph": 0,
+      "caps": false,
+      "key": "28d16d4e9514c97805c95933110a2d5910630ab6"
+    },
+    {
+      "name": "Body/Text xs/Medium",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 12,
+      "line": 18,
+      "spacing": -0.1,
+      "paragraph": 0,
+      "caps": false,
+      "key": "11dafcc0b0176466f0a414a8ab974374f5d4d551"
+    },
+    {
+      "name": "Body/Text xs/SemiBold",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 12,
+      "line": 18,
+      "spacing": -0.1,
+      "paragraph": 0,
+      "caps": false,
+      "key": "4e5926c7cce4aa6f5c2ee1041673bef46951c268"
+    },
+    {
+      "name": "Body/Text xs/CAPS",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 12,
+      "line": 16,
+      "spacing": 0.2,
+      "paragraph": 0,
+      "caps": true,
+      "key": "8acecf76ba2fab6addc04f8a9fb8ef81542d81c7"
+    },
+    {
+      "name": "Headings/Display md",
+      "family": "Tiempos Headline",
+      "style": "Regular",
+      "size": 28,
+      "line": 40,
+      "spacing": 0,
+      "paragraph": 0,
+      "caps": false,
+      "key": "225418808da412fedbcba4d92ddaf29a0c24e904"
+    },
+    {
+      "name": "Headings/Display sm",
+      "family": "Tiempos Headline",
+      "style": "Regular",
+      "size": 24,
+      "line": 36,
+      "spacing": 0,
+      "paragraph": 0,
+      "caps": false,
+      "key": "db31cecb69656250ab7767825507006680385ce0"
+    },
+    {
+      "name": "Headings/Display xs",
+      "family": "Tiempos Headline",
+      "style": "Regular",
+      "size": 18,
+      "line": 20,
+      "spacing": 0,
+      "paragraph": 0,
+      "caps": false,
+      "key": "6369c79eaa0eff03aeaf06d06faf6e5e52cc36e7"
+    },
+    {
+      "name": "Body/Text xxs/Regular",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 11,
+      "line": 16,
+      "spacing": 0,
+      "paragraph": 0,
+      "caps": false,
+      "key": "a144ec128824a12ad98f351827ab65bc67bbb7d5"
+    },
+    {
+      "name": "Body/Text xxs/Medium",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 11,
+      "line": 16,
+      "spacing": 0,
+      "paragraph": 0,
+      "caps": false,
+      "key": "dee4a18b05bd733aa717cb3aa83592c1a633a334"
+    },
+    {
+      "name": "Body/Text xxs/SemiBold",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 11,
+      "line": 16,
+      "spacing": 0,
+      "paragraph": 0,
+      "caps": false,
+      "key": "1f675dcd112de4685f4f8b2d5e376303e346e3e4"
+    },
+    {
+      "name": "Body/Text xxs/CAPS",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 11,
+      "line": 16,
+      "spacing": 0.2,
+      "paragraph": 0,
+      "caps": true,
+      "key": "e4ea01f3ffb94b2fa6cd9f62a0a753b1a5da5121"
+    },
+    {
+      "name": "Body/Text CAPS/Regular",
+      "family": "Inter",
+      "style": "Regular",
+      "size": 10,
+      "line": 12,
+      "spacing": 0.2,
+      "paragraph": 0,
+      "caps": true,
+      "key": "9e81e13196eb90f053a0ffe09dbf187ec4dd78ff"
+    },
+    {
+      "name": "Body/Text CAPS/Medium",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 10,
+      "line": 12,
+      "spacing": 1,
+      "paragraph": 0,
+      "caps": true,
+      "key": "74e503a93a5f8cceb1930e807f5b034334d346da"
+    },
+    {
+      "name": "Body/Text CAPS/SemiBold",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 10,
+      "line": 12,
+      "spacing": 0.2,
+      "paragraph": 0,
+      "caps": true,
+      "key": "ab1ef57525e9c328b8ffdb11a8bff18a2c8709dd"
+    },
+    {
+      "name": "Body/Text sm block/Medium",
+      "family": "Inter",
+      "style": "Medium",
+      "size": 14,
+      "line": 22,
+      "spacing": -0.2,
+      "paragraph": 0,
+      "caps": false,
+      "key": "c54a2d7b4ba29e34c7b473f49824ac84c165b377"
+    },
+    {
+      "name": "Body/Text sm block/SemiBold",
+      "family": "Inter",
+      "style": "Semi Bold",
+      "size": 14,
+      "line": 22,
+      "spacing": -0.2,
+      "paragraph": 0,
+      "caps": false,
+      "key": "4e612fdf3d9551e843009e329acf207c6dfc2576"
+    }
+  ]
+}

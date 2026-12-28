@@ -1,0 +1,126 @@
+html,body{margin:0;padding:0;min-height:0;height:auto;background:white}
+#stage{display:flow-root;overflow-wrap:anywhere}
+#stage .demo-sec{display:none;padding:4px 4px 12px}
+#stage .demo-sec.active{display:flow-root}
+#stage #calculadora:not(.active){display:none}
+#calculadora .lfk-calc-title .lfk-hint{margin:8px 0 0;font-weight:400}
+#stage .demo-note{color:var(--lfk-text-3);margin-bottom:24px}
+#stage .demo-h:first-child{margin-top:0}
+#stage .demo-h code{color:var(--lfk-text-3)}
+#stage .demo-h{font-weight:600;color:var(--lfk-text)}
+#stage .lfk-hero{border-radius:16px}
+#stage .demo-charts{gap:20px}
+/* A documentação só acrescenta foco aos seus próprios controlos. */
+#stage .spec-action:focus-visible{outline:2px solid #155eef;outline-offset:2px}
+@media (forced-colors:active){
+  #stage :focus-visible{outline:2px solid Highlight;outline-offset:2px}
+}
+#stage .lfk-table-wrap{overscroll-behavior-x:contain}
+#stage #tooltip.active{padding-block-end:44px;padding-block-start:8px}
+#stage .demo-sec :is(.lfk-field,.lfk-card,.lfk-chart,.lfk-toggle){min-width:0}
+@media(max-width:500px){
+  #stage .lfk-hero{padding:24px 8px}
+  #stage .lfk-calc-inner{max-width:100%}
+  #stage .lfk-toggle{max-width:100%;flex-wrap:wrap}
+  #stage .lfk-toggle .lfk-tab{padding-inline:6px;min-width:0}
+  #stage .lfk-row{gap:10px}
+  #stage .lfk-row.demo-dark{padding:15px}
+  #stage .lfk-card{padding:16px}
+  #stage .lfk-card-head{flex-wrap:wrap}
+  #stage .lfk-chart-head{gap:4px}
+  #stage .lfk-help-box{max-width:calc(100vw - 24px)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#stage .lfk-help-wrap:not(:hover,:focus-within) .lfk-help-box{display:none}
+#stage #tooltip .lfk-row{padding-top:9rem!important}
+@media(max-width:450px){
+  #stage #tooltip .lfk-row{display:grid;grid-template-columns:repeat(3,24px);justify-items:center;gap:4.5rem 1.5rem!important}
+  #stage #tooltip .is-left{grid-column:3}
+  #stage #tooltip .lfk-help-wrap{padding:4px;width:24px;height:24px}
+}
+/* Normalização usada pelos exemplos do Webflow, sem importar o site completo. */
+@font-face{font-family:"Tiempos Headline";src:local("Tiempos Headline Regular"),local("TiemposHeadline-Regular");font-weight:400}
+html{-webkit-text-size-adjust:100%;font-family:sans-serif}
+body{font-family:var(--font--primary-family);color:var(--colors--text-primary);-webkit-font-smoothing:antialiased}
+img{vertical-align:middle;border:0}
+button,input,select,textarea{margin:0}
+button{overflow:visible}
+input[type=checkbox],input[type=radio]{padding:0}
+code{font-family:monospace;font-size:1em}
+sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}
+sup{top:-.5em}
+sub{bottom:-.25em}
+
+/* Documentação. O CSS de integração continua em lf-kit.css. */
+#stage .catalog{padding:0 1px 12px}
+.spec{margin:0 0 36px;color:#202432}
+.spec:last-child{margin-bottom:0}
+.spec-head,.spec-meta,.spec-meta div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.spec-head{align-items:center;min-height:28px}
+.spec h2{font:500 18px/26px Inter,Arial,sans-serif;letter-spacing:-.3px}
+.spec code{font:13px/20px ui-monospace,monospace;color:#4f5969}
+.spec-use,.spec-note,.spec-meta,.spec-size,.spec-caption,.spec-tip{font:400 14px/20px Inter,Arial,sans-serif;color:#4f5969;letter-spacing:-.1px}
+.spec-use{margin:4px 0 16px}
+.spec-body{border:1px solid #e9ecf1;border-radius:16px;background:white;padding:clamp(16px,3vw,32px);color:var(--lfk-text)}
+.spec-body>*+*{margin-top:16px}
+.spec-body>:first-child{margin-top:0!important}
+.spec-body .lfk-field:only-child:not(:has(textarea)){max-width:440px}
+#cartoes .spec-body,.spec-chart,.spec-zones{padding:0;border:0;background:transparent}
+.spec-meta{margin:12px 0 0;gap:4px 32px}
+.spec-meta div{gap:6px}
+.spec-meta dt,.spec-size{font-weight:500;color:#202432}
+.spec-meta dd{margin:0}
+.spec-note{margin-top:12px;font-size:13px}
+html:not([data-site="0"]) .lf-only{display:none}
+.spec .spec-action{margin:2px 3px 2px auto;border:1px solid #ced5df;border-radius:8px;color:#202432;background:white;font:500 13px/20px Inter,Arial,sans-serif;padding:5px 12px;cursor:pointer}
+.spec .spec-action:hover{background:#f2f4f7}
+.spec-grid{display:grid;grid-template-columns:74px repeat(var(--states),minmax(0,1fr));align-items:center;row-gap:24px;column-gap:12px}
+.spec-size small{display:block;color:#4f5969;font-size:13px;font-weight:400}
+.spec-state,.spec-caption{text-align:center;display:flex;justify-content:center;align-items:center}
+.spec-state{pointer-events:none}
+.spec-live{margin:0;justify-content:center;gap:24px!important;padding-block:12px}
+.demo-dark,.demo-dark-box,.spec-dark,.spec-body:has(>.demo-dark){background:var(--colors--bg-primary-dark,#121721);border-color:transparent}
+.spec-body>.demo-dark{padding:0}
+.spec-body:has(.lfk-feature){background:var(--colors--bg-primary,#fcfcfd)}
+.spec-dark .spec-size{color:white}
+.spec-dark .spec-size small{color:#ced5df}
+.spec-tip{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px}
+#stage #tooltip .lfk-row{gap:clamp(56px,10vw,112px)!important;padding:100px 0 60px!important}
+/* Comparação estática LF. O botão interativo usa sempre os estilos originais. */
+.spec-state [data-state="focus"]{box-shadow:0 0 0 4px var(--lfk-focus)}
+html[data-site="0"] .spec-state>.lfk-btn:not(.is-secondary,.is-disabled){color:white}
+html[data-site="0"] .spec-state>.is-dark.is-icon[data-state="focus"]{background:var(--lfk-dark)}
+html[data-site="0"] .spec-state>.is-dark.is-sm:not(.is-icon){border-radius:10px}
+html[data-site="0"] .spec-state>.lfk-btn:not(.is-icon){padding-inline:16px}
+html[data-site="0"] .spec-state>.lfk-btn.is-sm:not(.is-icon){padding-inline:12px}
+html[data-site="0"] .spec-state>.lfk-btn.is-lg:not(.is-icon){padding-inline:20px}
+html[data-site="0"] .spec-state>.lfk-link-btn.is-lg[data-state="default"]{gap:10px}
+@media(max-width:730px){
+ .spec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}
+ .spec-size{grid-column:1/-1;display:flex;gap:6px}
+ .spec-grid:has(.spec-caption){grid-template-columns:repeat(var(--states),minmax(0,1fr))}
+ .spec-grid:has(.spec-caption)>.spec-size:first-child{display:none}
+ .spec-head{gap:6px}
+ .spec-head code{order:3;flex-basis:100%}
+ .spec-body .spec-pair{grid-template-columns:1fr}
+ .spec-caption{font-size:12px}
+ #stage #tooltip .lfk-row{gap:48px!important}
+}
+
+/* Só há escolha de idioma quando o site usa vários formatos. */
+.money-scroll{overflow-x:auto;border:1px solid #e9ecf1;border-radius:12px;background:white}
+.money-scroll table{border-collapse:collapse;text-align:left;width:100%;font-size:14px;line-height:20px;letter-spacing:-.1px;color:#3a4454;white-space:nowrap}
+.money-scroll :is(th,td){padding:14px clamp(12px,1.8vw,22px);font-weight:400;border-bottom:1px solid #e9ecf1}
+.money-scroll thead th{padding-block:12px;background:#f2f4f7;font-size:13px;font-weight:500;color:#4f5969}
+.lfk-literacia .money-scroll table{letter-spacing:-.2px}
+.lfk-literacia .money-scroll thead th{font-size:var(--lfk-fs-s)}
+.money-scroll tbody tr:last-child>*{border-bottom:0}
+.money-scroll tbody tr:has(input){cursor:pointer}
+.money-scroll tbody tr:has(input):hover{background:#f9fafb}
+.money-scroll tbody tr:has(:checked){background:#eff4ff}
+.money-scroll .lfk-radio.is-sm{align-items:center;gap:12px}
+.money-scroll .lfk-radio.is-sm input{margin:0}
+.money-scroll td.money-value{font-size:16px;line-height:24px;color:#202432;font-weight:500;font-variant-numeric:tabular-nums}
+.lfk .money-note{font-size:14px;line-height:20px;color:#4f5969;margin-top:16px}
+.lfk .money-note+.money-note{margin-top:4px}
+
