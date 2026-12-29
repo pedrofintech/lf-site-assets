@@ -1,0 +1,222 @@
+/*! Literacia Financeira: ajustes das calculadoras ao UI Kit (dez 2026).
+    Põe de acordo com o kit as ferramentas que não usam as classes lfk-*.
+    Secções 1 a 12: cor, contraste, peso e letra. Não mudam tamanhos nem espaços.
+    Secções 13 a 15: tamanhos por função e as duas páginas mais longe do kit (Euribor hoje e orçamento familiar).
+    Secção 16: duas correções no modelo dos artigos.
+    É um remendo central: cada secção pode ser apagada sozinha e cada regra sai quando o embed dessa ferramenta for corrigido na origem.
+    Hierarquia do kit: texto 1 = valor principal, 2 = rótulo, 3 = nota de resultado, 4 = apoio. Mínimo 4,5:1. */
+:root{
+  --lfa-1:var(--colors--text-primary,#202432);
+  --lfa-2:var(--colors--text-secondary,#3a4454);
+  --lfa-3:var(--colors--text-tertiary,#4f5969);
+  --lfa-4:var(--colors--text-color-quarterary,#697386);
+  --lfa-azul:var(--colors--text-blue,#155eef);
+  --lfa-verde:var(--colors--text-success-700,#067647);
+  --lfa-verm:var(--colors--text-error-primary,#d92d20);
+  --lfa-verm7:var(--colors--error-700,#b42318);
+  --lfa-aviso:var(--colors--text-warning-700,#93370d);
+  --lfa-marca7:var(--colors--brand-700,#c72307);
+  --lfa-borda:var(--colors--border-primary,#ced5df);
+  --lfa-borda-2:var(--colors--border-secondary,#e9ecf1);
+  --lfa-borda-3:var(--colors--border-tertiary,#f2f4f7);
+  --lfa-fundo-2:var(--colors--bg-secondary,#f9fafb);
+  --lfa-fundo-3:var(--colors--bg-tertiary,#f2f4f7);
+  --lfa-azul-claro:var(--colors--bg-soft-blue,#eff4ff);
+  --lfa-foco:var(--colors--border-focus,#d1e0ff);
+  --lfa-foco-2:var(--colors--border-focus-dark,#84adff);
+  --lfa-escuro:var(--colors--grey-700,#3a4454);
+  --lfa-titulos:var(--font--secondary-family,"Tiempos Headline",Georgia,serif);
+}
+
+/* 1. Notas por baixo dos valores e instruções: cinzento fixo #98a2b3 (2,58:1) passa a texto 3 */
+.lfc-ep-row-note,.lfc-imi-row-note,.lfc-iuc-row-note,.lfc-mv-row-note,.lfc-ref-row-note,.lfk .lfk-line-note,
+.lfc-auto-hint,.lfc-transf-actions-hint,.lfc-inf-chart-hint,.lfc-fisc-name small,
+.lfc-cva-row .lfc-cva-row-label,span.lfc-cva-row-label,.main-wrapper td.is-muted,
+#chj-jovem [style*="#98A2B3" i],#chj-jovem [style*="152, 162, 179"]{color:var(--lfa-3)!important}
+
+/* 2. Fontes, avisos legais e rodapés de gráficos: passam a texto 4 */
+.lfc-ca-disclaimer,.lfc-ca-disclaimer a,.lfc-cva-disclaimer,.lfc-ep-fonte,.lfc-ep-fonte a,.lfc-imi-fonte,.lfc-imi-fonte a,
+.lfc-inf-disclaimer,.lfc-iuc-fonte,.lfc-iuc-fonte a,.lfc-mv-fonte,.lfc-mv-fonte a,.lfc-ref-fonte,.lfc-ref-fonte a,.lfc-poup-disclaimer,
+.lfc-ouro-disclaimer,.lfc-ouro-fonte,.lfc-ouro-graph-disclaimer,.lfc-ouro-status-text.is-muted,
+.lfc-prata-disclaimer,.lfc-prata-fonte,.lfc-prata-graph-disclaimer,.lfc-prata-status-text.is-muted,
+.lfc-pet-disclaimer,.lfc-pet-fonte,.lfc-pet-graph-disclaimer,.lfc-pet-status-text.is-muted,
+.lfc-comb-fonte-2,.lfc-comb-status-text.is-muted,.lfc-comb-graph-disclaimer,.lfc-ext-foot,.lfc-ext-foot a,.lfc-fisc-foot,
+.lfc-eur-note,.lfc-eur-sim-foot,.irs-disc{color:var(--lfa-4)!important}
+
+/* 3. Rótulos dos cartões de cotação: #96a0b0 (2,64:1) passa a texto 4 */
+.lfc-comb-card-label,.lfc-ouro-card-label,.lfc-prata-card-label,.lfc-pet-card-label,.lfc-ouro-tq-sub,.lfc-prata-tq-sub{color:var(--lfa-4)!important}
+
+/* 4. Listas do Webflow: o #222222 de origem passa a texto 1 */
+.main-wrapper .dropdown-toggle.w-dropdown-toggle,.main-wrapper .dropdown-toggle.w-dropdown-toggle div,
+#lfc-inf-ano-inicial-label,#lfc-inf-ano-inicial-label div,#lfc-inf-ano-final-label,#lfc-inf-ano-final-label div{color:var(--lfa-1)}
+
+/* 5. Opção selecionada: azul de texto em vez do azul de ligação (4,10:1) */
+.lfc-iuc-pill.is-active,.lfc-imi-pill.is-active,.lfc-mv-pill.is-active,.lfc-ref-pill.is-active,.lfc-cva-pill.is-active,
+.lfc-ca-pill.is-active,.lfc-ca-pill.is-active .lfc-ca-pill-sub,.lfc-ep-pill.is-active,.lfc-poup-mode-pill.is-active,
+.lfc-auto-seg-btn.is-active,.view-toggle-btn.is-active,.lfc-ext-btn.is-active,.lfc-cva-verdict-title .is-comprar,
+.main-wrapper [class*="-seg-btn"].is-active{color:var(--lfa-azul)!important}
+
+/* 6. Subidas, descidas, erros e avisos */
+.lfc-ouro-var.is-down,.lfc-pet-var.is-down,.lfc-comb-card.is-sobe .lfc-comb-card-delta span,.lfc-prata-var.is-down,.lfc-pet-hist-row .is-down,.tk-delta.is-sobe,
+.lfc-dp-row-val.is-negative{color:var(--lfa-verm)!important}
+.lfc-eur-card-delta[style*="F04438" i],.lfc-eur-card-delta[style*="240, 68, 56"]{color:var(--lfa-verm7)!important}
+.cb-tag.is-warn,.cb-tag.is-warn span,.dp-tag.is-warn{color:var(--lfa-aviso)!important}
+a.cc-pair > span:not([class]),.el-drop-l,.el-eredes summary{color:var(--lfa-marca7)!important}
+.irs-tu{background-color:var(--lfa-marca7)!important}
+.lf-tools_card-cta,.lf-tools_card-cta span,.lfc-eur-eyebrow,.lfc-eur-sim-eyebrow{color:var(--lfa-marca7)!important}
+/* cores postas pelo JavaScript da ferramenta, em style="" */
+.lfc-te-class-value[style*="240, 68, 56"],.lfc-te-class-word[style*="240, 68, 56"],.lfc-ch-credit-value[style*="240, 68, 56"],.lfc-ch-effort-value[style*="240, 68, 56"],
+.lfc-te-class-value[style*="f04438" i],.lfc-te-class-word[style*="f04438" i],.lfc-ch-credit-value[style*="f04438" i],.lfc-ch-effort-value[style*="f04438" i]{color:var(--lfa-verm)!important}
+.lfc-amort-kpi:not(.is-highlighted) .lfc-amort-kpi-delta-txt:not(.is-negative),#chj-jovem span[style*="23, 178, 106"],#chj-jovem span[style*="17b26a" i]{color:var(--lfa-verde)!important}
+
+/* 7. Botões secundários sobre cinzento claro: texto 4 dá 4,33:1, passa a texto 3 */
+.lfc-sp-scale-btn:not(.is-active),.lpc-tab:not(.is-active){color:var(--lfa-3)!important}
+.ix-lf-tag{color:var(--lfa-marca7)!important}
+
+/* 8. Peso: o design system só tem Regular, Medium e Semi Bold */
+.main-wrapper .text-size-small b,.cc-notes b,.dp-empty b,.irs-row.is-hl span,.is-escolhida td,.is-hoje td,.is-today td,.lf-eur-prest-atual td,
+.lfc-auto-tco-total span,.lfc-comb-card-delta span,.lfc-comb-card-prices span,.lfc-ext-row.is-hl span,.lfc-pet-card-prices span,.lfc-prata-card-prices span,.lfc-ouro-card-prices span,
+.lfc-pet-hist-row .is-valor,.lfc-cva-compare-value,.lfc-cva-verdict-title,.lfc-cva-verdict-title span,.lfc-ouro-card-delta,.lfc-pet-card-delta,.lfc-prata-card-delta,
+.lfc-ouro-tq-cell.is-valor,.lfc-pet-tq-cell.is-valor,.lfc-prata-tq-cell.is-valor,.lfc-ouro-var,.lfc-pet-var,.lfc-prata-var,
+.lfc-ca-row-value,.lfc-ep-row-value,.lfc-imi-row-value,.lfc-inf-row-value,.lfc-iuc-row-value,.lfc-mv-row-value,.lfc-poup-row-value,.lfc-ref-row-value,
+.lfc-fisc-name,.lfc-fisc-pct,.lfc-fisc-val,
+#lfc-eur .val,#lfc-eur .lbl,.lfc-eur-mm-card .val,.lfc-eur-mm-card .lbl,.lfc-eur-h2,.lfc-eur-sim-h2,.lfc-eur-card-label,.lfc-eur-card-val,.lfc-eur-eyebrow,.lfc-eur-sim-eyebrow,.lfc-eur-sim-prest-val,#lfc-eur-sim-tan,#lfc-eur-sim-tan span,#chj-jovem [style*="font-weight:700"]{font-weight:600!important}
+
+/* 9. Fórmulas em Inter, como o resto */
+.lfc-amort-formula{font-family:var(--font--primary-family,Inter,Arial,sans-serif)!important;font-variant-numeric:tabular-nums}
+.lfc-amort-kpi-label,.lfc-amort-kpi-unit{color:var(--colors--text-on-color-tertiary,#ced5df)}
+
+/* 10. Euribor: #394455 passa à variável do texto 2 (#3a4454) */
+#lfc-eur td,#lfc-eur .lg,.lfc-eur-card-line .v,#lfc-eur-mm-tbody td,#lfc-eur-tbody td{color:var(--lfa-2)}
+
+/* 11. Mensagem dos campos inteiros (lf-ajustes-kit.js) e foco visível nas pílulas */
+.lfa-nota{display:block;margin-top:.375rem;font-family:var(--font--primary-family,Inter,Arial,sans-serif);font-size:.75rem;line-height:1.125rem;letter-spacing:-.1px;color:var(--lfa-3)}
+[data-lfa-pill]{cursor:pointer}
+[data-lfa-pill]:focus{outline:0}
+[data-lfa-pill]:focus-visible{outline:0;box-shadow:0 0 0 4px var(--colors--border-focus,#d1e0ff)}
+
+/* 12. Aviso para voltar a calcular, nas ferramentas sem indicação inicial (lf-ajustes-kit.js) */
+.lfa-pede{padding:2.5rem 1.5rem;font-family:var(--font--primary-family,Inter,Arial,sans-serif);font-size:1rem;line-height:1.5rem;letter-spacing:-.2px;text-align:center;color:var(--lfa-3)}
+
+/* 13. Tamanhos de letra por função, como no Figma (kit/docs/estilos-lf.json) */
+/* título do formulário: 20/30 no computador e 18/26 no telemóvel. Hoje está a 16 ou a 18 */
+.calculadora-form_wrapper .calculator-title_wrapper,
+.calculadora-form_wrapper .calculator-title_wrapper .text-size-medium,
+.calculadora-form_wrapper .grid-block > div:first-child > .text-weight-medium:first-child > .text-size-large,
+.calculadora-form_wrapper form > .text-weight-medium:first-child > .text-size-large{font-size:1.25rem!important;line-height:1.875rem!important;letter-spacing:-.4px!important}
+/* linhas de resultado: 16/24. O par principal em Semi Bold, os outros valores em Regular. Hoje: 14 nas linhas e 20 no valor principal */
+.main-wrapper [class*="lfc-"]:is([class*="-row-label"],[class*="-row-value"]){font-size:1rem!important;line-height:1.5rem!important;letter-spacing:-.2px!important}
+.main-wrapper [class*="lfc-"][class*="-row-label"]{color:var(--lfa-2)!important}
+.main-wrapper [class*="lfc-"][class*="-row-value"]{font-weight:400!important}
+.main-wrapper .is-highlight [class*="lfc-"]:is([class*="-row-label"],[class*="-row-value"]){font-weight:600!important;color:var(--lfa-1)}
+.main-wrapper .is-highlight [class*="lfc-"][class*="-row-label"]{color:var(--lfa-1)!important}
+.main-wrapper .is-sub [class*="lfc-"]:is([class*="-row-label"],[class*="-row-value"]){font-size:.875rem!important;line-height:1.25rem!important}
+.main-wrapper .is-sub [class*="lfc-"][class*="-row-label"]{color:var(--lfa-3)!important}
+.irs-row > span{font-size:1rem!important;line-height:1.5rem!important}
+.irs-row:not(.is-hl) > span:last-child{font-weight:400!important}
+#chj-jovem [style*="font-size:20px"]{font-size:1rem!important;line-height:1.5rem!important}
+/* títulos de bloco dentro da ferramenta: 20/30 Medium */
+.main-wrapper h2.faq-calculators-h3{font-size:1.25rem!important;line-height:1.875rem!important;letter-spacing:-.4px!important;font-weight:500!important}
+/* rótulo de opção: 14/20 Medium */
+.main-wrapper :is(.form_radio .form_radio-label,.lfc-amort-radio-label,.lfc-sp-radio-label){font-size:.875rem!important;line-height:1.25rem!important}
+/* tabelas: cabeçalho 14/20 Medium, células 14/20 Regular */
+.main-wrapper :is(.lfc-ep-tablewrap,.lfc-ref-tablewrap,#lfc-comb-placar,.lfc-ext,.lf-tabela-exemplo,.lfc-eur-table-wrap) th{font-size:.875rem!important;line-height:1.25rem!important;letter-spacing:-.2px!important;font-weight:500!important;text-transform:none!important}
+.main-wrapper :is(.lfc-ep-tablewrap,.lfc-ref-tablewrap,#lfc-comb-placar,.lfc-ext,.lf-tabela-exemplo,.lfc-eur-table-wrap) td{font-size:.875rem!important;line-height:1.25rem!important}
+.main-wrapper :is(.lfc-ep-tablewrap,.lfc-ref-tablewrap,#lfc-comb-placar,.lfc-ext) tr:not([class]) td{font-weight:400!important}
+@media screen and (max-width:767px){
+  .calculadora-form_wrapper .calculator-title_wrapper,
+  .calculadora-form_wrapper .calculator-title_wrapper .text-size-medium,
+  .calculadora-form_wrapper .grid-block > div:first-child > .text-weight-medium:first-child > .text-size-large,
+  .calculadora-form_wrapper form > .text-weight-medium:first-child > .text-size-large{font-size:1.125rem!important;line-height:1.625rem!important;letter-spacing:-.3px!important}
+}
+
+/* 14. Euribor hoje: a página tem um desenho próprio. Passa a usar as medidas do kit
+   (lfk-h, lfk-eyebrow, lfk-datacard, lfk-segment, lfk-table, lfk-btn is-secondary, lfk-input e lfk-tab is-input) */
+#lfc-eur :is(.lfc-eur-h2,.lfc-eur-sim-h2){font-family:var(--lfa-titulos)!important;font-size:1.5rem!important;line-height:2.25rem!important;letter-spacing:0!important;font-weight:400!important}
+#lfc-eur :is(.lfc-eur-eyebrow,.lfc-eur-sim-eyebrow){font-size:.75rem!important;line-height:1.125rem!important;letter-spacing:.12px!important;font-weight:500!important;color:var(--lfa-4)!important}
+#lfc-eur :is(.lfc-eur-card,.lfc-eur-mm-card,.lfc-eur-chartcard){border-color:var(--lfa-borda-2);border-radius:1rem;box-shadow:none}
+#lfc-eur :is(.lfc-eur-card-label,.lfc-eur-mm-card .lbl){font-size:.75rem!important;line-height:1.125rem!important;letter-spacing:-.1px!important;font-weight:500!important;text-transform:none!important;color:var(--lfa-2)!important}
+#lfc-eur :is(.lfc-eur-card-val,.lfc-eur-mm-card .val){font-size:1.5rem!important;line-height:2rem!important;letter-spacing:-.6px!important;font-weight:500!important}
+#lfc-eur .lfc-eur-card-valrow{margin-top:.5rem}
+#lfc-eur :is(.lfc-eur-card-delta,.lfc-eur-card-mdelta){font-size:.75rem;line-height:1.125rem;letter-spacing:-.1px;font-weight:500}
+#lfc-eur .lfc-eur-card-delta{padding:.125rem .5rem}
+#lfc-eur :is(.lfc-eur-card-line,.lfc-eur-legend){font-size:.75rem;line-height:1.125rem;letter-spacing:-.1px}
+#lfc-eur .lfc-eur-legend{font-weight:500}
+#lfc-eur .lfc-eur-card-line .v{font-weight:500}
+#lfc-eur .lfc-eur-mm-cap{font-weight:500}
+#lfc-eur .lfc-eur-table th{padding:.75rem;color:var(--lfa-3)}
+#lfc-eur .lfc-eur-table td{padding:.75rem;letter-spacing:-.2px}
+#lfc-eur .lfc-eur-table tr.is-today td{background:var(--lfa-fundo-3)}
+#lfc-eur .lfc-eur-morebtn{padding:calc(.5rem - 1px) .875rem;border-color:var(--lfa-borda);border-radius:.75rem;font-size:.875rem;line-height:1.25rem;letter-spacing:-.2px;font-weight:500;color:var(--lfa-2)}
+#lfc-eur .lfc-eur-morebtn:hover{border-color:var(--lfa-escuro)}
+#lfc-eur .lfc-eur-ranges{gap:0;padding:2px;border:0;border-radius:.75rem;background:var(--lfa-fundo-3)}
+#lfc-eur .lfc-eur-ranges button{padding:.375rem .75rem;border-radius:.625rem;font-size:.875rem;line-height:1.25rem;letter-spacing:-.2px;font-weight:500;color:var(--lfa-3)}
+#lfc-eur .lfc-eur-ranges button.is-active{background:var(--lfa-escuro);color:#f9fafb;box-shadow:none}
+#lfc-eur .lfc-eur-sim-sub{font-size:1rem;line-height:1.5rem;letter-spacing:-.2px}
+#lfc-eur .lfc-eur-sim-inputs{padding:1.5rem;border-color:var(--lfa-borda-2);border-radius:1.25rem;box-shadow:none}
+#lfc-eur .lfc-eur-sim-two{align-items:end}
+#lfc-eur .lfc-eur-sim-field label{margin-bottom:.375rem;font-size:.875rem;line-height:1.25rem;letter-spacing:-.2px;font-weight:500;color:var(--lfa-2)}
+#lfc-eur .lfc-eur-sim-field input{height:2.75rem;padding:.625rem .75rem;border-color:var(--lfa-borda);font-size:1rem;line-height:1.5rem;letter-spacing:-.2px;font-weight:400}
+#lfc-eur .lfc-eur-sim-field input:focus{border-color:var(--lfa-foco-2);box-shadow:0 0 0 4px var(--lfa-foco)}
+#lfc-eur .lfc-eur-sim-pills button{height:2.75rem;padding:0 .5rem;border:1px solid var(--lfa-borda-2);background:#fff;font-size:.875rem;line-height:1.25rem;letter-spacing:-.2px;font-weight:500;color:var(--lfa-4)}
+#lfc-eur .lfc-eur-sim-pills button.is-active{border:2px solid var(--lfa-foco);background:var(--lfa-azul-claro);color:var(--lfa-azul)}
+#lfc-eur :is(.lfc-eur-ranges,.lfc-eur-sim-pills) button:focus-visible{outline:0;box-shadow:0 0 0 4px var(--lfa-foco)}
+#lfc-eur .lfc-eur-sim-result{padding:1.5rem;border-radius:1.25rem}
+#lfc-eur .lfc-eur-sim-row{font-size:1rem;line-height:1.5rem;letter-spacing:-.2px}
+#lfc-eur .lfc-eur-sim-prest-val{font-size:1.5rem;line-height:2rem;letter-spacing:-.3px}
+/* no telemóvel a coluna dos 12 meses ficava cortada e sem forma de deslizar */
+@media screen and (max-width:767px){
+  #lfc-eur .lfc-eur-table-wrap{margin-inline:-.5rem;overflow-x:auto}
+  #lfc-eur .lfc-eur-table :is(th,td){padding:.625rem .25rem!important;font-size:.8125rem!important}
+  #lfc-eur .lfc-eur-table :is(th,td):first-child{padding-left:.5rem!important}
+  #lfc-eur .lfc-eur-table :is(th,td):last-child{padding-right:.5rem!important}
+  #lfc-eur .lfc-eur-sim-pills button{white-space:nowrap;letter-spacing:-.3px}
+  #lfc-eur .lfc-eur-sim-inputs{padding:1.25rem 1rem}
+}
+
+/* 15. Orçamento familiar: a página traz cores, medidas e botões próprios. Passa a usar as medidas do kit
+   (lfk-card, lfk-input, lfk-btn, lfk-kv, lfk-alert e lfk-toggle) */
+body:has(main.tool){color:var(--lfa-1)!important}
+main.tool{--text:var(--lfa-1);--text-soft:var(--lfa-2);--text-muted:var(--lfa-4);--primary:var(--lfa-azul);--border:var(--lfa-borda);--border-soft:var(--lfa-borda-2);max-width:52.625rem;padding:0;color:var(--lfa-1);letter-spacing:-.2px}
+main.tool .card{border:4px solid var(--lfa-borda-3);border-radius:1.25rem}
+main.tool .card-body{padding:2.5rem}
+main.tool .groups{gap:2rem}
+main.tool :is(.group-label,.field-label){font-size:1.125rem;line-height:1.625rem;letter-spacing:-.3px;font-weight:500;color:var(--lfa-1)}
+main.tool .button-add{flex:none;white-space:nowrap}
+main.tool .field-row{gap:.5rem}
+main.tool :is(.input,.amount-wrap){height:2.75rem;border-color:var(--lfa-borda);font-size:1rem;line-height:1.5rem;letter-spacing:-.2px}
+main.tool .amount-input{border:0;height:100%;padding:0 0 0 .75rem;font-size:1rem;line-height:1.5rem;letter-spacing:-.2px}
+main.tool .amount-wrap{flex-direction:row-reverse}
+main.tool .amount-wrap span{padding:0 .75rem 0 .5rem;font-size:1rem;line-height:1.5rem;color:var(--lfa-4)}
+main.tool .input:focus,main.tool .amount-wrap:focus-within{border-color:var(--lfa-foco-2);box-shadow:0 0 0 4px var(--lfa-foco)}
+main.tool .button{border-radius:.75rem;letter-spacing:-.2px;font-weight:500}
+main.tool .button-add,main.tool .sankey-actions .button-secondary{height:2.25rem;padding:0 .875rem;border-color:var(--lfa-borda);font-size:.875rem;line-height:1.25rem;color:var(--lfa-2)}
+main.tool .button-add:hover,main.tool .button-secondary:hover{border-color:var(--lfa-escuro);background:#fff}
+main.tool .icon-button{width:2.75rem;height:2.75rem;border-radius:.75rem;border-color:var(--lfa-borda-2);color:var(--lfa-3)}
+main.tool .actions{margin-top:2rem}
+main.tool .button-primary{height:2.5rem;font-size:1rem;line-height:1.5rem}
+main.tool .button-row .button-secondary{height:2.5rem;font-size:1rem;line-height:1.5rem;color:var(--lfa-2)}
+main.tool .button:focus-visible,main.tool .icon-button:focus-visible,main.tool .view-toggle-btn:focus-visible{outline:0;box-shadow:0 0 0 4px var(--lfa-foco)}
+main.tool .results{gap:0}
+main.tool .result-row{padding:.75rem 0}
+main.tool .result-label{font-size:1rem;line-height:1.5rem;color:var(--lfa-2)}
+main.tool .result-value{font-size:1rem;line-height:1.5rem;font-weight:400;color:var(--lfa-1);font-variant-numeric:tabular-nums}
+main.tool #balance-label,main.tool #monthly-balance{font-weight:600}
+main.tool .result-value.positive{color:var(--lfa-verde)}
+main.tool .result-value.negative{color:var(--lfa-verm)}
+main.tool .status{margin-top:1.5rem;padding:.75rem;font-size:.875rem;line-height:1.25rem}
+main.tool .status-positive{border-color:#a9efc5;color:var(--lfa-verde)}
+main.tool .status-warning{border-color:var(--colors--border-error,#fda29b);color:var(--lfa-verm7)}
+main.tool .view-toggle{gap:.375rem;border:0;border-radius:.625rem;overflow:visible}
+main.tool .view-toggle-btn{padding:.5rem .75rem;border-radius:.625rem;font-size:.875rem;line-height:1.25rem;font-weight:500;color:var(--lfa-4)}
+main.tool .view-toggle-btn.is-active{background:var(--lfa-azul-claro)}
+main.tool .legend{gap:.75rem}
+main.tool .legend-item{padding:0;border:0;font-size:.75rem;line-height:1.125rem;letter-spacing:-.1px;color:var(--lfa-3)}
+main.tool .sankey-frame{border-color:var(--lfa-borda-2);border-radius:.75rem;background:#fff}
+main.tool .footnote{font-size:.75rem;line-height:1.125rem;letter-spacing:-.1px;color:var(--lfa-4)}
+@media screen and (max-width:991px){main.tool .card-body{padding:1.5rem 1rem}}
+@media screen and (max-width:767px){main.tool :is(.group-label,.field-label){font-size:1rem;line-height:1.5rem;letter-spacing:-.2px}}
+
+/* 16. Artigos: data de publicação sobre cinzento claro (4,33:1) e tabelas soltas, que no telemóvel ficavam cortadas */
+.publish-date_wrapper,.publish-date_wrapper > div{color:var(--lfa-3)!important}
+.text-rich-text.is-artigo > div:not([class]):has(> table){overflow-x:auto}
