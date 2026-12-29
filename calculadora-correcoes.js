@@ -128,7 +128,7 @@
   /* ---- 3. resultado anterior ----
      Compara os dados com os do último cálculo, como o LFK.calc: repor o valor tira o aviso.
      Ouve o pointerup e o teclado do botão porque há ferramentas que param o clique antes de ele chegar aqui. */
-  var BTN = '#calcular', AVISO = 'Resultado anterior. Volta a calcular para atualizares os valores.', atual = null, espera = 0;
+  var BTN = '#calcular', AVISO = 'Resultado anterior. Volta a calcular para atualizares os valores.', atual = null, espera = 0, tempo = 0;
   function visivel(el) { return !!el && el.getClientRects().length > 0; }
   function partes(b) {
     var f = b && !b.closest('.lfk') && b.closest('form'); /* as ferramentas do lf-kit têm o aviso do LFK.calc */
@@ -169,22 +169,50 @@
       if (atual) atual.base = dados(atual.f);
     }, 400);
   }
-  function confere() { if (!espera && atual && atual.base !== null) marca(atual, dados(atual.f) !== atual.base); }
-  function mudou(e) {
-    var f = e.target.closest && e.target.closest('form'); if (!f || espera) return;
-    if (!atual || atual.f !== f) {
-      /* resultado aberto por uma ligação partilhada: não houve clique, qualquer mudança conta */
-      if (!e.isTrusted) return;
-      var a = partes(f.querySelector(BTN)); if (!a || !visivel(a.r)) return;
-      marca(atual, false);
-      a.base = ''; atual = a;
-    }
-    setTimeout(confere, 60);
+  /* o que está à vista nos resultados: o texto e quantos blocos aparecem */
+  function foto(a) {
+    var n = 0, c = a.r.children, i;
+    for (i = 0; i < c.length; i++) if (c[i] !== a.aviso && c[i].offsetHeight > 0) n++;
+    return { t: a.r.innerText, n: n };
+  }
+  function confere() {
+    tempo = 0;
+    if (espera || !atual || atual.base === null) return;
+    if (atual.auto) { atual.auto = false; atual.base = dados(atual.f); } /* resultados em dia: estes dados passam a ser a base */
+    marca(atual, dados(atual.f) !== atual.base);
+  }
+  /* o evento mexe no formulário que está a ser seguido? */
+  function meu(e) {
+    var el = e.target, f = el.closest && el.closest('form');
+    if (!f || espera) return false;
+    if (atual && atual.f === f) return !atual.r.contains(el);
+    if (e.type === 'click' || !e.isTrusted) return false;
+    /* resultado aberto por uma ligação partilhada: não houve clique no botão, qualquer mudança conta */
+    var a = partes(f.querySelector(BTN)); if (!a || !visivel(a.r) || a.r.contains(el)) return false;
+    marca(atual, false);
+    a.base = ''; atual = a;
+    return true;
+  }
+  /* Fase de captura, antes de a ferramenta reagir: fotografa os resultados. Várias teclas seguidas contam como uma. */
+  function antes(e) {
+    if (!meu(e)) return;
+    if (atual.r.isConnected) e.__lfcc = foto(atual);
+    clearTimeout(tempo); tempo = setTimeout(confere, 60);
+  }
+  /* Fase de bolha do mesmo evento, depois de a ferramenta reagir. Se o texto à vista mudou e nenhum bloco desapareceu,
+     a ferramenta recalculou sozinha (amortização: trocar o objetivo) e os resultados estão em dia. Se escondeu blocos
+     (certificados de aforro, poupança, comprar ou arrendar), o gráfico que fica é do cálculo anterior e o aviso aparece. */
+  function depois(e) {
+    var f0 = e.__lfcc, f1;
+    if (!f0 || !atual || !atual.r.isConnected) return;
+    f1 = foto(atual);
+    if (f1.t !== f0.t && f1.n >= f0.n) atual.auto = true;
   }
   ['pointerup', 'keyup', 'click'].forEach(function (t) { W.addEventListener(t, function (e) {
     var el = e.target, b = el.closest && el.closest(BTN);
     if (b) { if (t !== 'keyup' || e.key === 'Enter' || e.key === ' ') prepara(b); }
-    else if (t === 'click' && atual && atual.f.contains(el)) setTimeout(confere, 60); /* listas e pílulas */
+    else if (t === 'click') antes(e); /* listas e pílulas */
   }, true); });
-  ['input', 'change'].forEach(function (t) { W.addEventListener(t, mudou, true); });
+  ['input', 'change'].forEach(function (t) { W.addEventListener(t, antes, true); });
+  ['click', 'input', 'change'].forEach(function (t) { W.addEventListener(t, depois, false); });
 })();
