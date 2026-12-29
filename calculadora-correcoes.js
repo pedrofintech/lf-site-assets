@@ -136,10 +136,13 @@
     return r ? { b: b, f: f, r: r, base: null, aviso: null } : null;
   }
   function dados(f) {
-    return all('input,select,textarea', f).map(function (i) { return /^(checkbox|radio)$/.test(i.type) ? (i.checked ? 1 : 0) : String(i.value).replace(/[.\s\u00a0]/g, ''); })
+    /* os campos escondidos ficam de fora: o do Turnstile do formulário muda sozinho */
+    return all('input,select,textarea', f).filter(function (i) { return !/^(hidden|submit|button)$/.test(i.type); })
+      .map(function (i) { return /^(checkbox|radio)$/.test(i.type) ? (i.checked ? 1 : 0) : String(i.value).replace(/[.\s\u00a0]/g, ''); })
       .concat(all('.w-dropdown-toggle', f).map(function (t) { return t.textContent.trim(); }), all(PILL + ',[class*="-seg-btn"]', f).map(function (x) { return x.classList.contains('is-active') ? 1 : 0; })).join('|');
   }
   function marca(a, on) {
+    if (a && a.aviso && !a.aviso.isConnected) a.aviso = null; /* a ferramenta voltou a desenhar os resultados */
     if (!a || on === !!a.aviso) return;
     if (on) {
       if (!visivel(a.r)) return;
