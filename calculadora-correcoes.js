@@ -128,7 +128,7 @@
   /* ---- 3. resultado anterior ----
      Compara os dados com os do último cálculo, como o LFK.calc: repor o valor tira o aviso.
      Ouve o pointerup e o teclado do botão porque há ferramentas que param o clique antes de ele chegar aqui. */
-  var BTN = '#calcular', AVISO = 'Resultado anterior. Volta a calcular para atualizares os valores.', atual = null;
+  var BTN = '#calcular', AVISO = 'Resultado anterior. Volta a calcular para atualizares os valores.', atual = null, espera = 0;
   function visivel(el) { return !!el && el.getClientRects().length > 0; }
   function partes(b) {
     var f = b && !b.closest('.lfk') && b.closest('form'); /* as ferramentas do lf-kit têm o aviso do LFK.calc */
@@ -159,18 +159,24 @@
     if (mudou && W.ScrollTrigger && W.ScrollTrigger.refresh) W.ScrollTrigger.refresh();
   }
   function prepara(b) {
-    var a = partes(b);
-    if (!a) { setTimeout(function () { var x = partes(b); if (x && visivel(x.r)) { x.base = dados(x.f); atual = x; } }, 400); return; } /* há resultados que só nascem com o clique */
-    if (atual && atual.r === a.r) { marca(atual, false); a = atual; a.base = null; } else atual = a;
-    setTimeout(function () { if (atual === a && !a.aviso) a.base = dados(a.f); }, 400);
+    marca(atual, false);
+    clearTimeout(espera);
+    /* espera pelo cálculo: há resultados que só nascem com o clique e ferramentas que voltam a desenhar o formulário (tabelas de IRS) */
+    espera = setTimeout(function () {
+      espera = 0;
+      var x = partes(b.isConnected ? b : D.querySelector(BTN));
+      atual = x && visivel(x.r) ? x : null;
+      if (atual) atual.base = dados(atual.f);
+    }, 400);
   }
-  function confere() { if (!atual || atual.base === null) return; marca(atual, dados(atual.f) !== atual.base); }
+  function confere() { if (!espera && atual && atual.base !== null) marca(atual, dados(atual.f) !== atual.base); }
   function mudou(e) {
-    var f = e.target.closest && e.target.closest('form'); if (!f) return;
+    var f = e.target.closest && e.target.closest('form'); if (!f || espera) return;
     if (!atual || atual.f !== f) {
       /* resultado aberto por uma ligação partilhada: não houve clique, qualquer mudança conta */
       if (!e.isTrusted) return;
       var a = partes(f.querySelector(BTN)); if (!a || !visivel(a.r)) return;
+      marca(atual, false);
       a.base = ''; atual = a;
     }
     setTimeout(confere, 60);
