@@ -150,6 +150,8 @@
       a.aviso = D.createElement('div'); a.aviso.className = 'lfcc-aviso'; a.aviso.setAttribute('role', 'status');
       a.aviso.textContent = AVISO;
       a.r.insertBefore(a.aviso, a.r.firstChild);
+      var cs = getComputedStyle(a.r); /* sem o espaço do flex (reforma, impacto da Euribor) o aviso colava aos resultados */
+      if (!/flex|grid/.test(cs.display) || !(parseFloat(cs.rowGap) > 0)) a.aviso.style.marginBottom = '1rem';
       mudou = true;
     } else if (!on && a.aviso) { a.aviso.remove(); a.aviso = null; mudou = true; }
     if (on && !a.novo && a.b.textContent.trim() === 'Calcular') { a.b.textContent = 'Calcular novamente'; a.novo = true; }
