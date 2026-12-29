@@ -142,20 +142,19 @@
       .concat(all('.w-dropdown-toggle', f).map(function (t) { return t.textContent.trim(); }), all(PILL + ',[class*="-seg-btn"]', f).map(function (x) { return x.classList.contains('is-active') ? 1 : 0; })).join('|');
   }
   function marca(a, on) {
-    if (a && a.aviso && !a.aviso.isConnected) a.aviso = null; /* a ferramenta voltou a desenhar os resultados */
-    if (!a || on === !!a.aviso) return;
-    if (on) {
+    if (!a) return;
+    if (a.aviso && !a.aviso.isConnected) a.aviso = null; /* a ferramenta voltou a desenhar os resultados */
+    var mudou = false;
+    if (on && !a.aviso) {
       if (!visivel(a.r)) return;
       a.aviso = D.createElement('div'); a.aviso.className = 'lfcc-aviso'; a.aviso.setAttribute('role', 'status');
       a.aviso.textContent = AVISO;
       a.r.insertBefore(a.aviso, a.r.firstChild);
-      if (a.b.textContent.trim() === 'Calcular') { a.b.textContent = 'Calcular novamente'; a.novo = true; }
-    } else {
-      a.aviso.remove(); a.aviso = null;
-      if (a.novo && a.b.textContent.trim() === 'Calcular novamente') a.b.textContent = 'Calcular';
-      a.novo = false;
-    }
-    if (W.ScrollTrigger && W.ScrollTrigger.refresh) W.ScrollTrigger.refresh();
+      mudou = true;
+    } else if (!on && a.aviso) { a.aviso.remove(); a.aviso = null; mudou = true; }
+    if (on && !a.novo && a.b.textContent.trim() === 'Calcular') { a.b.textContent = 'Calcular novamente'; a.novo = true; }
+    else if (!on && a.novo) { if (a.b.textContent.trim() === 'Calcular novamente') a.b.textContent = 'Calcular'; a.novo = false; }
+    if (mudou && W.ScrollTrigger && W.ScrollTrigger.refresh) W.ScrollTrigger.refresh();
   }
   function prepara(b) {
     var a = partes(b);
