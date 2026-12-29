@@ -5,9 +5,13 @@
        inputmode="numeric" (lf-kit sem data-lfk-integer, tabelas de IRS, comparador de depósitos).
     2. Campos com cêntimos do calculadora-inputs.js (data-format="decimal-number-with-dot"): "1.500" dava 1,50.
        Um ponto seguido de três dígitos passa a contar como ponto dos milhares, a mesma regra do lf-kit.
+       Colar "1500.50" ou "1,500.50" dava 150.050: fica 1.500,50.
     3. Resultado anterior: nas calculadoras sem o lf-kit, mudar um dado depois de calcular mostra o aviso
        "Resultado anterior" e o botão passa a "Calcular novamente", como faz o LFK.calc. Repor os valores ou
        calcular outra vez tira o aviso.
+    4. Teclados de telemóvel que não enviam o keypress (Chrome no Android): o calculadora-inputs.js só guarda a
+       vírgula no keypress, por isso "3,5" dava 35 e "1500,50" dava 150.050 nos campos com decimais. A vírgula
+       passa a ficar. Sem efeito onde o keypress existe (computador, iPhone).
     É um remendo por cima do código de cada ferramenta: cada parte sai daqui quando a origem for corrigida. */
 (function () {
   'use strict';
@@ -55,6 +59,8 @@
     var v = el.value, agora = function () { var x = (el.id && D.getElementById(el.id)) || el; if (x.value === v && x.value) note(x, msg(x)); };
     setTimeout(agora, 0); setTimeout(agora, 500);
   }
+  /* o mesmo aviso, mas só depois de a ferramenta formatar o valor */
+  function logo(el) { setTimeout(function () { avisa((el.id && D.getElementById(el.id)) || el); }, 0); }
   /* s.r guarda o que foi mesmo escrito, para distinguir 1.500 (milhares) de 345.67 (cêntimos) ao sair do campo */
   function segue(el, k) {
     var s = st(el), i = el.selectionStart, f = el.selectionEnd, tudo = i === 0 && f === el.value.length;
@@ -62,12 +68,37 @@
   }
   D.addEventListener('beforeinput', function (e) {
     var el = e.target; if (!field(el)) return;
-    var t = e.data, s = st(el);
-    if (s.u && e.inputType === 'insertText' && /^[\d.,]$/.test(t)) { s.t = Date.now(); segue(el, t); } /* teclado do Android: não diz a tecla no keydown */
-    if (e.inputType === 'insertText' && t === ',') { e.preventDefault(); if (el.value) { s.c = 2; avisa(el); } return; }
-    if (e.inputType === 'insertText' && s.c > 0 && /^\d$/.test(t)) { e.preventDefault(); s.c--; return; }
-    if (e.inputType === 'insertText' && /^\d$/.test(t)) note(el, ''); /* valor novo: a nota do anterior sai */
-    if (e.inputType !== 'insertFromPaste' && e.inputType !== 'insertFromDrop') s.c = 0;
+    var t = e.data, s = st(el), tipo = e.inputType;
+    s.b = el.value;
+    if (tipo === 'insertCompositionText') { s.r = null; return; } /* o teclado está a compor: não dá para travar, resolve-se no input */
+    if (s.u && tipo === 'insertText' && /^[\d.,]$/.test(t)) { s.t = Date.now(); segue(el, t); } /* teclado do Android: não diz a tecla no keydown */
+    if (tipo === 'insertText' && t === ',') { if (e.cancelable) { e.preventDefault(); if (el.value) { s.c = 2; avisa(el); } } return; }
+    if (tipo === 'insertText' && s.c > 0 && /^\d$/.test(t)) { if (e.cancelable) { e.preventDefault(); s.c--; } return; }
+    if (tipo === 'insertText' && /^\d$/.test(t)) note(el, ''); /* valor novo: a nota do anterior sai */
+    if (tipo !== 'insertFromPaste' && tipo !== 'insertFromDrop') s.c = 0;
+  }, true);
+  /* O que o beforeinput não conseguiu travar: teclados que compõem os números e valores escritos de uma vez
+     (colar pela barra do teclado, ditado). Corre na janela, antes de a ferramenta e o lf-kit formatarem o campo. */
+  W.addEventListener('input', function (e) {
+    var el = e.target; if (!field(el) || !e.isTrusted) return;
+    var s = st(el), v = el.value, t = e.data, b = s.b, i, w;
+    s.b = null;
+    if (!/^insert(Text|CompositionText|ReplacementText)$/.test(e.inputType || '')) return;
+    if (typeof t === 'string' && t.length > 1 && e.inputType !== 'insertCompositionText') {
+      note(el, ''); s.c = 0;
+      if (t === v && (w = whole(t))) { el.value = w; logo(el); return; }
+    }
+    i = v.indexOf(',');
+    if (i >= 0) {
+      el.value = v.slice(0, i);
+      if (el.value) { s.c = Math.max(0, 2 - v.slice(i + 1).replace(/\D/g, '').length); logo(el); }
+      return;
+    }
+    if (s.c > 0) {
+      if (b != null && v.length > b.length && v.slice(0, b.length) === b && /^\d+$/.test(v.slice(b.length))) { el.value = b; s.c--; return; }
+      s.c = 0;
+    }
+    if (e.inputType === 'insertCompositionText') note(el, '');
   }, true);
   function put(el, v) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); avisa(el); }
   /* o calculadora-inputs.js bloqueia a vírgula e o ponto no keypress, antes do beforeinput: apanha-os no keydown */
@@ -111,6 +142,7 @@
     var el = e.target; if (!match(el, DEC) || e.ctrlKey || e.metaKey || e.altKey) return;
     var k = e.key === 'Decimal' ? '.' : e.key, s = st(el);
     if (k === 'Shift') return;
+    s.ime = k === 'Unidentified' || k === 'Process'; if (s.ime) return; /* teclado de telemóvel: ver a parte 4 */
     var fim = el.selectionStart === el.selectionEnd && el.selectionEnd === el.value.length;
     if (k === '.' && fim && /\d/.test(el.value) && el.value.indexOf(',') < 0) { s.p = 0; return; }
     if (s.p != null && fim && /^\d$/.test(k)) {
@@ -124,6 +156,54 @@
     s.p = null;
   }, true);
   D.addEventListener('focusout', function (e) { if (match(e.target, DEC)) st(e.target).p = null; }, true);
+  /* Texto com o ponto a fazer de vírgula ("1500.50", "1,500.50"): devolve "1500,50". Com três dígitos depois do
+     ponto ("1.500") devolve null, porque aí o ponto é o dos milhares e o calculadora-inputs.js já o trata. */
+  function centimos(t) {
+    var m = /^[\s€$]*(\d+|\d{1,3}(?:[,\s]\d{3})+)\.(\d{1,2})[\s€$]*$/.exec(String(t));
+    return m ? m[1].replace(/\D/g, '') + ',' + m[2] : null;
+  }
+  D.addEventListener('paste', function (e) {
+    var el = e.target; if (!match(el, DEC)) return;
+    var t = (e.clipboardData || W.clipboardData); t = t && t.getData('text');
+    var c = t && centimos(t); if (!c) return;
+    e.preventDefault(); e.stopPropagation();
+    st(el).p = null;
+    el.value = c; el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, true);
+
+  /* ---- 4. vírgula sem keypress ----
+     No computador e no iPhone o calculadora-inputs.js põe a vírgula no keypress. O Chrome no Android não envia esse
+     evento para o teclado do ecrã: a vírgula chegava ao input no fim do valor ("3,") e o formatador deitava-a fora.
+     Aqui fica guardada, como faz o keypress. Nos campos com cêntimos o ponto segue a regra da parte 2. */
+  var VIRG = DEC + ',[data-format="decimal-number"]';
+  W.addEventListener('input', function (e) {
+    var el = e.target; if (!e.isTrusted || !match(el, VIRG)) return;
+    var s = st(el), v = el.value, t = e.data, tipo = e.inputType || '', c, m;
+    s.q = 0;
+    if (!/^insert(Text|CompositionText|ReplacementText)$/.test(tipo)) { if (s.ime) s.p = null; return; }
+    if (typeof t === 'string' && t.length > 1 && tipo !== 'insertCompositionText') { /* valor escrito de uma vez */
+      s.p = null;
+      if (t === v && match(el, DEC) && (c = centimos(t))) el.value = c;
+      return;
+    }
+    if (s.p != null && (s.ime || tipo === 'insertCompositionText')) { /* depois de um ponto: o terceiro dígito mostra que era o dos milhares */
+      m = /^[\d.]*\d,(\d*)$/.exec(v);
+      if (m && m[1].length > 2) { s.p = null; el.value = v.replace(/\D/g, ''); return; }
+      if (m) return;
+      s.p = null;
+    }
+    t = typeof t === 'string' ? t.slice(-1) : ''; /* numa composição o data traz a palavra toda */
+    if ((t !== ',' && t !== '.') || v.slice(-1) !== t || !/\d/.test(v)) return;
+    if (el.selectionStart !== v.length || el.selectionEnd !== v.length) return;
+    s.q = t === '.' && match(el, DEC) && v.indexOf(',') < 0 ? 2 : 1;
+  }, true);
+  D.addEventListener('input', function (e) {
+    var el = e.target, s; if (!e.isTrusted || !match(el, VIRG)) return;
+    s = st(el);
+    /* só quando o formatador deitou mesmo fora o separador que foi escrito */
+    if (s.q && el.value && !/[.,]/.test(el.value.replace(/\.(?=\d)/g, ''))) { el.value += ','; if (s.q === 2) s.p = 0; }
+    s.q = 0;
+  });
 
   /* ---- 3. resultado anterior ----
      Compara os dados com os do último cálculo, como o LFK.calc: repor o valor tira o aviso.
