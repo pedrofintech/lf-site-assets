@@ -151,6 +151,11 @@ async function run() {
     assert(rate.value==='12.50','Taxa editada após mudar de tab');
     await selectSite(0);
     assert(rate.value==='12,50','Precisão da taxa ao regressar à LF');
+    // Colar com o ponto a fazer de vírgula: um ou dois dígitos depois do ponto são cêntimos.
+    for (const [pasted,expected] of [['1500.50','1.500,50'],['1,500.50','1.500,50'],['0.5','0,5'],['1.500','1.500'],['1.500,50','1.500,50'],['1500,50','1.500,50']]) {
+      enter(rate,pasted); assert(rate.value===expected,'Colar '+pasted+' deu '+rate.value);
+    }
+    enter(rate,'12,50');
   });
   const active = () => get('.lfk-step.is-current');
   const answer = i => { const b=active().querySelectorAll('button')[i]; b.focus(); b.click(); };
