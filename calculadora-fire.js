@@ -3,6 +3,11 @@
 // grafico. Os calculos sao os da versao 56a2874 (com o limite de 100 anos do
 // QA 11b7020), sem alteracoes - mudou apenas a ordem em que o DOM e
 // atualizado. Animacao do grafico desligada como nas outras calculadoras.
+//
+// Inflacao (dez 2026): campo opcional #Inflacao. O Valor FIRE passa a ser a
+// despesa anual a dividir pela rentabilidade real depois de imposto e a
+// acumulacao usa a rentabilidade real, tudo em euros de hoje. Texto do tempo
+// ate a reforma corrigido para 0 anos e 1 ano.
 
 // Corre fn depois do proximo paint. Um clique novo antes de fn correr cancela
 // o anterior, para nunca desenhar resultados desatualizados.
@@ -41,15 +46,38 @@ $(document).ready(function () {
       $("#Investimento-Mensal").val()
     );
     const investimentoMensal = parseFormattedNumber($("#Anos").val());
-    const taxaRentabilidadeAnual =
+    const taxaNominalAnual =
       parseFloat($("#Anos-2").val().replace(",", ".")) / 100;
     const taxaImposto = parseFloat($("#Taxa").val().replace(",", ".")) / 100; // Taxa de imposto
+
+    // Inflacao (campo #Inflacao). Sem o campo na pagina, ou com 0, os
+    // resultados sao exatamente os da versao anterior. Com inflacao, todos os
+    // valores passam a estar em euros de hoje (poder de compra atual).
+    const campoInflacao = $("#Inflacao");
+    const taxaInflacao = campoInflacao.length
+      ? (parseFloat(String(campoInflacao.val()).replace(",", ".")) || 0) / 100
+      : 0;
+    // Rentabilidade real (acima da inflacao), usada na fase de acumulacao.
+    const taxaRentabilidadeAnual =
+      taxaInflacao > 0
+        ? (1 + taxaNominalAnual) / (1 + taxaInflacao) - 1
+        : taxaNominalAnual;
+    // Rentabilidade real depois de imposto: o imposto incide sobre o ganho
+    // nominal e so depois se desconta a inflacao.
+    const taxaLiquidaReal =
+      taxaInflacao > 0
+        ? (1 + taxaNominalAnual * (1 - taxaImposto)) / (1 + taxaInflacao) - 1
+        : taxaNominalAnual * (1 - taxaImposto);
     const taxaMensal = taxaRentabilidadeAnual / 12;
+
+    if (taxaInflacao > 0 && !(taxaLiquidaReal > 0)) {
+      alert("Com estes valores, a rentabilidade depois de imposto não supera a inflação. Aumenta a rentabilidade esperada ou reduz a inflação.");
+      return;
+    }
 
     // Calcular valor FIRE
     const valorMensalDesejado = parseFormattedNumber($("#Taxa-2").val());
-    const valorFire =
-      (valorMensalDesejado * 12) / (taxaRentabilidadeAnual * (1 - taxaImposto));
+    const valorFire = (valorMensalDesejado * 12) / taxaLiquidaReal;
 
     let idade = idadeAtual;
     let montanteInicial = investimentoInicial;
@@ -89,7 +117,7 @@ $(document).ready(function () {
       totalJurosAcumulados += jurosAno;
 
       // Calcular valor líquido mensal
-      const valorLiquidoMensal = montanteTotal * taxaMensal * (1 - taxaImposto);
+      const valorLiquidoMensal = (montanteTotal * taxaLiquidaReal) / 12;
 
       // Guardar histórico
       historico.push({
@@ -126,7 +154,11 @@ $(document).ready(function () {
     $("[retirement-age]").text(`${retirementAge} anos`);
     $("[retirement-year]").text(`${retirementYear}`);
     $("[retirement-time-left]").text(
-      `Estás a ${yearsToRetirement} anos da tua reforma antecipada, aos ${retirementAge} anos.`
+      yearsToRetirement === 0
+        ? `Já tens o património necessário para a tua reforma antecipada, aos ${retirementAge} anos.`
+        : `Estás a ${yearsToRetirement} ${
+            yearsToRetirement === 1 ? "ano" : "anos"
+          } da tua reforma antecipada, aos ${retirementAge} anos.`
     );
 
     // ---------------------------------------------------------------------
