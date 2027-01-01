@@ -1,5 +1,5 @@
 {
- "verificado": "15 de dezembro de 2026",
+ "verificado": "1 de janeiro de 2027",
  "comparar": {
   "particular": [
    "revolut",
@@ -329,12 +329,6 @@
      "w": 1,
      "i": "usr",
      "s": "A Conta Bankinter Online sem comissões é só para novos clientes"
-    },
-    {
-     "t": "100€ para casais",
-     "w": 0,
-     "s": "O cônjuge de um cliente que abra conta como 1.º titular até 31/12/2026 recebe 100€ brutos, com 1.000€ na conta durante 6 meses. Se nenhum dos dois for cliente, o casal recebe 100€ uma só vez. Código CASALBK26",
-     "ate": "2026-12-31"
     }
    ],
    "premio": {
@@ -894,7 +888,7 @@
     "mbway": false,
     "cartaoFisico": true,
     "cartaoGratis": true,
-    "jurosMax": 3.11,
+    "jurosMax": 3.0,
     "numerario": false,
     "garantia": "NL",
     "aberturaOnline": true,
@@ -955,8 +949,8 @@
      "s": "Os juros são pagos nas contas poupança"
     },
     "poupanca": {
-     "v": "3,11% TANB",
-     "s": "Todo o saldo até ao 1.º recálculo (1/1 ou 1/7). Depois 3,11% acima do teu limiar e, abaixo dele, 1,26% a partir de 1/1/2027. Juros semanais, até 100.000€"
+     "v": "3,00% TANB",
+     "s": "Todo o saldo até ao 1.º recálculo (1/1 ou 1/7). Depois 3,00% acima do teu limiar e 1,26% abaixo dele. Juros semanais, até 100.000€"
     },
     "investir": {
      "v": "Ações, ETFs e cripto",
@@ -1095,7 +1089,7 @@
     },
     "investir": {
      "v": "Ações, ETFs e cripto",
-     "s": "Também um fundo monetário (Flexible Cash Fund), com capital em risco"
+     "s": "Também um fundo monetário (Flexible Cash Fund), com capital em risco. Desde 1 de janeiro de 2027 tem uma comissão de serviço de 0,30% no plano Standard"
     },
     "garantia": {
      "v": "Até 100.000€",
@@ -1140,13 +1134,11 @@
      "t": "Cartão grátis no 1.º ano",
      "w": 0,
      "i": "card",
-     "s": "Best Visa Debit grátis no 1.º ano para cartões pedidos até 31/12/2026. Depois, 21,84€ por ano",
-     "ate": "2026-12-31"
+     "s": "Best Visa Debit grátis no 1.º ano para o 1.º titular de contas novas. Depois, 21,84€ por ano"
     }
    ],
    "promo": {
     "m": 12,
-    "ate": "2026-12-31",
     "t": "0€ no 1.º ano"
    },
    "ab": {
@@ -1196,7 +1188,7 @@
     },
     "cartao": {
      "v": "Grátis no 1.º ano",
-     "s": "Best Visa Debit: grátis no 1.º ano para pedidos até 31/12/2026, depois 21€/ano + IS (21,84€). Grátis com a Conta Digital Ordenado"
+     "s": "Best Visa Debit: grátis no 1.º ano para o 1.º titular de contas novas, depois 21€/ano + IS (21,84€). Grátis com a Conta Digital Ordenado"
     },
     "credito": {
      "v": "Sim, 22€/ano + IS",
@@ -1715,15 +1707,7 @@
      "v": "Telefone 24 horas",
      "s": "217 900 790, todos os dias. Assistente digital no site"
     }
-   },
-   "tags": [
-    {
-     "t": "50€ para novos clientes",
-     "w": 0,
-     "s": "Para contas abertas na app ou na agência até 31/12/2026 com a Conta Caixa S, M ou Azul. Exige depósito de 50€ e, em 30 dias, 3 movimentos acima de 5€ ou 1 débito direto ativo",
-     "ate": "2026-12-31"
-    }
-   ]
+   }
   },
   {
    "id": "abanca",
@@ -1914,8 +1898,8 @@
      "t": "Oferta na adesão online",
      "w": 0,
      "i": "cal",
-     "s": "5€ + IS (5,20€) por mês nos primeiros 3 meses para quem aderir no site até 31/12/2026. Depois, 8,32€ por mês",
-     "ate": "2026-12-31"
+     "s": "5€ + IS (5,20€) por mês nos primeiros 3 meses para quem aderir no site até 31/03/2027. Depois, 8,32€ por mês",
+     "ate": "2027-03-31"
     }
    ],
    "premio": {
@@ -1981,7 +1965,7 @@
    "t": {
     "manut": {
      "v": "8,32€/mês",
-     "s": "Com IS. Desce até 5,20€ com ordenado ou pensão de pelo menos 750€, extrato digital e 100€ por mês em compras a crédito. 5,20€ nos primeiros 3 meses para quem aderir no site até 31/12/2026. Conta Base: 6,24€"
+     "s": "Com IS. Desce até 5,20€ com ordenado ou pensão de pelo menos 750€, extrato digital e 100€ por mês em compras a crédito. 5,20€ nos primeiros 3 meses para quem aderir no site até 31/03/2027. Conta Base: 6,24€"
     },
     "cartao": {
      "v": "Incluído (2 cartões)",
@@ -2084,10 +2068,10 @@
      "s": "Sem comissão de manutenção nos primeiros 6 meses se abrires a conta online. Depois, 8,94€ por mês"
     },
     {
-     "t": "50€ com o código NATAL50",
+     "t": "50€ em pontos com VIAJAR50",
      "w": 0,
-     "s": "Para novos clientes que abram a conta online com o código NATAL50 até 30/12/2026. Exige cartão de débito ativo, uma transferência única de 150€ em 30 dias e 12 meses de permanência",
-     "ate": "2026-12-30"
+     "s": "Para novos clientes que abram a Conta Santander Mais online com o código VIAJAR50 até 01/02/2027. Recebes 50€ em pontos Santander Rewards com um depósito ou transferência única de 50€ em 30 dias. 12 meses de permanência",
+     "ate": "2027-02-01"
     }
    ],
    "promo": {
@@ -2096,8 +2080,8 @@
    },
    "premio": {
     "t": "Até 1.000€ em pontos ou 500€",
-    "s": "1.000€ em pontos Santander Rewards (750€ com o ordenado e 250€ com 1 débito direto) ou 500€ na conta, com ordenado desde 1.200€. 100€ na conta com ordenado de 850€ a 1.199€. Só novos clientes, fidelização de 25 meses. Contas abertas até 30/12/2026.",
-    "ate": "2026-12-30",
+    "s": "1.000€ em pontos Santander Rewards (750€ com o ordenado e 250€ com 1 débito direto) ou 500€ na conta, com ordenado desde 1.200€. 100€ na conta com ordenado de 850€ a 1.199€. Só novos clientes, fidelização de 25 meses. Contas abertas até 25/02/2027.",
+    "ate": "2027-02-25",
     "url": "https://www.santander.pt/contas/domiciliar-ordenado"
    },
    "ab": {
@@ -2119,10 +2103,10 @@
      "src": "https://www.santander.pt/pdfs/particulares/contas/conta-jovem/BST-IE-50008945.pdf",
      "tags": [
       {
-       "t": "30€ com o código NATAL30",
+       "t": "30€ em pontos com VIAJAR30",
        "w": 0,
-       "s": "Dos 18 aos 26 anos, para novos clientes que abram a Conta Jovem online com o código NATAL30 até 30/12/2026. Exige cartão de débito ativo, uma transferência única de 30€ em 30 dias e 12 meses de permanência",
-       "ate": "2026-12-30"
+       "s": "Dos 18 aos 26 anos, para novos clientes que abram a Conta Jovem online com o código VIAJAR30 até 01/02/2027. Recebes 30€ em pontos Santander Rewards com um depósito ou transferência única de 30€ em 30 dias. 12 meses de permanência",
+       "ate": "2027-02-01"
       }
      ]
     },
@@ -2141,8 +2125,8 @@
       {
        "t": "Oferta de 20€ na poupança",
        "w": 0,
-       "s": "Ao abrir a primeira conta e fazer um Depósito Jovem de 20€, recebe mais 20€ para a poupança. Até 31/12/2026",
-       "ate": "2026-12-31"
+       "s": "Ao abrir a primeira conta e fazer um Depósito Jovem de 20€, recebe mais 20€ para a poupança. Até 31/03/2027",
+       "ate": "2027-03-31"
       }
      ]
     },
@@ -2418,8 +2402,8 @@
    },
    "premio": {
     "t": "300€ em Cartão Continente",
-    "s": "Para novos clientes com 18 ou mais anos e ordenado líquido desde 900€ no Plano Livre, Valor ou Mais. Domiciliação durante 24 meses. Até 31/12/2026.",
-    "ate": "2026-12-31",
+    "s": "Para novos clientes com 18 ou mais anos e ordenado líquido desde 900€ no Plano Livre, Valor ou Mais. Domiciliação durante 24 meses. Até 31/01/2027.",
+    "ate": "2027-01-31",
     "url": "https://www.bancobpi.pt/campanha-domiciliar-ordenado"
    },
    "ab": {
@@ -2443,8 +2427,8 @@
       {
        "t": "50€ na abertura pela app",
        "w": 0,
-       "s": "Para novos clientes com 18 ou mais anos que abram um Plano BPI na BPI App e adiram à campanha até 31/12/2026. Permanência de 12 meses",
-       "ate": "2026-12-31"
+       "s": "Para novos clientes com 18 ou mais anos que abram um Plano BPI e adiram à BPI App até 31/01/2027. Abertura mínima de 25€ e permanência de 12 meses",
+       "ate": "2027-01-31"
       }
      ]
     },
@@ -2567,8 +2551,8 @@
     {
      "t": "50€ na abertura pela app",
      "w": 0,
-     "s": "Para novos clientes com 18 ou mais anos que abram um Plano BPI na BPI App e adiram à campanha até 31/12/2026. Permanência de 12 meses",
-     "ate": "2026-12-31"
+     "s": "Para novos clientes com 18 ou mais anos que abram um Plano BPI e adiram à BPI App até 31/01/2027. Abertura mínima de 25€ e permanência de 12 meses",
+     "ate": "2027-01-31"
     }
    ]
   },
@@ -3040,20 +3024,6 @@
     "label": "Ir para a CGD",
     "href": "https://www.cgd.pt/Empresas/Gestao_corrente/Pages/Conta-Caixa-Business.aspx"
    },
-   "tags": [
-    {
-     "t": "Oferta para micro e PME",
-     "w": 0,
-     "i": "cal",
-     "s": "Para micro e PME que abram ou reativem conta até 31/12/2026. Depois, 8,32€ por mês",
-     "ate": "2026-12-31"
-    }
-   ],
-   "promo": {
-    "m": 12,
-    "ate": "2026-12-31",
-    "t": "0€ nos primeiros 12 meses"
-   },
    "src": "https://www.cgd.pt/Precario/Documents/9.pdf",
    "f": {
     "custoAno": 99.84,
@@ -3077,7 +3047,7 @@
     },
     "manut": {
      "v": "8,32€ por mês (IS incluído)",
-     "s": "8€ + IS. Clientes Caixa TOP ou com conta de fundos PRR pagam metade. Até 31/12/2026, 0€ durante 12 meses para micro e PME que abram ou reativem conta"
+     "s": "8€ + IS. Clientes Caixa TOP ou com conta de fundos PRR pagam metade"
     },
     "outrosPlanos": {
      "v": "Business+ 14,56€, Corporate 41,60€",
@@ -3183,7 +3153,7 @@
     },
     "manut": {
      "v": "15€ por mês + IS",
-     "s": "15,60€ com IS. Na abertura online, 7,5€ + IS nos primeiros 6 meses. Campanha novas empresas até 31/12/2026: 1€/mês nos primeiros 6 meses e 9€ + IS até ao 24.º mês após a constituição, só para sociedades"
+     "s": "15,60€ com IS. Na abertura online, 7,5€ + IS nos primeiros 6 meses"
     },
     "outrosPlanos": {
      "v": "M Empresa Premium 25€ + IS",
@@ -3248,16 +3218,7 @@
      "v": "211 130 300",
      "s": "Dias úteis, das 8h30 às 17h30. Também gestor e balcões"
     }
-   },
-   "tags": [
-    {
-     "t": "1€/mês nos primeiros 6 meses",
-     "w": 0,
-     "i": "cal",
-     "s": "Campanha para novas empresas que abram conta online e adiram à Solução M Empresa até 31/12/2026. Depois, 9€ + IS até ao 24.º mês e 15€ + IS a seguir",
-     "ate": "2026-12-31"
-    }
-   ]
+   }
   },
   {
    "id": "montepio-empresas",
