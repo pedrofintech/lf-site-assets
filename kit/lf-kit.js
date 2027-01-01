@@ -23,6 +23,8 @@
    Se a pagina ainda nao tiver Chart.js, este ficheiro carrega a mesma versao que o site usa. */
 (function () {
   var CHART_SRC = "https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js";
+  /* pasta deste ficheiro: serve para ir buscar a marca de agua das imagens descarregadas (img/marca-agua-lf.svg) */
+  var KIT_BASE = document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/[^\/]*$/, "") : "";
   var loading = null;
   function ready() {
     if (window.Chart) return Promise.resolve(window.Chart);
@@ -290,9 +292,10 @@
     });
   }
 
-  /* opts: {labels, datasets:[{label, data, color?}], money?, maxTicks?} */
+  /* opts: {labels, datasets:[{label, data, color?}], title?, money?, maxTicks?} */
   function line(canvas, o) {
     var f = fontFamily(canvas), pal = palette(canvas), money = o.money || fmt;
+    var titleFont = { family: f, size: 13, weight: "500", letterSpacing: "-0.0125em" };
     var tick = { color: css(canvas, "--lfk-text-3", "#4F5969"), font: { family: f, size: 11 } };
     return make(canvas, {
       type: "line",
@@ -306,7 +309,9 @@
       options: {
         responsive: true, maintainAspectRatio: false, animation: false,
         interaction: { mode: "index", intersect: false },
+        layout: { padding: { top: o.title ? 20 : 0 } },
         plugins: {
+          title: { display: !!o.title, text: o.title || "", align: "start", color: css(canvas, "--lfk-text-2", "#3A4454"), font: titleFont, padding: { top: 0, bottom: 25 } },
           legend: { display: o.datasets.length > 1, position: "bottom", labels: { usePointStyle: true, pointStyle: "circle", padding: 20, color: css(canvas, "--lfk-text-2", "#3A4454"), font: { family: f, size: 12, weight: "500" } } },
           tooltip: tooltip(canvas, {
             padding: 10, boxWidth: 8, boxHeight: 8, boxPadding: 6,
@@ -506,6 +511,22 @@
       }
       render(); close(); t.focus();
     }
+    /* Escrever com a lista em foco salta para a primeira opcao que comeca por essas letras, como num <select>
+       nativo (sem acentos nem maiusculas). Faz falta em listas longas, por exemplo de concelhos. */
+    var typed = "", typedTimer = null;
+    function plain(v) { return String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function search(ch) {
+      clearTimeout(typedTimer);
+      typed += plain(ch);
+      typedTimer = setTimeout(function () { typed = ""; }, 800);
+      for (var i = 0; i < sel.options.length; i++) {
+        if (available(i) && plain(sel.options[i].text).indexOf(typed) === 0) {
+          if (!dd.classList.contains("is-open")) open();
+          setActive(i, 1);
+          return;
+        }
+      }
+    }
     dd.__lfkClose = close;
     dd.addEventListener("focusout", function (e) {
       if (e.relatedTarget && !dd.contains(e.relatedTarget)) close();
@@ -518,10 +539,11 @@
         var direction = e.key === "ArrowDown" ? 1 : -1;
         if (!isOpen) open(); else setActive(active + direction, direction);
       }
-      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (isOpen && active >= 0) pick(active); else open(); }
+      else if (e.key === "Enter" || (e.key === " " && !typed)) { e.preventDefault(); if (isOpen && active >= 0) pick(active); else open(); }
       else if (e.key === "Escape" || e.key === "Tab") { if (isOpen) close(); }
       else if (e.key === "Home" && isOpen) { e.preventDefault(); setActive(0, 1); }
       else if (e.key === "End" && isOpen) { e.preventDefault(); setActive(-1, -1); }
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); search(e.key); }
     });
     sel.addEventListener("change", render);
     sel.classList.add("lfk-dd-native");
@@ -559,40 +581,81 @@
     a.href = canvas.toDataURL("image/png"); a.download = slug(name) + ".png";
     document.body.appendChild(a); a.click(); a.remove();
   }
+  /* Marca de agua das imagens descarregadas, igual a das calculadoras antigas (logotipo cinzento, 158 x 13).
+     So existe na Literacia Financeira. E carregada antes do clique, porque o download tem de ser sincrono. */
+  var MARK = { w: 158, h: 13, img: null, asked: false };
+  function watermark(el) {
+    if (MARK.asked || !KIT_BASE || !el || !el.closest || !el.closest(".lfk-literacia")) return;
+    MARK.asked = true;
+    fetch(KIT_BASE + "img/marca-agua-lf.svg").then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (svg) {
+      var img = new Image();
+      img.onload = function () { MARK.img = img; };
+      img.src = URL.createObjectURL(new Blob([svg.replace("<svg ", '<svg width="' + MARK.w + '" height="' + MARK.h + '" ')], { type: "image/svg+xml;charset=utf-8" }));
+    }).catch(function () {});
+  }
   function chartImage(canvas) {
-    var pad = 24 * 2, out = document.createElement("canvas");
-    out.width = canvas.width + pad * 2; out.height = canvas.height + pad * 2;
-    var c = out.getContext("2d");
+    var ratio = canvas.clientWidth ? canvas.width / canvas.clientWidth : 2;
+    var chart = canvas.__lfkChart, mark = MARK.img && canvas.closest(".lfk-literacia") ? MARK.img : null;
+    /* como nas calculadoras antigas, a marca fica no canto superior direito, ao lado do titulo do grafico;
+       num grafico sem espaco livre no topo, ganha uma faixa propria por cima */
+    var free = chart && chart.chartArea ? chart.chartArea.top : 0;
+    var mw = Math.min(MARK.w, Math.round((canvas.clientWidth || MARK.w * 2) * 0.42)), mh = mw * MARK.h / MARK.w;
+    var pad = 24 * 2, out = document.createElement("canvas"), c = out.getContext("2d");
+    var title = chart && chart.options.plugins.title && chart.options.plugins.title.display ? String(chart.options.plugins.title.text) : "", tw = 0;
+    if (title) { c.font = "500 13px " + fontFamily(canvas); tw = c.measureText(title).width; }
+    var band = mark && (free < mh + 6 || tw + mw + 16 > canvas.clientWidth) ? Math.round((mh + 12) * ratio) : 0;
+    out.width = canvas.width + pad * 2; out.height = canvas.height + pad * 2 + band;
+    c = out.getContext("2d");
     c.fillStyle = "#ffffff"; c.fillRect(0, 0, out.width, out.height);
-    c.drawImage(canvas, pad, pad);
+    c.drawImage(canvas, pad, pad + band);
+    if (mark) c.drawImage(mark, pad + canvas.width - mw * ratio, pad, mw * ratio, mh * ratio);
     return out;
   }
   /* Desenha a tabela numa imagem com o estilo do kit (cabecalho cinzento, linhas #e9ecf1, Inter 14px) */
   function tableImage(table) {
     var el = table.tagName === "TABLE" ? table : table.querySelector("table");
     var rows = Array.prototype.map.call(el.rows, function (r) { return Array.prototype.map.call(r.cells, function (c) { return c.textContent.trim(); }); });
+    /* linhas a negrito na pagina (totais) saem a negrito na imagem */
+    var strong = Array.prototype.map.call(el.rows, function (r) {
+      var cell = r.cells[0]; if (!cell) return false;
+      return parseInt(getComputedStyle(cell.querySelector("b,strong") || cell).fontWeight, 10) >= 600;
+    });
     var head = el.tHead ? el.tHead.rows.length : 1;
-    var f = fontFamily(el), S = 2, P = 12, LH = 20, pad = 24;
+    var f = fontFamily(el), S = 2, P = 12, LH = 20, pad = 24, RH = LH + P * 2;
+    var mark = MARK.img && el.closest(".lfk-literacia") ? MARK.img : null, gap = mark ? 24 + MARK.h : 0;
     var probe = document.createElement("canvas").getContext("2d");
     var widths = [];
+    function font(ri) { return (ri < head ? "500 " : strong[ri] ? "600 " : "400 ") + "14px " + f; }
     rows.forEach(function (r, ri) {
-      probe.font = (ri < head ? "500 " : "400 ") + "14px " + f;
+      probe.font = font(ri);
       r.forEach(function (v, i) { widths[i] = Math.max(widths[i] || 0, Math.ceil(probe.measureText(v).width) + P * 2); });
     });
-    var W = widths.reduce(function (a, b) { return a + b; }, 0) + pad * 2, H = rows.length * (LH + P * 2) + pad * 2;
+    var inner = widths.reduce(function (a, b) { return a + b; }, 0);
+    /* a tabela nunca fica mais estreita do que a marca de agua */
+    if (mark && inner < MARK.w + P * 2) { widths[widths.length - 1] += MARK.w + P * 2 - inner; inner = MARK.w + P * 2; }
+    var W = inner + pad * 2, H = rows.length * RH + pad * 2 + gap;
     var out = document.createElement("canvas"); out.width = W * S; out.height = H * S;
     var c = out.getContext("2d"); c.scale(S, S);
     c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
     c.textBaseline = "middle";
     var y = pad, line = css(el, "--lfk-border-2", "#e9ecf1");
     rows.forEach(function (r, ri) {
-      var x = pad, h = LH + P * 2;
-      c.font = (ri < head ? "500 " : "400 ") + "14px " + f;
+      var x = pad;
+      c.font = font(ri);
       c.fillStyle = ri < head ? css(el, "--lfk-text-3", "#4f5969") : css(el, "--lfk-text", "#202432");
-      r.forEach(function (v, i) { c.fillText(v, x + P, y + h / 2); x += widths[i]; });
-      if (ri >= head) { c.fillStyle = line; c.fillRect(pad, y + h - 1, W - pad * 2, 1); }
-      y += h;
+      r.forEach(function (v, i) { c.fillText(v, x + P, y + RH / 2); x += widths[i]; });
+      if (ri >= head && ri < rows.length - 1) { c.fillStyle = line; c.fillRect(pad, y + RH - 1, inner, 1); }
+      y += RH;
     });
+    /* moldura arredondada a volta do corpo, como na tabela da pagina */
+    var bodyRows = rows.length - head;
+    if (bodyRows > 0) {
+      var bx = pad + 0.5, by = pad + head * RH + 0.5, bw = inner - 1, bh = bodyRows * RH - 1, rad = 8;
+      c.strokeStyle = line; c.lineWidth = 1; c.beginPath();
+      c.moveTo(bx + rad, by); c.arcTo(bx + bw, by, bx + bw, by + bh, rad); c.arcTo(bx + bw, by + bh, bx, by + bh, rad);
+      c.arcTo(bx, by + bh, bx, by, rad); c.arcTo(bx, by, bx + bw, by, rad); c.closePath(); c.stroke();
+    }
+    if (mark) c.drawImage(mark, Math.round((W - MARK.w) / 2), y + 24, MARK.w, MARK.h);
     return out;
   }
   function formFields(form) {
@@ -658,6 +721,7 @@
     }
     var tog = m.querySelector(".lfk-menu-toggle"), list = m.querySelector(".lfk-menu-list");
     var items = Array.from(list.querySelectorAll("[data-lfk-action]"));
+    if (d.chart || d.table) { watermark(m); tog.addEventListener("pointerenter", function () { watermark(m); }); tog.addEventListener("focus", function () { watermark(m); }); }
     tog.setAttribute("aria-controls", ensureId(list));
     list.setAttribute("role", "menu");
     list.setAttribute("aria-labelledby", ensureId(tog));
@@ -884,7 +948,7 @@
      - No fim chama ScrollTrigger.refresh() porque a altura da pagina mudou. */
   /* [texto do botao, aviso, texto do botao com dados alterados] */
   var STALE = {
-    "pt-PT": ["Calcular", "Resultado anterior. Volta a calcular para atualizares os valores.", "Calcular novamente"],
+    "pt-PT": ["Calcular", "Resultado anterior. Clica em \"Calcular novamente\" para atualizares os valores.", "Calcular novamente"],
     "pt-BR": ["Calcular", "Resultado anterior. Calcule novamente para atualizar os valores.", "Calcular novamente"],
     "en-EU": ["Calculate", "Previous result. Calculate again to update the values.", "Calculate again"],
     "nl-NL": ["Berekenen", "Vorig resultaat. Bereken opnieuw om de waarden bij te werken.", "Opnieuw berekenen"],
