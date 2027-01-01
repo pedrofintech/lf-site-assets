@@ -894,7 +894,7 @@
     "mbway": false,
     "cartaoFisico": true,
     "cartaoGratis": true,
-    "jurosMax": 3.11,
+    "jurosMax": 3.00,
     "numerario": false,
     "garantia": "NL",
     "aberturaOnline": true,
@@ -955,8 +955,8 @@
      "s": "Os juros são pagos nas contas poupança"
     },
     "poupanca": {
-     "v": "3,11% TANB",
-     "s": "Todo o saldo até ao 1.º recálculo (1/1 ou 1/7). Depois 3,11% acima do teu limiar e, abaixo dele, 1,26% a partir de 1/1/2027. Juros semanais, até 100.000€"
+     "v": "3,00% TANB",
+     "s": "Todo o saldo até ao 1.º recálculo (1/1 ou 1/7). Depois 3,00% acima do teu limiar e 1,26% abaixo dele. Juros semanais, até 100.000€"
     },
     "investir": {
      "v": "Ações, ETFs e cripto",
