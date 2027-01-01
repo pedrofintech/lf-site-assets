@@ -1031,12 +1031,27 @@
         if (res && res.hidden) return;
         if (window.ScrollTrigger && window.ScrollTrigger.refresh) window.ScrollTrigger.refresh();
         if (!res || o.scroll === false) return;
-        var top = Math.max(0, res.getBoundingClientRect().top + window.pageYOffset - 100);
+        var top = Math.max(0, res.getBoundingClientRect().top + window.pageYOffset - headerOffset());
         if (window.lenis && typeof window.lenis.scrollTo === "function") window.lenis.scrollTo(top);
         else if (document.documentElement.classList.contains("lenis")) window.scrollTo(0, top);
         else { try { window.scrollTo({ top: top, behavior: "smooth" }); } catch (err) { window.scrollTo(0, top); } }
       }, 0);
     });
+  }
+
+  /* ---------- Espaco para o cabecalho fixo: os resultados param 12px abaixo dele. Os cartoes tem 24px entre si,
+     por isso o cartao anterior fica todo escondido atras do cabecalho. Sem cabecalho fixo, ficam os 100px de antes. ---------- */
+  function headerOffset() {
+    var node = document.elementFromPoint(window.innerWidth / 2, 4);
+    while (node && node !== document.body && node !== document.documentElement) {
+      var pos = getComputedStyle(node).position;
+      if (pos === "fixed" || pos === "sticky") {
+        var box = node.getBoundingClientRect();
+        if (box.top <= 4 && box.bottom > 0 && box.bottom < 200) return Math.round(box.bottom) + 12;
+      }
+      node = node.parentElement;
+    }
+    return 100;
   }
 
   /* ---------- Hover do botao principal: se sair igual ao botao (EUPF), usa o cinzento do site, como no "Calcular" live ---------- */
