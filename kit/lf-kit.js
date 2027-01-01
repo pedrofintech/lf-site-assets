@@ -417,8 +417,18 @@
       more.appendChild(btn);
       el.appendChild(more);
       btn.onclick = function (event) {
+        var before = btn.getBoundingClientRect().top;
         open = !open;
         draw();
+        /* Ao recolher com o rato ou o dedo, a pagina encolhe. O botao fica no mesmo sitio do ecra, num so passo e
+           pelo Lenis quando o site o usa: sem saltar para o fundo da pagina nem percorrer a lista toda a animar. */
+        if (!open && event.detail) {
+          var top = Math.max(0, window.pageYOffset + btn.getBoundingClientRect().top - before);
+          if (window.lenis && typeof window.lenis.scrollTo === "function") {
+            if (typeof window.lenis.resize === "function") window.lenis.resize();
+            window.lenis.scrollTo(top, { immediate: true, force: true });
+          } else window.scrollTo(0, top);
+        }
         if (window.ScrollTrigger && window.ScrollTrigger.refresh) window.ScrollTrigger.refresh();
         if (!event.detail) {
           requestAnimationFrame(function () {
@@ -426,8 +436,6 @@
             var bounds = btn.getBoundingClientRect();
             if (bounds.top < 0 || bounds.bottom > window.innerHeight) btn.scrollIntoView({ block: "nearest" });
           });
-        } else if (!open) {
-          window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 100, behavior: "smooth" });
         }
       };
     }
