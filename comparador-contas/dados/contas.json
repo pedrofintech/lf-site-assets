@@ -888,7 +888,7 @@
     "mbway": false,
     "cartaoFisico": true,
     "cartaoGratis": true,
-    "jurosMax": 3.0,
+    "jurosMax": 3.00,
     "numerario": false,
     "garantia": "NL",
     "aberturaOnline": true,
