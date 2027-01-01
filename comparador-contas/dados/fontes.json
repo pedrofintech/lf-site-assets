@@ -1,6 +1,6 @@
 {
  "nota": "Fonte oficial de cada valor, por conta e por campo. Não é carregado pela página.",
- "verificado": "2026-12-15",
+ "verificado": "2027-01-01",
  "fontes": {
   "revolut": {
    "manut": "https://cdn.revolut.com/terms_and_conditions/pdf/ficha_de_informa_o_normalizada_3fab92be_1.5.0_1796811658_pt.pdf",
@@ -371,11 +371,7 @@
    "ab": "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Pages/Abertura-conta.aspx",
    "perfis.jovem": "https://www.cgd.pt/_layouts/15/CaixatecCGDLayoutsV2/fin.aspx?pff=400&pfc=014&moe=EUR",
    "perfis.menor": "https://www.cgd.pt/Particulares/Contas/Contas-a-Ordem/Pages/Caixajovem-Extracto.aspx",
-   "perfis.conjunta": "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Pages/Abertura-conta.aspx",
-   "tags": [
-    "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Pages/Abertura-conta.aspx",
-    "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Documents/TC-aberturaConta-camp2026.pdf"
-   ]
+   "perfis.conjunta": "https://www.cgd.pt/Particulares/Contas/Abertura-conta/Pages/Abertura-conta.aspx"
   },
   "millennium": {
    "custoAnoOrdenado": "https://investimentos.millenniumbcp.pt/pt/Documents/SC0708-PT.pdf",
@@ -440,10 +436,10 @@
    "perfis.jovem": "https://www.santander.pt/pdfs/particulares/contas/conta-jovem/BST-IE-50008945.pdf",
    "perfis.menor": "https://www.santander.pt/contas/conta-bancaria-para-menores",
    "perfis.conjunta": "https://www.santander.pt/contas/conta-santander-mais",
-   "premio": "https://www.santander.pt/pdfs/particulares/campanhas/BST-IE-50009285.pdf",
+   "premio": "https://www.santander.pt/contas/domiciliar-ordenado",
    "tags": [
-    "https://www.santander.pt/pdfs/particulares/campanhas/BST-IE-50009296.pdf",
-    "https://www.santander.pt/pdfs/particulares/campanhas/BST-IE-50009295.pdf"
+    "https://www.santander.pt/pdfs/particulares/campanhas/BST-IE-50009308.pdf",
+    "https://www.santander.pt/pdfs/particulares/campanhas/BST-IE-50009309.pdf"
    ]
   },
   "novobanco": {
@@ -509,7 +505,7 @@
    "perfis.menor": "https://www.bancobpi.pt/contentservice/getContent?documentName=YZUZMTC2ZGZKNZFLNGEZ",
    "perfis.conjunta": "https://www.bancobpi.pt/particulares/contas/abrir-conta-no-bpi",
    "premio": "https://www.bancobpi.pt/campanha-domiciliar-ordenado",
-   "tags": "https://www.bancobpi.pt/campanha-conta-online-50eur"
+   "tags": "https://www.bancobpi.pt/campanha-domiciliar-ordenado"
   },
   "novobanco-empresas": {
    "manut": "https://novobanco.pt/content/dam/novobancopublicsites/docs/pdfs/contas-produto/GBES2922.pdf.coredownload.inline.pdf",
@@ -603,8 +599,7 @@
    "sociedades": "https://www.cgd.pt/Empresas/Gestao_corrente/PublishingImages/Conta-Caixa/ICGDPT0389.pdf",
    "apoio": "https://www.cgd.pt/Empresas/Gestao_corrente/Pages/Conta-Caixa-Business.aspx",
    "custoMes": "https://www.cgd.pt/Precario/Documents/9.pdf",
-   "campanha": "https://www.cgd.pt/Empresas/Gestao_corrente/PublishingImages/Conta-Caixa/ICGDPT0390.pdf",
-   "promo": "https://www.cgd.pt/Empresas/Gestao_corrente/Pages/Conta-Caixa-Business.aspx"
+   "campanha": "https://www.cgd.pt/Empresas/Gestao_corrente/PublishingImages/Conta-Caixa/ICGDPT0390.pdf"
   },
   "millennium-empresas": {
    "manut": "https://www.millenniumbcp.pt/empresas/abrir-conta-empresa-online",
@@ -622,8 +617,7 @@
    "eni": "https://ind.millenniumbcp.pt/pt/negocios/Documents/MEmpresa.pdf",
    "sociedades": "https://ind.millenniumbcp.pt/pt/negocios/Documents/MEmpresa.pdf",
    "apoio": "https://www.millenniumbcp.pt/empresas",
-   "custoMes": "https://ind.millenniumbcp.pt/pt/negocios/Documents/MEmpresa.pdf",
-   "tags": "https://www.millenniumbcp.pt/empresas/abrir-conta-empresa-online"
+   "custoMes": "https://ind.millenniumbcp.pt/pt/negocios/Documents/MEmpresa.pdf"
   },
   "montepio-empresas": {
    "manut": "https://www.bancomontepio.pt/content/dam/montepio/partilhado/documentos/pt_PT/pdf-pmc/PP5928.pdf",
