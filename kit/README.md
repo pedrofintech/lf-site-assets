@@ -32,9 +32,9 @@ Para campos inteiros positivos na versão local, usa `data-lfk-integer` com `LFK
 Código personalizado com o commit fixo desta versão. Usa o mesmo identificador nos dois URLs. Não adiciones o kit duas vezes à mesma página.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pedrofintech/lf-site-assets@c6112c054f779466bd3cf346f6507814ac673e2d/kit/lf-kit.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/pedrofintech/lf-site-assets@6a0d6afc72b1d4779455cfe5745ef70cb6e28c0b/kit/lf-kit.css">
 <!-- listas (dropdown igual ao das calculadoras), gráficos, separadores e tabelas; carrega o Chart.js 4.5.1 só se houver gráficos -->
-<script src="https://cdn.jsdelivr.net/gh/pedrofintech/lf-site-assets@c6112c054f779466bd3cf346f6507814ac673e2d/kit/lf-kit.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/pedrofintech/lf-site-assets@6a0d6afc72b1d4779455cfe5745ef70cb6e28c0b/kit/lf-kit.js"></script>
 ```
 
 E a ferramenta toda dentro de `<div class="lfk">`. Fora desse div o kit não mexe em nada.
